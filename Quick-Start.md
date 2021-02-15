@@ -1,6 +1,3 @@
-#### Website
-Feel free to check out a website version with more robust examples at [sapsan.app](http://sapsan.app). The interface is indentical to the GUI of the local version of Sapsan, except lacking the ability to edit the model code on the fly.
-
 #### Local
 To get started, simply pull sapsan via pip (or you could clone this repo)
 
