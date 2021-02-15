@@ -1,9 +1,20 @@
-#### Local
-To get started, simply pull sapsan via pip (or you could clone this repo)
+#### 1. Clone from git (recommended)
+```shell script
+git clone https://github.com/pikarpov-LANL/Sapsan.git
+cd Sapsan/
+pip install -r requirements.txt
+```
 
+For **GPU** enabled version change the last line to
+```shell script
+pip install -r requirements_gpu.txt
+```
+
+#### 2. Install via pip
 ```shell script
 pip install sapsan
 ```
+
 ##### Graphical Interface
 We've built a Sapsan configuration and running interface with Streamlit. In order to run it type in the following and follow the instructions - the interface will be opened in your browser.
 ```shell script
