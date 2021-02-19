@@ -1,4 +1,4 @@
-# Install
+## Install
 #### 1. Clone from git (recommended)
 ```shell script
 git clone https://github.com/pikarpov-LANL/Sapsan.git
@@ -18,7 +18,7 @@ pip install sapsan
 
 Note: make sure you are using the latest release version
 
-# Run Examples
+## Run Examples
 
 To make sure everything is alright and to familiarize yourself with the interface, please run an example
 ```shell script
