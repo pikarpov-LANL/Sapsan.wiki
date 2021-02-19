@@ -5,5 +5,5 @@
 
 # Technical Details
  ### [Structure](Structure)
- ### [Models](Models)
+ ### [Estimators](Estimators)
  ### [API Reference](API-Reference)
