@@ -11,13 +11,12 @@ For **GPU** enabled version change the last line to
 python setup_gpu.py install
 ```
 
-#### 2. Install via pip
+#### 2. Install via pip (cpu-only)
 ```shell script
 pip install sapsan
-or
-pip install sapsan=0.1.5-gpu
 ```
-Note: replace the version number with the most up-to-date iteration.
+
+Note: make sure you are using the latest release version
 
 # Run Examples
 
