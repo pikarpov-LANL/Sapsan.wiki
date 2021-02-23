@@ -69,4 +69,19 @@ sapsan.utils.plot.slice_plot(<i>series: List[np.ndarray], names: Optional[List[s
 
 # Estimators
 
-tram
+<pre>
+sapsan.lib.estimator.CNN3d(<i>config=CNN3dConfig</i>)
+</pre>
+&nbsp; a model based on Pytorch's [3D Convolutional Neural Network](https://github.com/pikarpov-LANL/Sapsan/wiki/Estimators#convolution-neural-network)
+
+`Parameters`
+
+* configure (class) - configuration to use for the model. Default *CNN3dConfig*
+
+`Return`
+
+&nbsp; model
+
+`Return type`
+
+&nbsp; pytorch model
