@@ -5,17 +5,67 @@ The following page is organized based on the method types. Feel free to jump thr
 
 # Plotting
 
-_I will be home_
+<pre>
+sapsan.utils.plot.pdf_plot(<i>series: List[np.ndarray], bins: int = 100, names: Optional[List[str]] = None</i>)
+</pre>
+&nbsp; plot a probability density function (pdf) of a single or multiple dataset
 
-<mark>Marked text</mark>
+`Parameters`
 
-<span style="background-color: #FFFF00">Marked text</span>
+* series (List[np.ndarray]) - input datasets
+* bins (int) - number of bins to use for the dataset to generate the pdf. Default *100*.
+* names (List[str]) - names to use as labels in the legend.  Default *None*.
 
-==highlight==
+`Return`
+
+&nbsp; plot figure
+
+`Return type`
+
+&nbsp; matplotlib.pyplot.plot object
+
+-----
+
+<pre>
+sapsan.utils.plot.cdf_plot(<i>series: List[np.ndarray], names: Optional[List[str]] = None</i>)
+</pre>
+&nbsp; plot a probability density function (pdf) of a single or multiple dataset
+
+`Parameters`
+
+* series (List[np.ndarray]) - input datasets
+* names (List[str]) - names to use as labels in the legend.  Default *None*.
+
+`Return`
+
+&nbsp; plot figure
+
+`Return type`
+
+&nbsp; matplotlib.pyplot.hist object
 
 
+-----
 
-`sapsan.utils.plot.pdf_plot(_series: List[np.ndarray], bins: int = 100, names: Optional[List[str]] = None_)`
+<pre>
+sapsan.utils.plot.slice_plot(<i>series: List[np.ndarray], names: Optional[List[str]] = None, cmap = 'plasma'</i>)
+</pre>
+&nbsp; plot a probability density function (pdf) of a single or multiple dataset
+
+`Parameters`
+
+* series (List[np.ndarray]) - input datasets
+* names (List[str]) - names to use as labels in the legend.  Default *None*.
+* camp (str) - matplotlib colormap to use. Default *plasma*.
+
+`Return`
+
+&nbsp; plot figure
+
+`Return type`
+
+&nbsp; matplotlib.pyplot.imshow object
+
 
 # Estimators
 
