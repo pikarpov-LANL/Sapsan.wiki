@@ -27,6 +27,6 @@ where *K* is the kernel, chosen to be the radial basis function (gaussian):
 
 *K*(*x*, *x*′) = exp( − \|\|*x* − *x*′\|\|<sup>2</sup> / 2*σ*<sup>2</sup>)
 
-## Convolutional Autoencoder
+## Physics-Informed Convolutional Autoencoder
 
 
