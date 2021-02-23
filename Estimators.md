@@ -15,9 +15,9 @@ As final layers, [ReLU](https://pytorch.org/docs/stable/generated/torch.nn.ReLU.
   <img src="https://github.com/pikarpov-LANL/Sapsan/blob/master/docs/images/cnn_model_graph.png" alt="cnn_model_graph">
 </p>
 
-## Kernal Ridge Regression
+## Kernel Ridge Regression
 
-We have included one of the classic regression-based methods used in machine learning - [Kernal Ridge Regression](https://scikit-learn.org/stable/modules/generated/sklearn.kernel_ridge.KernelRidge.html). The model has two hyperparameters to be tuned: regularization term `α` and full-width at half-max `σ`. KRR has the following form:
+We have included one of the classic regression-based methods used in machine learning - [Kernel Ridge Regression](https://scikit-learn.org/stable/modules/generated/sklearn.kernel_ridge.KernelRidge.html). The model has two hyperparameters to be tuned: regularization term `α` and full-width at half-max `σ`. KRR has the following form:
 
 *y*′ = *y*(*K* + *α* *I*)<sup> − 1</sup>*k*
 
