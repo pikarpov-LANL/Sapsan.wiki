@@ -1,3 +1,5 @@
+Sapsan has several models in its arsenal to get started.
+
 ## Convolution Neural Network
 
 The network is based around [Conv3d](https://pytorch.org/docs/stable/generated/torch.nn.Conv3d.html) and [MaxPool3d](https://pytorch.org/docs/stable/generated/torch.nn.MaxPool3d.html#maxpool3d) layers, reducing the spatial dimensions down to 1 by increasing the number of _features_. In order to do that, the network iterates over the following NN block:
@@ -24,4 +26,7 @@ We have included one of the classic regression-based methods used in machine lea
 where *K* is the kernel, chosen to be the radial basis function (gaussian):
 
 *K*(*x*, *x*′) = exp( − \|\|*x* − *x*′\|\|<sup>2</sup> / 2*σ*<sup>2</sup>)
+
+## Convolutional Autoencoder
+
 
