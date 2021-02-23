@@ -29,7 +29,7 @@ sapsan.utils.plot.pdf_plot(<i>series: List[np.ndarray], bins: int = 100, names: 
 <pre>
 sapsan.utils.plot.cdf_plot(<i>series: List[np.ndarray], names: Optional[List[str]] = None</i>)
 </pre>
-&nbsp; plot a probability density function (pdf) of a single or multiple dataset
+&nbsp; plot a cumulative distribution function (cdf) of a single or multiple dataset
 
 `Parameters`
 
@@ -50,7 +50,7 @@ sapsan.utils.plot.cdf_plot(<i>series: List[np.ndarray], names: Optional[List[str
 <pre>
 sapsan.utils.plot.slice_plot(<i>series: List[np.ndarray], names: Optional[List[str]] = None, cmap = 'plasma'</i>)
 </pre>
-&nbsp; plot a probability density function (pdf) of a single or multiple dataset
+&nbsp; plot 2D spatial distributions (slices) of your target and prediction datasets
 
 `Parameters`
 
