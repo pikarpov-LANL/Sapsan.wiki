@@ -2,7 +2,7 @@
 
 The network is based around [Conv3d](https://pytorch.org/docs/stable/generated/torch.nn.Conv3d.html) and [MaxPool3d](https://pytorch.org/docs/stable/generated/torch.nn.MaxPool3d.html#maxpool3d) layers, reducing the spatial dimensions down to 1 by increasing the number of _features_. In order to do that, the network iterates over the following NN block:
 
-```[shell script]
+```python
 def nn_block():
   torch.nn.Conv3d(D_in, D_in*2, kernel_size=2, stride=2, padding=1)
   torch.nn.MaxPool3d(kernel_size=2, padding=1)
