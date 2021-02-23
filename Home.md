@@ -3,6 +3,6 @@
 Sapsan is a pipeline for easy Machine Learning implementation in scientific projects. That being said, its primary goal and featured models are geared towards turbulence subgrid modeling for astrophysical applications. Sapsan will soon feature Physics-Informed Machine Learning models in its set of tools to accurately capture the turbulent nature applicable to Core-Collapse Supernovae.
 
 #### Website
-Feel free to check out a website version with a few examples at [sapsan.app](http://sapsan.app). The interface is identical to the GUI of the local version of Sapsan, except lacking the ability to edit the model code on the fly.
+Feel free to check out a website version with a few examples at [sapsan.app](http://sapsan.app). The interface is identical to the GUI of the local version of Sapsan, except lacking the ability to edit the model code on the fly and to use mlflow for tracking.
 
 Note: currently Sapsan is in beta, but we are actively working on it and introduce new features on a daily basis.
