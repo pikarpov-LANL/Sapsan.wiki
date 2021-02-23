@@ -9,8 +9,18 @@ def nn_block():
 ```
 where _D_in_ is the input dimension.
 
-As final layers, [ReLU](https://pytorch.org/docs/stable/generated/torch.nn.ReLU.html) activation function is used and the data is [linearized](https://pytorch.org/docs/stable/generated/torch.nn.Linear.html). An example model graph for the input data with the spatial dimensions of [128, 128, 128] is provided below.
+As final layers, [ReLU](https://pytorch.org/docs/stable/generated/torch.nn.ReLU.html) activation function is used and the data is [linearized](https://pytorch.org/docs/stable/generated/torch.nn.Linear.html). An example model graph for the input data with the spatial dimensions of [16, 16, 16] split into 8 batches is provided below.
+
+![cnn_model_graph](https://github.com/pikarpov-LANL/Sapsan/blob/master/docs/images/cnn_model_graph.png)
+
 
 ## Kernal Ridge Regression
 
-We have included one of the classic regression-based methods used in machine learning - [Kernal Ridge Regression](https://scikit-learn.org/stable/modules/generated/sklearn.kernel_ridge.KernelRidge.html). The model has two hyperparameters to be tuned: &alpha; and &sigma;
+We have included one of the classic regression-based methods used in machine learning - [Kernal Ridge Regression](https://scikit-learn.org/stable/modules/generated/sklearn.kernel_ridge.KernelRidge.html). The model has two hyperparameters to be tuned: regularization term `α` and full-width at half-max `σ`. KRR has the following form:
+
+*y*′ = *y*(*K* + *α* *I*)<sup> − 1</sup>*k*
+
+where *K* is the kernel, chosen to be the radial basis function (gaussian):
+
+*K*(*x*, *x*′) = exp( − \|\|*x* − *x*′\|\|<sup>2</sup> / 2*σ*<sup>2</sup>)
+
