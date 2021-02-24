@@ -1,7 +1,11 @@
 The following page is organized based on the method types. Feel free to jump through the navigation.
 
 * [Estimators](#estimators)
+* [Data loaders](#data-loaders)
 * [Plotting](#plotting)
+
+# Data Loaders
+
 # Estimators
 
 <pre>
@@ -182,7 +186,9 @@ sapsan.utils.plot.log_plot(<i>show_history = True, log_path = 'logs/log.txt'</i>
 <pre>
 sapsan.utils.plot.model_graph(<i>model, shape: np.array, transforms</i>)
 </pre>
-&nbsp; creates a graph of the ML model (needs graphviz to be installed). The method is based on [hiddenlayer](https://github.com/waleedka/hiddenlayer) originally written by Waleed Abdulla.
+&nbsp; creates a graph of the ML model (needs graphviz to be installed)
+
+&nbsp; The method is based on [hiddenlayer](https://github.com/waleedka/hiddenlayer) originally written by Waleed Abdulla.
 
 `Parameters`
 
