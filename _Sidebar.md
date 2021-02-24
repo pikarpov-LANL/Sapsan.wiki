@@ -1,6 +1,7 @@
 # Overview
 
- ### [Quick Start](Quick-Start)
+ ### [Installation](Installation)
+ ### [Examples](Examples)
  ### [Interfaces](Interfaces)
 
 # Technical Details
