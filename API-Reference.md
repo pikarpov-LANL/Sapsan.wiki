@@ -12,7 +12,7 @@ The following page is organized based on the method types. Feel free to jump thr
 <b>CLASS</b> sapsan.lib.experiments.train.Train(<i>backend: ExperimentBackend, model: Estimator, inputs: np.ndarray, targets: np.ndarray, data_parameters: dict, show_history = True,</i>)
 </pre>
 
-call Train to set up your run
+&nbsp; call Train to set up your run
 
 `Parameters`
 * backend (object) - backend to track the experiment
@@ -21,6 +21,22 @@ call Train to set up your run
 * targets (np.ndarray) - the target data
 * data_parameters (dict) - data parameters from the data loader, necessary for tracking
 * show_history (bool) - show the loss vs. epoch progress plot (it will be save in mlflow in either case). Default *True*
+
+---
+
+<pre>
+sapsan.lib.experiments.train.Train.run()
+</pre>
+
+&nbsp; run the model
+
+`Return`
+
+&nbsp; runtime 
+
+`Return type`
+
+&nbsp; dict
 
 # Estimators
 
