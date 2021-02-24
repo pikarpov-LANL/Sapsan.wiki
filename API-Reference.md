@@ -166,7 +166,7 @@ sapsan.utils.plot.log_plot(<i>show_history = True, log_path = 'logs/log.txt'</i>
 
 `Parameters`
 
-* show_history (bool) - whether or not to output the plot (it will be save in mlflow in either case), Default *True*
+* show_history (bool) - whether or not to output the plot (it will be save in mlflow in either case). Default *True*
 * log_path (str) - path to training log produced by the catalyst wrapper.  Default *'logs/log.txt'*.
 
 `Return`
@@ -176,3 +176,37 @@ sapsan.utils.plot.log_plot(<i>show_history = True, log_path = 'logs/log.txt'</i>
 `Return type`
 
 &nbsp; plotly.express object
+
+---
+
+<pre>
+sapsan.utils.plot.model_graph(<i>model, shape: np.array, transforms = None</i>)
+</pre>
+&nbsp; creates a graph of the ML model (needs graphviz to be installed). The method is based on [hiddenlayer](https://github.com/waleedka/hiddenlayer) originally written by Waleed Abdulla.
+
+`Parameters`
+
+* model (object) - initialized pytorch or tensorflow model
+* shape (np.array) - shape of the input array in the form [N, C<sub>in</sub>, D, H, W], where C<sub>in</sub>=1
+* transforms (list[methods]) - a list of hiddenlayer transforms to be applied (*Fold, FoldId, Prune, PruneBranch, FoldDuplicates, Rename*). Default:
+```python
+> transforms = [
+                hl.transforms.Fold("Conv > MaxPool > Relu", "ConvPoolRelu"),
+                hl.transforms.Fold("Conv > MaxPool", "ConvPool"),    
+                hl.transforms.Prune("Shape"),
+                hl.transforms.Prune("Constant"),
+                hl.transforms.Prune("Gather"),
+                hl.transforms.Prune("Unsqueeze"),
+                hl.transforms.Prune("Concat"),
+                hl.transforms.Rename("Cast", to="Input"),
+                hl.transforms.FoldDuplicates()
+               ]
+```
+
+`Return`
+
+&nbsp; graph of a model
+
+`Return type`
+
+&nbsp; graphviz.Digraph object
