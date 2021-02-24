@@ -180,7 +180,7 @@ sapsan.utils.plot.log_plot(<i>show_history = True, log_path = 'logs/log.txt'</i>
 ---
 
 <pre>
-sapsan.utils.plot.model_graph(<i>model, shape: np.array, transforms = None</i>)
+sapsan.utils.plot.model_graph(<i>model, shape: np.array, transforms</i>)
 </pre>
 &nbsp; creates a graph of the ML model (needs graphviz to be installed). The method is based on [hiddenlayer](https://github.com/waleedka/hiddenlayer) originally written by Waleed Abdulla.
 
