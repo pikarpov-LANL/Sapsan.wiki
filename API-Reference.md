@@ -5,6 +5,40 @@ The following page is organized based on the method types. Feel free to jump thr
 * [Plotting](#plotting)
 
 # Data Loaders
+<pre>
+<b>CLASS</b> sapsan.lib.data.hdf5_dataset.HDF5Dataset(<i> path: str, features: List[str], target: List[str], checkpoints: List[int], batch_size: int = None, checkpoint_data_size: int = None, sampler: Optional[Sampling] = None, time_granularity: float = 1, features_label: Optional[List[str]] = None, target_label: Optional[List[str]] = None, axis: int = 3, flat: bool = False</i>)
+</pre>
+&nbsp; hdf5 data loader class
+
+`Parameters`
+
+* path (str) - path to the data in the following format: `"data/t_{checkpoint:1.0f}/{feature}_data.h5"`
+* features (List[str]) - list of train features to load
+* target (List[str]) - list of target features to load
+* checkpoints (List[int]) - list of checkpoints to load
+* batch_size (int) - dimension of a batch in each axis
+* checkpoint_data_size (int) - dimension of the loaded data in each axis
+* sampler (object)- what sample to use (ex: EquidistanceSampling(...))
+* time_granularity (float) - what is the time separation (dt) between checkpoints. Default *1*
+* features_label ([List[str]) - hdf5 data label for the train features. Default *list(file.keys())[-1], i.e. last one in hdf5 file*
+* target_label (List[str]) - hdf5 data label for the target features. Default *list(file.keys())[-1], i.e. last one in hdf5 file*
+* axis (int) - dimensionality of the data (2D or 3D). Default *3*
+* flat (bool) - whether or not to flatten the data into [C<sub>in</sub>, D*H*W]. Required for sk-learn models. Default *False*
+
+---
+
+<pre>
+<b>CLASS</b> sapsan.lib.data.hdf5_dataset.HDF5Dataset.load()
+</pre>
+&nbsp; hdf5 data loader method - call it to load the data
+
+`Return`
+
+&nbsp; loaded train and target features: x, y
+
+`Return type`
+
+&nbsp; np.ndarray, np.ndarray
 
 # Estimators
 
