@@ -2,7 +2,30 @@ The following page is organized based on the method types. Feel free to jump thr
 
 * [Estimators](#estimators)
 * [Data loaders](#data-loaders)
+* [Backend (Tracking)](#backend-(tracking))
 * [Plotting](#plotting)
+
+# Backend (Tracking)
+
+<pre>
+<b>CLASS</b> sapsan.lib.backends.mlflow.MLflowBackend(<i>name, host, port</i>)
+</pre> 
+
+initilizes mlflow and start up [mlflow ui](https://www.mlflow.org/docs/latest/tracking.html#tracking-ui) at a given host:port
+
+`Parameters`
+
+* name (str) - name under which to record the experiment. Default *"experiment"*
+* host (str) - host of mlflow ui. Default *"localhost"*
+* port (int) - port of mlflow ui. Default *9000*
+
+---
+
+<pre>
+<b>CLASS</b> sapsan.lib.backends.fake.FakeBackend()
+</pre> 
+
+pass to `train` in order to disable backend (tracking)
 
 # Estimators
 
