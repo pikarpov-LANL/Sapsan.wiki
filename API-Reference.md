@@ -1,6 +1,8 @@
 The following page is organized based on the method types. Feel free to jump through the navigation.
 
 * [Glossary](glossary)
+</br>
+
 * [Train/Evaluate](#trainevaluate)
 * [Estimators](#estimators)
 * [Data loaders](#data-loaders)
