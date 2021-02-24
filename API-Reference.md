@@ -9,7 +9,7 @@ The following page is organized based on the method types. Feel free to jump thr
 # Core
 
 <pre>
-<b>CLASS</b> sapsan.lib.experiments.train.Train(<i>backend: ExperimentBackend, model: Estimator, inputs: np.ndarray, targets: np.ndarray, data_parameters: dict, show_history = True,</i>)
+<b>CLASS</b> sapsan.lib.experiments.train.Train(<i>backend: ExperimentBackend, model: Estimator, inputs: np.ndarray, targets: np.ndarray, data_parameters: dict, show_history = True</i>)
 </pre>
 
 &nbsp; call Train to set up your run
@@ -37,6 +37,42 @@ sapsan.lib.experiments.train.Train.run()
 `Return type`
 
 &nbsp; dict
+
+---
+
+<pre>
+<b>CLASS</b> sapsan.lib.experiments.evaluate.Evaluate(<i>backend: ExperimentBackend, model: Estimator, inputs: np.ndarray, targets: np.ndarray, data_parameters: dict, cmap: str = 'plasma', axis: int = 3, flat: bool = False</i>)
+</pre>
+
+&nbsp; call Evaluate to set up the testing of the trained model
+
+`Parameters`
+* backend (object) - backend to track the experiment
+* model (object) - model to use for testing
+* inputs (np.ndarray) - input data for testing
+* targets (np.ndarray) - the target data
+* data_parameters (dict) - data parameters from the data loader, necessary for tracking
+* cmap (str) - matplotlib colormap to use for slice plots. Default *plasma*.
+* axis (int) - dimensionality of the data (2D or 3D). Default *3*
+* flat (bool) - dealing with the flattened data, [C<sub>in</sub>, DHW], required for sk-learn models: tells how to reassemble the data for plotting slice comparison. Default *False*
+
+---
+
+<pre>
+sapsan.lib.experiments.evaluate.Evaluate.run()
+</pre>
+
+&nbsp; run the evaluation of the trained model
+
+`Return`
+
+&nbsp; target data cube, predicted data cube
+
+`Return type`
+
+&nbsp; np.ndarray, np.ndarray
+
+
 
 # Estimators
 
@@ -148,7 +184,7 @@ sapsan.lib.estimator.KRR.train(<i>inputs, target</i>)
 * features_label ([List[str]) - hdf5 data label for the train features. Default *list(file.keys())[-1], i.e. last one in hdf5 file*
 * target_label (List[str]) - hdf5 data label for the target features. Default *list(file.keys())[-1], i.e. last one in hdf5 file*
 * axis (int) - dimensionality of the data (2D or 3D). Default *3*
-* flat (bool) - whether or not to flatten the data into [C<sub>in</sub>, D*H*W]. Required for sk-learn models. Default *False*
+* flat (bool) - flatten the data into [C<sub>in</sub>, D*H*W]. Required for sk-learn models. Default *False*
 
 ---
 
@@ -240,7 +276,7 @@ sapsan.utils.plot.slice_plot(<i>series: List[np.ndarray], names: Optional[List[s
 
 * series (List[np.ndarray]) - input datasets
 * names (List[str]) - names to use as labels in the legend.  Default *None*.
-* camp (str) - matplotlib colormap to use. Default *plasma*.
+* cmap (str) - matplotlib colormap to use. Default *plasma*.
 
 `Return`
 
