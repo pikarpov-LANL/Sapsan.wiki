@@ -3,6 +3,15 @@ The following page is organized based on the method types. Feel free to jump thr
 * [Plotting](#plotting)
 * [Estimators](#estimators)
 
+
+```diff
++ CLASS
+- CLASS
+! CLASS
+# CLASS
+@@ CLASS @@
+```
+
 # Plotting
 
 <pre>
@@ -77,6 +86,27 @@ sapsan.lib.estimator.CNN3d(<i>config=CNN3dConfig</i>)
 `Parameters`
 
 * configure (class) - configuration to use for the model. Default *CNN3dConfig*
+
+`Return`
+
+&nbsp; model
+
+`Return type`
+
+&nbsp; pytorch model
+
+<pre>
+sapsan.lib.estimator.CNN3dConfig(<i>n_epochs, batch_dim, patience, min_delta, logdir, *args, **kwargs</i>)
+</pre>
+&nbsp; configuration for the CNN3d - based on pytorch and catalyst libraries
+
+`Parameters`
+
+* n_epochs (int) - number of epochs. Default *1*
+* batch_dim (int) - dimension of a batch in each axis. Default *64*
+* patience (int) - number of epochs with no improvement after which training will be stopped. Default *10*
+* min_delta (float) -  minimum change in the monitored metric to qualify as an improvement, i.e. an absolute change of less than min_delta, will count as no improvement. Default *1e-5*
+* log_dir (int) - path to store the logs. Default *./logs/*
 
 `Return`
 
