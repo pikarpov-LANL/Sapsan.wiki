@@ -1,9 +1,26 @@
 The following page is organized based on the method types. Feel free to jump through the navigation.
 
+* [Core](#core)
 * [Estimators](#estimators)
 * [Data loaders](#data-loaders)
 * [Backend (Tracking)](#backend-tracking)
 * [Plotting](#plotting)
+
+# Core
+
+<pre>
+<b>CLASS</b> sapsan.lib.experiments.train.Train(<i>backend: ExperimentBackend, model: Estimator, inputs: np.ndarray, targets: np.ndarray, data_parameters: dict, show_history = True,</i>)
+</pre>
+
+call Train to set up your run
+
+`Parameters`
+* backend (object) - backend to track the experiment
+* model (object) - model to use for training
+* inputs (np.ndarray) - input data for trainig
+* targets (np.ndarray) - the target data
+* data_parameters (dict) - data parameters from the data loader, necessary for tracking
+* show_history (bool) - show the loss vs. epoch progress plot (it will be save in mlflow in either case). Default *True*
 
 # Estimators
 
@@ -138,7 +155,7 @@ sapsan.lib.data.hdf5_dataset.HDF5Dataset.load()
 <b>CLASS</b> sapsan.lib.backends.mlflow.MLflowBackend(<i>name, host, port</i>)
 </pre> 
 
-initilizes mlflow and start up [mlflow ui](https://www.mlflow.org/docs/latest/tracking.html#tracking-ui) at a given host:port
+initilizes [mlflow](https://www.mlflow.org/) and starts up [mlflow ui](https://www.mlflow.org/docs/latest/tracking.html#tracking-ui) at a given host:port
 
 `Parameters`
 
@@ -226,7 +243,7 @@ sapsan.utils.plot.log_plot(<i>show_history = True, log_path = 'logs/log.txt'</i>
 
 `Parameters`
 
-* show_history (bool) - whether or not to output the plot (it will be save in mlflow in either case). Default *True*
+* show_history (bool) - show the loss vs. epoch progress plot (it will be save in mlflow in either case). Default *True*
 * log_path (str) - path to training log produced by the catalyst wrapper.  Default *'logs/log.txt'*.
 
 `Return`
