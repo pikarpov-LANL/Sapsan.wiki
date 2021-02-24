@@ -3,15 +3,6 @@ The following page is organized based on the method types. Feel free to jump thr
 * [Plotting](#plotting)
 * [Estimators](#estimators)
 
-
-```diff
-+ CLASS
-- CLASS
-! CLASS
-# CLASS
-@@ CLASS @@
-```
-
 # Plotting
 
 <pre>
@@ -79,7 +70,7 @@ sapsan.utils.plot.slice_plot(<i>series: List[np.ndarray], names: Optional[List[s
 # Estimators
 
 <pre>
-sapsan.lib.estimator.CNN3d(<i>config=CNN3dConfig</i>)
+<b>CLASS</b> sapsan.lib.estimator.CNN3d(<i>config=CNN3dConfig</i>)
 </pre>
 &nbsp; a model based on Pytorch's [3D Convolutional Neural Network](https://github.com/pikarpov-LANL/Sapsan/wiki/Estimators#convolution-neural-network)
 
@@ -96,7 +87,7 @@ sapsan.lib.estimator.CNN3d(<i>config=CNN3dConfig</i>)
 &nbsp; pytorch model
 
 <pre>
-sapsan.lib.estimator.CNN3dConfig(<i>n_epochs, batch_dim, patience, min_delta, logdir, *args, **kwargs</i>)
+<b>CLASS</b> sapsan.lib.estimator.CNN3dConfig(<i>n_epochs, batch_dim, patience, min_delta, logdir, *args, **kwargs</i>)
 </pre>
 &nbsp; configuration for the CNN3d - based on pytorch and catalyst libraries
 
