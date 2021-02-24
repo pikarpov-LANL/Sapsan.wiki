@@ -1,12 +1,28 @@
 The following page is organized based on the method types. Feel free to jump through the navigation.
 
-* [Core](#core)
+* [Glossary](glossary)
+* [Train/Evaluate](#trainevaluate)
 * [Estimators](#estimators)
 * [Data loaders](#data-loaders)
+  * [Data Manipulation](#data-manipulation)
 * [Backend (Tracking)](#backend-tracking)
 * [Plotting](#plotting)
 
-# Core
+
+
+# Glossary
+| Variable | Definition |
+| -------- | ---------- |
+| N        | # of Batches |
+|C<sub>in</sub> | # of input channels (i.e. features) |
+|D | Data depth (z) |
+|H | Data height (y) |
+|W | Data width (x) |
+|D<sub>b</sub> | Batch depth (z) |
+|H<sub>b</sub> | Batch height (y) |
+|W<sub>b</sub> | Batch width (x) |
+
+# Train/Evaluate
 
 <pre>
 <b>CLASS</b> sapsan.lib.experiments.train.Train(<i>backend: ExperimentBackend, model: Estimator, inputs: np.ndarray, targets: np.ndarray, data_parameters: dict, show_history = True</i>)
@@ -54,7 +70,7 @@ sapsan.lib.experiments.train.Train.run()
 * data_parameters (dict) - data parameters from the data loader, necessary for tracking
 * cmap (str) - matplotlib colormap to use for slice plots. Default *plasma*.
 * axis (int) - dimensionality of the data (2D or 3D). Default *3*
-* flat (bool) - dealing with the flattened data, [C<sub>in</sub>, DHW], required for sk-learn models: tells how to reassemble the data for plotting slice comparison. Default *False*
+* flat (bool) - dealing with the flattened data, [C<sub>in</sub>, D\*H\*W], required for sk-learn models: tells how to reassemble the data for plotting slice comparison. Default *False*
 
 ---
 
@@ -72,7 +88,7 @@ sapsan.lib.experiments.evaluate.Evaluate.run()
 
 &nbsp; np.ndarray, np.ndarray
 
-
+<br/>
 
 # Estimators
 
@@ -104,7 +120,6 @@ sapsan.lib.estimator.CNN3d.train(<i>inputs, target</i>)
 `Return type`
 
 &nbsp; pytorch model
-
 
 ---
 
@@ -165,6 +180,8 @@ sapsan.lib.estimator.KRR.train(<i>inputs, target</i>)
 * alpha (float) - regularization term, hyperparameter. Default *None*
 * gamma (float) - full-width at half-max for the RBF kernel, hyperparameter. Default *None*
 
+<br/>
+
 # Data Loaders
 <pre>
 <b>CLASS</b> sapsan.lib.data.hdf5_dataset.HDF5Dataset(<i> path: str, features: List[str], target: List[str], checkpoints: List[int], batch_size: int = None, checkpoint_data_size: int = None, sampler: Optional[Sampling] = None, time_granularity: float = 1, features_label: Optional[List[str]] = None, target_label: Optional[List[str]] = None, axis: int = 3, flat: bool = False</i>)
@@ -184,7 +201,7 @@ sapsan.lib.estimator.KRR.train(<i>inputs, target</i>)
 * features_label ([List[str]) - hdf5 data label for the train features. Default *list(file.keys())[-1], i.e. last one in hdf5 file*
 * target_label (List[str]) - hdf5 data label for the target features. Default *list(file.keys())[-1], i.e. last one in hdf5 file*
 * axis (int) - dimensionality of the data (2D or 3D). Default *3*
-* flat (bool) - flatten the data into [C<sub>in</sub>, D*H*W]. Required for sk-learn models. Default *False*
+* flat (bool) - flatten the data into [C<sub>in</sub>, D\*H\*W]. Required for sk-learn models. Default *False*
 
 ---
 
@@ -200,6 +217,91 @@ sapsan.lib.data.hdf5_dataset.HDF5Dataset.load()
 `Return type`
 
 &nbsp; np.ndarray, np.ndarray
+
+<br/>
+
+# Data Manipulation
+<pre>
+sapsan.utils.shapes.split_cube_by_batch(<i>data: np.ndarray, size: int, batch_size: int, n_features: int</i>)
+</pre>
+&nbsp; [3D data]: splits big cube into smaller ones - batches.
+
+`Parameters`
+* data (np.ndarray) - input 3D data, [C<sub>in</sub>, D, H, W]
+* size (int) - dimensionality of the data in each axis
+* batch_size (int) - dimensionality of the batch in each axis
+* n_features (int) - number of channels of the input data
+
+`Return`
+
+&nbsp; batched data: [N, C<sub>in</sub>, D<sub>b</sub>, H<sub>b</sub>, W<sub>b</sub>]
+
+`Return type`
+
+&nbsp; np.ndarray
+
+---
+
+<pre>
+sapsan.utils.shapes.split_square_by_batch(<i>data: np.ndarray, size: int, batch_size: int, n_features: int</i>)
+</pre>
+&nbsp; [2D] - splits big square into smaller ones - batches.
+
+`Parameters`
+* data (np.ndarray) - input 2D data, [C<sub>in</sub>, H, W]
+* size (int) - dimensionality of the data in each axis
+* batch_size (int) - dimensionality of the batch in each axis
+* n_features (int) - number of channels of the input data
+
+`Return`
+
+&nbsp; batched data: [N, C<sub>in</sub>, H<sub>b</sub>, W<sub>b</sub>]
+
+`Return type`
+
+&nbsp; np.ndarray
+
+---
+
+<pre>
+sapsan.utils.shapes.combine_cubes(<i>cubes: np.ndarray, checkpoint_size: int, batch_size: int</i>)
+</pre>
+&nbsp; [3D] - reverse of `split_cube_by_batch` function
+
+`Parameters`
+* cubes (np.ndarray) - input 3D data, [N, C<sub>in</sub>, D<sub>b</sub>, H<sub>b</sub>, W<sub>b</sub>]
+* checkpoint_size (int) - dimensionality of the original data in each axis
+* batch_size (int) - dimensionality of the batch in each axis
+
+`Return`
+
+&nbsp; reassembled data: [C<sub>in</sub>, D, H, W]
+
+`Return type`
+
+&nbsp; np.ndarray
+
+---
+
+<pre>
+sapsan.utils.shapes.slice_of_cube(<i>data: np.ndarray, feature: Optional[int] = None, n_slice: Optional[int] = None)</i>)
+</pre>
+&nbsp; select a slice of a cube (to plot later)
+
+`Parameters`
+* data (np.ndarray) - input 3D data, [C<sub>in</sub>, D, H, W]
+* feature (int) - feature to take the slice of, i.e. the value of C<sub>in</sub>. Default *1*
+* n_slice (int) - what slice to select, i.e. the value of D. Default *1*
+
+`Return`
+
+&nbsp; data slice: [H, W]
+
+`Return type`
+
+&nbsp; np.ndarray
+
+<br/>
 
 # Backend (Tracking)
 
@@ -222,6 +324,8 @@ initilizes [mlflow](https://www.mlflow.org/) and starts up [mlflow ui](https://w
 </pre> 
 
 pass to `train` in order to disable backend (tracking)
+
+<br/>
 
 # Plotting
 
@@ -318,9 +422,10 @@ sapsan.utils.plot.model_graph(<i>model, shape: np.array, transforms</i>)
 `Parameters`
 
 * model (object) - initialized pytorch or tensorflow model
-* shape (np.array) - shape of the input array in the form [N, C<sub>in</sub>, D, H, W], where C<sub>in</sub>=1
+* shape (np.array) - shape of the input array in the form [N, C<sub>in</sub>, D<sub>b</sub>, H<sub>b</sub>, W<sub>b</sub>], where C<sub>in</sub>=1
 * transforms (list[methods]) - a list of hiddenlayer transforms to be applied (*Fold, FoldId, Prune, PruneBranch, FoldDuplicates, Rename*). Default:
 ```python
+> import sapsan.utils.hiddenlayer as hl
 > transforms = [
                 hl.transforms.Fold("Conv > MaxPool > Relu", "ConvPoolRelu"),
                 hl.transforms.Fold("Conv > MaxPool", "ConvPool"),    
