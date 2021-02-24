@@ -24,7 +24,7 @@ sapsan.utils.plot.pdf_plot(<i>series: List[np.ndarray], bins: int = 100, names: 
 
 &nbsp; matplotlib.pyplot.plot object
 
------
+---
 
 <pre>
 sapsan.utils.plot.cdf_plot(<i>series: List[np.ndarray], names: Optional[List[str]] = None</i>)
@@ -45,7 +45,7 @@ sapsan.utils.plot.cdf_plot(<i>series: List[np.ndarray], names: Optional[List[str
 &nbsp; matplotlib.pyplot.hist object
 
 
------
+---
 
 <pre>
 sapsan.utils.plot.slice_plot(<i>series: List[np.ndarray], names: Optional[List[str]] = None, cmap = 'plasma'</i>)
@@ -78,13 +78,28 @@ sapsan.utils.plot.slice_plot(<i>series: List[np.ndarray], names: Optional[List[s
 
 * configure (class) - configuration to use for the model. Default *CNN3dConfig*
 
+---
+
+<pre>
+sapsan.lib.estimator.CNN3d.train(<i>inputs, target</i>)
+</pre>
+&nbsp; setup the the model
+
+`Parameters`
+
+* inputs (np.ndarray) - input data for trainig
+* target (np.ndarray) - the target data
+
 `Return`
 
-&nbsp; model
+&nbsp; trained model
 
 `Return type`
 
 &nbsp; pytorch model
+
+
+---
 
 <pre>
 <b>CLASS</b> sapsan.lib.estimator.CNN3dConfig(<i>n_epochs, batch_dim, patience, min_delta, logdir, *args, **kwargs</i>)
@@ -99,10 +114,46 @@ sapsan.utils.plot.slice_plot(<i>series: List[np.ndarray], names: Optional[List[s
 * min_delta (float) -  minimum change in the monitored metric to qualify as an improvement, i.e. an absolute change of less than min_delta, will count as no improvement. Default *1e-5*
 * log_dir (int) - path to store the logs. Default *./logs/*
 
+
+---
+
+<pre>
+<b>CLASS</b> sapsan.lib.estimator.KRR(<i>config=KRRConfig</i>)
+</pre>
+&nbsp; a model based on sk-learn [Kernel Ridge Regression](https://github.com/pikarpov-LANL/Sapsan/wiki/Estimators#kernel-ridge-regression)
+
+`Parameters`
+
+* configure (class) - configuration to use for the model. Default *KRRConfig*
+
+---
+
+<pre>
+sapsan.lib.estimator.KRR.train(<i>inputs, target</i>)
+</pre>
+&nbsp; setup the the model
+
+`Parameters`
+
+* inputs (np.ndarray) - input data for trainig
+* target (np.ndarray) - the target data
+
 `Return`
 
-&nbsp; model
+&nbsp; trained model
 
 `Return type`
 
-&nbsp; pytorch model
+&nbsp; sk-learn model
+
+---
+
+<pre>
+<b>CLASS</b> sapsan.lib.estimator.KRRConfig(<i>alpha, gamma</i>)
+</pre>
+&nbsp; configuration for the KRR model
+
+`Parameters`
+
+* alpha (float) - regularization term, hyperparameter. Default *None*
+* gamma (float) - full-width at half-max for the RBF kernel, hyperparameter. Default *None*
