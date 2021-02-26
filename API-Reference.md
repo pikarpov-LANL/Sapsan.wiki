@@ -7,9 +7,31 @@ The following page is organized based on the method types. Feel free to jump thr
 * [Estimators](#estimators)
 * [Data loaders](#data-loaders)
   * [Data Manipulation](#data-manipulation)
+  * [Filter](#filter)
 * [Backend (Tracking)](#backend-tracking)
 * [Plotting](#plotting)
 * [Physics](#physics)
+
+# Filter
+
+<pre>
+sapsan.utils.filter.spectral(<i>im: np.ndarray, fm: int</i>)
+</pre>
+
+&nbsp; [2D, 3D] apply a spectral filter
+
+`Parameters`
+
+* im (np.ndarray) - input dataset (ex: [C<sub>in</sub>, D, H, W])
+* fm (int) - number of Fourier modes to filter down to
+
+`Return`
+
+&nbsp; filtered dataset
+
+`Return type`
+
+&nbsp; np.ndarray
 
 
 # Glossary
