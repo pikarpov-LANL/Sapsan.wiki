@@ -34,10 +34,16 @@ sudo apt-get install graphviz
 
 ## Install through Docker
 
-You can run a docker setup with the following:
+You can build a docker setup with the following:
+
+```shell script
+make build-container
+```
+
+this will create and run a container named `sapsan-docker`, launching a jupyter notebook at `localhost:7654`
+
+If you want to run the container again, type:
 
 ```shell script
 make run-container
 ```
-
-this will create and run a container named `sapsan-docker`, launching a jupyter notebook at `localhost:7654`
