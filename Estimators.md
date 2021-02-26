@@ -29,4 +29,5 @@ where *K* is the kernel, chosen to be the radial basis function (gaussian):
 
 ## Physics-Informed Convolutional Autoencoder
 
+Description coming soon. The estimator is based on [Embedding Hard Physical Constraints in Neural Network Coarse-Graining of 3D Turbulence](https://ui.adsabs.harvard.edu/abs/2020arXiv200200021M) by M.T.Arvind et al.
 
