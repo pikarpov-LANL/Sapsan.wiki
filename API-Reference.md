@@ -9,8 +9,99 @@ The following page is organized based on the method types. Feel free to jump thr
   * [Data Manipulation](#data-manipulation)
 * [Backend (Tracking)](#backend-tracking)
 * [Plotting](#plotting)
+* [Physics](#physics)
 
 
+# Physics
+
+<pre>
+<b>CLASS</b> sapsan.utils.physics.PowerSpectrum(<i>u: np.ndarray</i>)
+</pre>
+
+&nbsp; sets up to produce a power spectrum
+
+`Parameters`
+* u (np.ndarray) - input velocity in 3D - [3, D, H, W]
+
+`Attributes`
+* k_bins (np.array) - array of k-modes - populated after calculate()
+* Ek_bins (np.array) - array of E(k) - populated after calculate()
+
+
+<pre>
+sapsan.utils.physics.PowerSpectrum.calculate()
+</pre>
+
+&nbsp; calculates the power spectrum
+
+
+<pre>
+sapsan.utils.physics.PowerSpectrum.plot_spectrum(<i>kolmogorov=True, kl_a</i>)
+</pre>
+
+&nbsp; plots the calculated power spectrum
+
+`Parameters`
+* kolmogorov (bool) - plots scaled Kolmogorov's -5/3 spectrum alongside the calculated one. Default *True*
+* kl_A (float) - scaling factor of Kolmogorov's law. Default _np.amax(self.Ek_bins)*1e1_
+
+`Return`
+
+&nbsp;  spectrum plot
+
+`Return Type`
+
+&nbsp;  matplotlib.pyplot.loglog object
+
+---
+
+<pre>
+<b>CLASS</b> sapsan.utils.physics.GradientModel(<i>u: np.ndarray, filter_width, delta_u = 1</i>)
+</pre>
+
+&nbsp; sets up to apply a gradient turbulence subgrid model: 
+
+&nbsp; *τ*<sub>*ij*</sub> = 1/12 Δ<sup>2</sup> ∂u<sup>\*</sup><sub>i</sub> ∂u<sup>\*</sup><sub>j</sub>
+
+&nbsp; where Δ is the filter width and u<sup>\*</sup> is the filtered u
+
+
+`Parameters`
+* u (np.ndarray) - input filtered velocity in 3D - [3, D, H, W]
+* filter_width (float) - width of the filter which was applied onto `u`
+* delta_u (float) - distance between the points on the grid to use for scaling. Default *1*
+
+
+<pre>
+sapsan.utils.physics.GradientModel.gradient()
+</pre>
+
+&nbsp; calculated the gradient of the given input data from GradientModel 
+
+`Return`
+
+gradient
+
+`Return Type`
+
+&nbsp; np.ndarray
+
+
+<pre>
+sapsan.utils.physics.GradientModel.model()
+</pre>
+
+&nbsp; calculates the gradient model itself
+
+`Return`
+
+gradient model
+
+`Return Type`
+
+&nbsp; np.ndarray
+
+---
 
 # Glossary
 | Variable | Definition |
@@ -27,7 +118,7 @@ The following page is organized based on the method types. Feel free to jump thr
 # Train/Evaluate
 
 <pre>
-<b>CLASS</b> sapsan.lib.experiments.train.Train(<i>backend: ExperimentBackend, model: Estimator, inputs: np.ndarray, targets: np.ndarray, data_parameters: dict, show_history = True</i>)
+<b>CLASS</b> sapsan.lib.experiments.train.Train(<i>backend: ExperimentBackend, model: Estimator, inputs: np.ndarray, targets: np.ndarray, data_parameters: dict, show_log = True</i>)
 </pre>
 
 &nbsp; call Train to set up your run
@@ -38,9 +129,8 @@ The following page is organized based on the method types. Feel free to jump thr
 * inputs (np.ndarray) - input data for trainig
 * targets (np.ndarray) - the target data
 * data_parameters (dict) - data parameters from the data loader, necessary for tracking
-* show_history (bool) - show the loss vs. epoch progress plot (it will be save in mlflow in either case). Default *True*
+* show_log (bool) - show the loss vs. epoch progress plot (it will be save in mlflow in either case). Default *True*
 
----
 
 <pre>
 sapsan.lib.experiments.train.Train.run()
@@ -74,7 +164,6 @@ sapsan.lib.experiments.train.Train.run()
 * axis (int) - dimensionality of the data (2D or 3D). Default *3*
 * flat (bool) - dealing with the flattened data, [C<sub>in</sub>, D\*H\*W], required for sk-learn models: tells how to reassemble the data for plotting slice comparison. Default *False*
 
----
 
 <pre>
 sapsan.lib.experiments.evaluate.Evaluate.run()
@@ -103,7 +192,6 @@ sapsan.lib.experiments.evaluate.Evaluate.run()
 
 * configure (class) - configuration to use for the model. Default *CNN3dConfig*
 
----
 
 <pre>
 sapsan.lib.estimator.CNN3d.train(<i>inputs, target</i>)
@@ -150,7 +238,6 @@ sapsan.lib.estimator.CNN3d.train(<i>inputs, target</i>)
 
 * configure (class) - configuration to use for the model. Default *KRRConfig*
 
----
 
 <pre>
 sapsan.lib.estimator.KRR.train(<i>inputs, target</i>)
@@ -205,7 +292,6 @@ sapsan.lib.estimator.KRR.train(<i>inputs, target</i>)
 * axis (int) - dimensionality of the data (2D or 3D). Default *3*
 * flat (bool) - flatten the data into [C<sub>in</sub>, D\*H\*W]. Required for sk-learn models. Default *False*
 
----
 
 <pre>
 sapsan.lib.data.hdf5_dataset.HDF5Dataset.load()
@@ -348,7 +434,7 @@ sapsan.utils.plot.pdf_plot(<i>series: List[np.ndarray], bins: int = 100, names: 
 
 `Return type`
 
-&nbsp; matplotlib.pyplot.plot object
+&nbsp; matplotlib.pyplot.hist object
 
 ---
 
@@ -368,7 +454,7 @@ sapsan.utils.plot.cdf_plot(<i>series: List[np.ndarray], names: Optional[List[str
 
 `Return type`
 
-&nbsp; matplotlib.pyplot.hist object
+&nbsp; matplotlib.pyplot.plot object
 
 
 ---
@@ -395,13 +481,13 @@ sapsan.utils.plot.slice_plot(<i>series: List[np.ndarray], names: Optional[List[s
 ---
 
 <pre>
-sapsan.utils.plot.log_plot(<i>show_history = True, log_path = 'logs/log.txt'</i>)
+sapsan.utils.plot.log_plot(<i>show_hlog = True, log_path = 'logs/log.txt'</i>)
 </pre>
-&nbsp; plots the training history of train_loss vs. epoch
+&nbsp; plots the training log of train_loss vs. epoch
 
 `Parameters`
 
-* show_history (bool) - show the loss vs. epoch progress plot (it will be save in mlflow in either case). Default *True*
+* show_log (bool) - show the loss vs. epoch progress plot (it will be save in mlflow in either case). Default *True*
 * log_path (str) - path to training log produced by the catalyst wrapper.  Default *'logs/log.txt'*.
 
 `Return`
