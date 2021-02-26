@@ -7,7 +7,7 @@ jupyter notebook sapsan/examples/cnn_example.ipynb
 
 <br/>
 
-## Graphical User Interface (GUI)
+## Graphical User Interface (GUI) - alpha
 
 In the aim to provide a user-friendly experience, while attempting to not sacrifice too much on customizability we have designed a GUI for Sapsan. By utilizing [Streamlit](https://www.streamlit.io/), a python library to build web applications, Sapsan can be fully interacted in the browser running locally. A user can tweak the parameters, edit the portion of the code responsible for the ML model, perform visual layer-by-layer analysis, train/validate, analyze the results, and more.
 
@@ -23,7 +23,7 @@ streamlit run sapsan/examples/GUI/st_intro.py
 
 ## Command Line Interface (CLI)
 
-CLI allows users to create new projects leveraging structure and abstractions of Sapsan providing a unified interface of interaction with the experiments. 
+CLI allows users to create new projects leveraging the structure and abstractions of Sapsan providing a unified interface of interaction with the experiments. 
 
 ### Running CLI
 In order to get started on your own project, proceed as follows:
