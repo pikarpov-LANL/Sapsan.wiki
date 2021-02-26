@@ -12,97 +12,6 @@ The following page is organized based on the method types. Feel free to jump thr
 * [Physics](#physics)
 
 
-# Physics
-
-<pre>
-<b>CLASS</b> sapsan.utils.physics.PowerSpectrum(<i>u: np.ndarray</i>)
-</pre>
-
-&nbsp; sets up to produce a power spectrum
-
-`Parameters`
-* u (np.ndarray) - input velocity in 3D - [3, D, H, W]
-
-`Attributes`
-* k_bins (np.array) - array of k-modes - populated after calculate()
-* Ek_bins (np.array) - array of E(k) - populated after calculate()
-
-
-<pre>
-sapsan.utils.physics.PowerSpectrum.calculate()
-</pre>
-
-&nbsp; calculates the power spectrum
-
-
-<pre>
-sapsan.utils.physics.PowerSpectrum.plot_spectrum(<i>kolmogorov=True, kl_a</i>)
-</pre>
-
-&nbsp; plots the calculated power spectrum
-
-`Parameters`
-* kolmogorov (bool) - plots scaled Kolmogorov's -5/3 spectrum alongside the calculated one. Default *True*
-* kl_A (float) - scaling factor of Kolmogorov's law. Default _np.amax(self.Ek_bins)*1e1_
-
-`Return`
-
-&nbsp;  spectrum plot
-
-`Return Type`
-
-&nbsp;  matplotlib.pyplot.loglog object
-
----
-
-<pre>
-<b>CLASS</b> sapsan.utils.physics.GradientModel(<i>u: np.ndarray, filter_width, delta_u = 1</i>)
-</pre>
-
-&nbsp; sets up to apply a gradient turbulence subgrid model: 
-
-&nbsp; *τ*<sub>*ij*</sub> = 1/12 Δ<sup>2</sup> ∂u<sup>\*</sup><sub>i</sub> ∂u<sup>\*</sup><sub>j</sub>
-
-&nbsp; where Δ is the filter width and u<sup>\*</sup> is the filtered u
-
-
-`Parameters`
-* u (np.ndarray) - input filtered velocity in 3D - [3, D, H, W]
-* filter_width (float) - width of the filter which was applied onto `u`
-* delta_u (float) - distance between the points on the grid to use for scaling. Default *1*
-
-
-<pre>
-sapsan.utils.physics.GradientModel.gradient()
-</pre>
-
-&nbsp; calculated the gradient of the given input data from GradientModel 
-
-`Return`
-
-gradient
-
-`Return Type`
-
-&nbsp; np.ndarray
-
-
-<pre>
-sapsan.utils.physics.GradientModel.model()
-</pre>
-
-&nbsp; calculates the gradient model itself
-
-`Return`
-
-gradient model
-
-`Return Type`
-
-&nbsp; np.ndarray
-
----
-
 # Glossary
 | Variable | Definition |
 | -------- | ---------- |
@@ -534,3 +443,94 @@ sapsan.utils.plot.model_graph(<i>model, shape: np.array, transforms</i>)
 `Return type`
 
 &nbsp; graphviz.Digraph object
+
+<br/>
+
+# Physics
+
+<pre>
+<b>CLASS</b> sapsan.utils.physics.PowerSpectrum(<i>u: np.ndarray</i>)
+</pre>
+
+&nbsp; sets up to produce a power spectrum
+
+`Parameters`
+* u (np.ndarray) - input velocity in 3D - [3, D, H, W]
+
+`Attributes`
+* k_bins (np.array) - array of k-modes - populated after calculate()
+* Ek_bins (np.array) - array of E(k) - populated after calculate()
+
+
+<pre>
+sapsan.utils.physics.PowerSpectrum.calculate()
+</pre>
+
+&nbsp; calculates the power spectrum
+
+
+<pre>
+sapsan.utils.physics.PowerSpectrum.plot_spectrum(<i>kolmogorov=True, kl_a</i>)
+</pre>
+
+&nbsp; plots the calculated power spectrum
+
+`Parameters`
+* kolmogorov (bool) - plots scaled Kolmogorov's -5/3 spectrum alongside the calculated one. Default *True*
+* kl_A (float) - scaling factor of Kolmogorov's law. Default _np.amax(self.Ek_bins)*1e1_
+
+`Return`
+
+&nbsp;  spectrum plot
+
+`Return Type`
+
+&nbsp;  matplotlib.pyplot.loglog object
+
+---
+
+<pre>
+<b>CLASS</b> sapsan.utils.physics.GradientModel(<i>u: np.ndarray, filter_width, delta_u = 1</i>)
+</pre>
+
+&nbsp; sets up to apply a gradient turbulence subgrid model: 
+
+&nbsp; *τ*<sub>*ij*</sub> = 1/12 Δ<sup>2</sup> ∂u<sup>\*</sup><sub>i</sub> ∂u<sup>\*</sup><sub>j</sub>
+
+&nbsp; where Δ is the filter width and u<sup>\*</sup> is the filtered u
+
+
+`Parameters`
+* u (np.ndarray) - input filtered velocity in 3D - [3, D, H, W]
+* filter_width (float) - width of the filter which was applied onto `u`
+* delta_u (float) - distance between the points on the grid to use for scaling. Default *1*
+
+
+<pre>
+sapsan.utils.physics.GradientModel.gradient()
+</pre>
+
+&nbsp; calculated the gradient of the given input data from GradientModel 
+
+`Return`
+
+gradient
+
+`Return Type`
+
+&nbsp; np.ndarray
+
+
+<pre>
+sapsan.utils.physics.GradientModel.model()
+</pre>
+
+&nbsp; calculates the gradient model itself
+
+`Return`
+
+gradient model
+
+`Return Type`
+
+&nbsp; np.ndarray
