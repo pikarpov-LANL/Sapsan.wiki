@@ -33,6 +33,47 @@ sapsan.utils.filter.spectral(<i>im: np.ndarray, fm: int</i>)
 
 &nbsp; np.ndarray
 
+---
+
+<pre>
+sapsan.utils.filter.box(<i>im: np.ndarray, ksize</i>)
+</pre>
+
+&nbsp; [2D] apply a [box filter](https://docs.opencv.org/2.4/modules/imgproc/doc/filtering.html#boxfilter)
+
+`Parameters`
+
+* im (np.ndarray) - input dataset (ex: [C<sub>in</sub>, H, W])
+* ksize - kernel size (ex: ksize = (2,2))
+
+`Return`
+
+&nbsp; filtered dataset
+
+`Return type`
+
+&nbsp; np.ndarray
+
+---
+
+<pre>
+sapsan.utils.filter.box(<i>im: np.ndarray, sigma</i>)
+</pre>
+
+&nbsp; [2D, 3D] apply a [gaussian filter](https://docs.scipy.org/doc/scipy/reference/generated/scipy.ndimage.gaussian_filter.html)
+
+`Parameters`
+
+* im (np.ndarray) - input dataset (ex: [C<sub>in</sub>, H, W])
+* sigma (int or a sequence of ints) - standard deviation for Gaussian kernel. Sigma can be defined for each axis individually
+
+`Return`
+
+&nbsp; filtered dataset
+
+`Return type`
+
+&nbsp; np.ndarray
 
 # Glossary
 | Variable | Definition |
