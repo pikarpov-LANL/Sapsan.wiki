@@ -29,5 +29,15 @@ where *K* is the kernel, chosen to be the radial basis function (gaussian):
 
 ## Physics-Informed Convolutional Autoencoder
 
-Description coming soon. The estimator is based on [Embedding Hard Physical Constraints in Neural Network Coarse-Graining of 3D Turbulence](https://ui.adsabs.harvard.edu/abs/2020arXiv200200021M) by M.T.Arvind et al.
+*Note: Full description coming soon. The estimator is based on [Embedding Hard Physical Constraints in Neural Network Coarse-Graining of 3D Turbulence](https://ui.adsabs.harvard.edu/abs/2020arXiv200200021M) by M.T.Arvind et al.*
+
+The model consists of 2 main parts:
+1. Convolutional Auto-Encoder (trainable)
+2. Static layers enforcing divergence-free condition (constant)
+
+Thus, the latter force the CAE portion of the model to adjust to the curl of A to be 0. Through this, we are effectively enforcing conservation of mass. A schematic of the model is shown below.
+
+<p align="center">
+  <img src="https://github.com/pikarpov-LANL/Sapsan/blob/images/docs/images/PICAE.png" alt="physics-informed cae" width="600">
+</p>
 
