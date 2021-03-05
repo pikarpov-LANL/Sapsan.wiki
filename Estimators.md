@@ -14,7 +14,7 @@ where _D_in_ is the input dimension.
 As final layers, [ReLU](https://pytorch.org/docs/stable/generated/torch.nn.ReLU.html) activation function is used and the data is [linearized](https://pytorch.org/docs/stable/generated/torch.nn.Linear.html). An example model graph for the input data with the spatial dimensions of [16, 16, 16] split into 8 batches is provided below.
 
 <p align="center">
-  <img src="https://github.com/pikarpov-LANL/Sapsan/blob/master/docs/images/cnn_model_graph.png" alt="cnn_model_graph">
+  <img src="https://github.com/pikarpov-LANL/Sapsan/blob/images/docs/images/cnn_model_graph.png" alt="cnn_model_graph">
 </p>
 
 ## Kernel Ridge Regression
