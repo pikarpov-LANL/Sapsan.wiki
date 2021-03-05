@@ -11,3 +11,7 @@ Sapsan is a pipeline for easy Machine Learning implementation in scientific proj
 Feel free to check out a website version with a few examples at [sapsan.app](http://sapsan.app). The interface is identical to the GUI of the local version of Sapsan, except lacking the ability to edit the model code on the fly and to use mlflow for tracking.
 
 Note: currently Sapsan is in beta, but we are actively working on it and introduce new features on a daily basis.
+
+## News and Publications
+
+SIAM News (CSE21) - [*Machine Learning for Supernova Turbulence, March 04, 2021*](https://sinews.siam.org/Details-Page/machine-learning-for-supernova-turbulence)
