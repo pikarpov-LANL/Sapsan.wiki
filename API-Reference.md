@@ -183,7 +183,7 @@ sapsan.lib.estimator.KRR.train(<i>inputs, target</i>)
 
 # Data Loaders
 <pre>
-<b>CLASS</b> sapsan.lib.data.hdf5_dataset.HDF5Dataset(<i> path: str, features: List[str], target: List[str], checkpoints: List[int], batch_size: int = None, checkpoint_data_size: int = None, sampler: Optional[Sampling] = None, time_granularity: float = 1, features_label: Optional[List[str]] = None, target_label: Optional[List[str]] = None, axis: int = 3, flat: bool = False</i>)
+<b>CLASS</b> sapsan.lib.data.hdf5_dataset.HDF5Dataset(<i> path: str, features: List[str], target: List[str], checkpoints: List[int], batch_size: int = None, input_size: int = None, sampler: Optional[Sampling] = None, time_granularity: float = 1, features_label: Optional[List[str]] = None, target_label: Optional[List[str]] = None, axis: int = 3, flat: bool = False</i>)
 </pre>
 &nbsp; hdf5 data loader class
 
@@ -194,7 +194,7 @@ sapsan.lib.estimator.KRR.train(<i>inputs, target</i>)
 * target (List[str]) - list of target features to load
 * checkpoints (List[int]) - list of checkpoints to load
 * batch_size (int) - dimension of a batch in each axis
-* checkpoint_data_size (int) - dimension of the loaded data in each axis
+* input_size (int) - dimension of the loaded data in each axis
 * sampler (object)- what sample to use (ex: EquidistanceSampling(...))
 * time_granularity (float) - what is the time separation (dt) between checkpoints. Default *1*
 * features_label ([List[str]) - hdf5 data label for the train features. Default *list(file.keys())[-1], i.e. last one in hdf5 file*
@@ -262,13 +262,13 @@ sapsan.utils.shapes.split_square_by_batch(<i>data: np.ndarray, size: int, batch_
 ---
 
 <pre>
-sapsan.utils.shapes.combine_cubes(<i>cubes: np.ndarray, checkpoint_size: int, batch_size: int</i>)
+sapsan.utils.shapes.combine_cubes(<i>cubes: np.ndarray, input_size: int, batch_size: int</i>)
 </pre>
 &nbsp; [3D] - reverse of `split_cube_by_batch` function
 
 `Parameters`
 * cubes (np.ndarray) - input 3D data, [N, C<sub>in</sub>, D<sub>b</sub>, H<sub>b</sub>, W<sub>b</sub>]
-* checkpoint_size (int) - dimensionality of the original data in each axis
+* input_size (int) - dimensionality of the original data in each axis
 * batch_size (int) - dimensionality of the batch in each axis
 
 `Return`
