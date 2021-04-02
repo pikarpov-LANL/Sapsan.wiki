@@ -1,6 +1,64 @@
 ## How to construct a graph of the model
 A tutorial on how to produce a graph of your model (conventional and custom) is coming soon! In the meantime, please refer to sapsan.utils.plot.model_graph, found in the [API Reference](https://github.com/pikarpov-LANL/Sapsan/wiki/API-Reference).
 
+## Example
+
+```python
+from sapsan.lib.estimator import CNN3d, CNN3dConfig
+from sapsan.utils.plot import model_graph
+
+estimator = CNN3d(config=CNN3dConfig())
+model_graph(model = estimator.model, shape = [1,1,32,32,32])
+```
+
+## Details
+
+`shape` of the input data is in the format [N, C<sub>in</sub>, D<sub>b</sub>, H<sub>b</sub>, W<sub>b</sub>], where C<sub>in</sub>=1. If provided C<sub>in</sub> != 1, then it will automatically be changed to 1.
+  
+
+`transforms` allow you to adjust the graph to your liking. For example, they can allow you to combine layers to be displayed in a single box, instead of separate.
+
 ## Limitations
 
-Model must be a PyTorch, TensorFlow, or Keras-with-TensorFlow-backend model. Thus, if you are writing your own custom layers from scratch, then it is not possible to construct a model graph automatically using the method above (ex: can't construct a graph for PICAE, since physics-informed layers are not relaying on PyTorch).
+* The input shape must be in the form [N, C<sub>in</sub>, D<sub>b</sub>, H<sub>b</sub>, W<sub>b</sub>], where __C<sub>in</sub>=1__. The graph builder only accepts 1 channel, but if you have _custom_ layers that _require_ 3-channel (ex: u<sub>x</sub>, u<sub>y</sub>, u<sub>z</sub>) input for initialization, then it is not possible to construct a model graph automatically using the method above (ex: can't construct a graph for PICAE, since physics-informed layers are not relaying on PyTorch).
+
+* `model` input param must be a PyTorch, TensorFlow, or Keras-with-TensorFlow-backend model.
+
+## API for model_graph
+
+<pre>
+sapsan.utils.plot.model_graph(<i>model, shape: np.array, transforms</i>)
+</pre>
+&nbsp; creates a graph of the ML model (needs graphviz to be installed)
+
+&nbsp; The method is based on [hiddenlayer](https://github.com/waleedka/hiddenlayer) originally written by Waleed Abdulla.
+
+`Parameters`
+
+* model (object) - initialized pytorch or tensorflow model
+* shape (np.array) - shape of the input array in the form [N, C<sub>in</sub>, D<sub>b</sub>, H<sub>b</sub>, W<sub>b</sub>], where C<sub>in</sub>=1
+* transforms (list[methods]) - a list of hiddenlayer transforms to be applied (*Fold, FoldId, Prune, PruneBranch, FoldDuplicates, Rename*). Default:
+```python
+> import sapsan.utils.hiddenlayer as hl
+> transforms = [
+                hl.transforms.Fold("Conv > MaxPool > Relu", "ConvPoolRelu"),
+                hl.transforms.Fold("Conv > MaxPool", "ConvPool"),    
+                hl.transforms.Prune("Shape"),
+                hl.transforms.Prune("Constant"),
+                hl.transforms.Prune("Gather"),
+                hl.transforms.Prune("Unsqueeze"),
+                hl.transforms.Prune("Concat"),
+                hl.transforms.Rename("Cast", to="Input"),
+                hl.transforms.FoldDuplicates()
+               ]
+```
+
+`Return`
+
+&nbsp; graph of a model
+
+`Return type`
+
+&nbsp; graphviz.Digraph object
+
+<br/>
