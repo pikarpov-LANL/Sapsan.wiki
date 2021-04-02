@@ -104,13 +104,13 @@ sapsan.lib.experiments.evaluate.Evaluate.run()
 
 
 <pre>
-sapsan.lib.estimator.CNN3d.train(<i>inputs, target</i>)
+sapsan.lib.estimator.CNN3d.train(<i>loaders</i>)
 </pre>
 &nbsp; setup the the model
 
 `Parameters`
 
-* loaders (collections.OrderedDict) - input and target data used for both training (loaders['train']) and validation (loaders['valid']). The data is contained in `torch.utils.data.dataloader.DataLoader` type.
+* loaders (collections.OrderedDict) - input and target data used for both training (loaders['train']) and validation (loaders['valid']). The data is contained in `torch.utils.data.dataloader.DataLoader` type
 
 `Return`
 
@@ -123,14 +123,13 @@ sapsan.lib.estimator.CNN3d.train(<i>inputs, target</i>)
 ---
 
 <pre>
-<b>CLASS</b> sapsan.lib.estimator.CNN3dConfig(<i>n_epochs, batch_dim, patience, min_delta, logdir, *args, **kwargs</i>)
+<b>CLASS</b> sapsan.lib.estimator.CNN3dConfig(<i>n_epochs, patience, min_delta, logdir, *args, **kwargs</i>)
 </pre>
 &nbsp; configuration for the CNN3d - based on pytorch and catalyst libraries
 
 `Parameters`
 
 * n_epochs (int) - number of epochs. Default *1*
-* batch_dim (int) - dimension of a batch in each axis. Default *64*
 * patience (int) - number of epochs with no improvement after which training will be stopped. Default *10*
 * min_delta (float) -  minimum change in the monitored metric to qualify as an improvement, i.e. an absolute change of less than min_delta, will count as no improvement. Default *1e-5*
 * log_dir (int) - path to store the logs. Default *./logs/*
@@ -146,18 +145,17 @@ sapsan.lib.estimator.CNN3d.train(<i>inputs, target</i>)
 
 `Parameters`
 
-* configure (class) - configuration to use for the model. Default *CNN3dConfig*
+* configure (class) - configuration to use for the model. Default *PICAEConfig*
 
 
 <pre>
-sapsan.lib.estimator.PICAE.train(<i>inputs, target</i>)
+sapsan.lib.estimator.PICAE.train(<i>loaders</i>)
 </pre>
 &nbsp; setup the the model
 
 `Parameters`
 
-* inputs (np.ndarray) - input data for trainig
-* target (np.ndarray) - the target data
+* loaders (collections.OrderedDict) - input and target data used for both training (loaders['train']) and validation (loaders['valid']). The data is contained in `torch.utils.data.dataloader.DataLoader` type
 
 `Return`
 
@@ -170,7 +168,8 @@ sapsan.lib.estimator.PICAE.train(<i>inputs, target</i>)
 ---
 
 <pre>
-<b>CLASS</b> sapsan.lib.estimator.CNN3dConfig(<i>n_epochs, batch_dim, patience, min_delta, logdir, *args, **kwargs</i>)
+<b>CLASS</b> sapsan.lib.estimator.PICAEConfig(<i>n_epochs, patience, min_delta, logdir, 
+                                                 nfilters, kernel_size, enc_nlayers, dec_nlayers, *args, **kwargs</i>)
 </pre>
 &nbsp; configuration for the CNN3d - based on pytorch and catalyst libraries
 
@@ -181,7 +180,10 @@ sapsan.lib.estimator.PICAE.train(<i>inputs, target</i>)
 * patience (int) - number of epochs with no improvement after which training will be stopped. Default *10*
 * min_delta (float) -  minimum change in the monitored metric to qualify as an improvement, i.e. an absolute change of less than min_delta, will count as no improvement. Default *1e-5*
 * log_dir (int) - path to store the logs. Default *./logs/*
-
+* nfilters (int) - the output dim for each convolutional layer, which is the number of "filters" learned by that layer. Default *6*
+* kernel_size (tuple) - size of the convolutional kernel. Default *(3,3,3)*
+* enc_layers (int) - number of encoding layers. Default *3*
+* dec_layers (int) - number of decoding layers. Default *3*
 
 ---
 
