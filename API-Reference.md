@@ -49,11 +49,11 @@ sapsan.lib.experiments.train.Train.run()
 
 `Return`
 
-&nbsp; runtime 
+&nbsp; trained model
 
 `Return type`
 
-&nbsp; dict
+&nbsp; pytorch or sklearn or custom type
 
 ---
 
