@@ -110,6 +110,52 @@ sapsan.lib.estimator.CNN3d.train(<i>inputs, target</i>)
 
 `Parameters`
 
+* loaders (collections.OrderedDict) - input and target data used for both training (loaders['train']) and validation (loaders['valid']). The data is contained in `torch.utils.data.dataloader.DataLoader` type.
+
+`Return`
+
+&nbsp; trained model
+
+`Return type`
+
+&nbsp; pytorch model
+
+---
+
+<pre>
+<b>CLASS</b> sapsan.lib.estimator.CNN3dConfig(<i>n_epochs, batch_dim, patience, min_delta, logdir, *args, **kwargs</i>)
+</pre>
+&nbsp; configuration for the CNN3d - based on pytorch and catalyst libraries
+
+`Parameters`
+
+* n_epochs (int) - number of epochs. Default *1*
+* batch_dim (int) - dimension of a batch in each axis. Default *64*
+* patience (int) - number of epochs with no improvement after which training will be stopped. Default *10*
+* min_delta (float) -  minimum change in the monitored metric to qualify as an improvement, i.e. an absolute change of less than min_delta, will count as no improvement. Default *1e-5*
+* log_dir (int) - path to store the logs. Default *./logs/*
+
+
+---
+
+
+<pre>
+<b>CLASS</b> sapsan.lib.estimator.PICAE(<i>config=PICAEConfig</i>)
+</pre>
+&nbsp; Convolutional Auto Encoder with Divergence-Free Kernel and with periodic padding. Further details can be found on the [PICAE page](https://github.com/pikarpov-LANL/Sapsan/wiki/Estimators/_edit#physics-informed-convolutional-autoencoder)
+
+`Parameters`
+
+* configure (class) - configuration to use for the model. Default *CNN3dConfig*
+
+
+<pre>
+sapsan.lib.estimator.PICAE.train(<i>inputs, target</i>)
+</pre>
+&nbsp; setup the the model
+
+`Parameters`
+
 * inputs (np.ndarray) - input data for trainig
 * target (np.ndarray) - the target data
 
