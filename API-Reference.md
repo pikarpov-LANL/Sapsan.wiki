@@ -229,15 +229,15 @@ sapsan.lib.estimator.KRR.train(<i>loaders</i>)
 
 # Data Loaders
 <pre>
-<b>CLASS</b> sapsan.lib.data.hdf5_dataset.HDF5Dataset(<i> path: str, features: List[str], target: List[str], checkpoints: List[int], batch_size: int = None, input_size: int = None, sampler: Optional[Sampling] = None, time_granularity: float = 1, features_label: Optional[List[str]] = None, target_label: Optional[List[str]] = None, axis: int = 3, flat: bool = False</i>)
+<b>CLASS</b> sapsan.lib.data.hdf5_dataset.HDF5Dataset(<i> path: str, features: List[str], target: List[str], checkpoints: List[int], batch_size: int = None, input_size: int = None, sampler: Optional[Sampling] = None, time_granularity: float = 1, features_label: Optional[List[str]] = None, target_label: Optional[List[str]] = None, flat: bool = False, shuffle: bool=False, train_fraction = None</i>)
 </pre>
 &nbsp; hdf5 data loader class
 
 `Parameters`
 
 * path (str) - path to the data in the following format: `"data/t_{checkpoint:1.0f}/{feature}_data.h5"`
-* features (List[str]) - list of train features to load
-* target (List[str]) - list of target features to load
+* features (List[str]) - list of train features to load. Default *['not_specified_data']* 
+* target (List[str]) - list of target features to load. Default *None*
 * checkpoints (List[int]) - list of checkpoints to load
 * batch_size (int) - dimension of a batch in each axis
 * input_size (int) - dimension of the loaded data in each axis
@@ -245,14 +245,45 @@ sapsan.lib.estimator.KRR.train(<i>loaders</i>)
 * time_granularity (float) - what is the time separation (dt) between checkpoints. Default *1*
 * features_label ([List[str]) - hdf5 data label for the train features. Default *list(file.keys())[-1], i.e. last one in hdf5 file*
 * target_label (List[str]) - hdf5 data label for the target features. Default *list(file.keys())[-1], i.e. last one in hdf5 file*
-* axis (int) - dimensionality of the data (2D or 3D). Default *3*
 * flat (bool) - flatten the data into [C<sub>in</sub>, D\*H\*W]. Required for sk-learn models. Default *False*
+* shuffle (bool) - shuffle the dataset. Default *False*
+* train_fraction (float or int) - a fraction of the dataset to be used for training (accessed through loaders['train']). The rest will be used for validation (accessed through loaders['valid']). If *int* is provided, then that number of *batches* will be used for training. If *float* is provided, then it will try to split the data either by batch or by actually slicing the data cube into smaller chunks. Default *None*
+
+<pre>
+sapsan.lib.data.hdf5_dataset.HDF5Dataset.load_numpy()
+</pre>
+&nbsp; hdf5 data loader method - call it to load the data as a numpy array. If *targets* are not specified, than only features will be loaded (hence you can just load 1 dataset at a time).
+
+`Return`
+
+&nbsp; loaded a dataset as a numpy array
+
+`Return type`
+
+&nbsp; np.ndarray, np.ndarray
+
+<pre>
+sapsan.lib.data.hdf5_dataset.HDF5Dataset.convert_to_torch([x, y])
+</pre>
+&nbsp; Splits numpy arrays into batches and converts to torch dataloader
+
+`Parameters`
+
+* [x, y] (list or np.ndarray) - a list of input datasets to batch and convert to torch loaders
+
+`Return`
+
+&nbsp; loaders{'train':training_data, 'valid':validation_data}
+
+`Return type`
+
+&nbsp; collections.OrderedDict{'train': torch.utils.data.dataloader.DataLoader,'valid': torch.utils.data.dataloader.DataLoader }
 
 
 <pre>
 sapsan.lib.data.hdf5_dataset.HDF5Dataset.load()
 </pre>
-&nbsp; hdf5 data loader method - call it to load the data
+&nbsp; Loads, splits into batches, and converts into torch dataloader. Effectively combines .load_numpy and .convert_to_torch
 
 `Return`
 
