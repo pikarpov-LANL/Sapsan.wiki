@@ -168,8 +168,7 @@ sapsan.lib.estimator.PICAE.train(<i>loaders</i>)
 ---
 
 <pre>
-<b>CLASS</b> sapsan.lib.estimator.PICAEConfig(<i>n_epochs, patience, min_delta, logdir, 
-                                                 nfilters, kernel_size, enc_nlayers, dec_nlayers, *args, **kwargs</i>)
+<b>CLASS</b> sapsan.lib.estimator.PICAEConfig(<i>n_epochs, patience, min_delta, logdir, nfilters, kernel_size, enc_nlayers, dec_nlayers, *args, **kwargs</i>)
 </pre>
 &nbsp; configuration for the CNN3d - based on pytorch and catalyst libraries
 
@@ -198,14 +197,13 @@ sapsan.lib.estimator.PICAE.train(<i>loaders</i>)
 
 
 <pre>
-sapsan.lib.estimator.KRR.train(<i>inputs, target</i>)
+sapsan.lib.estimator.KRR.train(<i>loaders</i>)
 </pre>
 &nbsp; setup the the model
 
 `Parameters`
 
-* inputs (np.ndarray) - input data for trainig
-* target (np.ndarray) - the target data
+* loaders (collections.OrderedDict) - input and target data used for both training (loaders['train']) and validation (loaders['valid']). The data is contained in `np.ndarray` type
 
 `Return`
 
