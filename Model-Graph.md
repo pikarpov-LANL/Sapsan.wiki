@@ -1,5 +1,5 @@
 ## How to construct a graph of the model
-A tutorial on how to produce a graph of your model (conventional and custom) is coming soon! In the meantime, please refer to sapsan.utils.plot.model_graph, found in the [API Reference](https://github.com/pikarpov-LANL/Sapsan/wiki/API-Reference).
+This a page describing in detail how to construct nice-looking graphs of your model automatically.
 
 ## Example
 
@@ -16,7 +16,7 @@ model_graph(model = estimator.model, shape = [1,1,32,32,32])
 `shape` of the input data is in the format [N, C<sub>in</sub>, D<sub>b</sub>, H<sub>b</sub>, W<sub>b</sub>], where C<sub>in</sub>=1. If provided C<sub>in</sub> != 1, then it will automatically be changed to 1.
   
 
-`transforms` allow you to adjust the graph to your liking. For example, they can allow you to combine layers to be displayed in a single box, instead of separate.
+`transforms` allow you to adjust the graph to your liking. For example, they can allow you to combine layers to be displayed in a single box, instead of separate. Please refer to the [API of model_graph](##API-for-model_graph) to see what options are available for transformations.
 
 ## Limitations
 
