@@ -247,7 +247,7 @@ sapsan.lib.estimator.KRR.train(<i>loaders</i>)
 * target_label (List[str]) - hdf5 data label for the target features. Default *list(file.keys())[-1], i.e. last one in hdf5 file*
 * flat (bool) - flatten the data into [C<sub>in</sub>, D\*H\*W]. Required for sk-learn models. Default *False*
 * shuffle (bool) - shuffle the dataset. Default *False*
-* train_fraction (float or int) - a fraction of the dataset to be used for training (accessed through loaders['train']). The rest will be used for validation (accessed through loaders['valid']). If *int* is provided, then that number of *batches* will be used for training. If *float* is provided, then it will try to split the data either by batch or by actually slicing the data cube into smaller chunks. Default *None*
+* train_fraction (float or int) - a fraction of the dataset to be used for training (accessed through loaders['train']). The rest will be used for validation (accessed through loaders['valid']). If *int* is provided, then that number of *batches* will be used for training. If *float* is provided, then it will try to split the data either by batch or by actually slicing the data cube into smaller chunks. Default *None* - training data will be used for validation, effectively skipping the latter.
 
 <pre>
 sapsan.lib.data.hdf5_dataset.HDF5Dataset.load_numpy()
