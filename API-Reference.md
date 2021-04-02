@@ -28,7 +28,7 @@ The following page is organized based on the method types. Feel free to jump thr
 # Train/Evaluate
 
 <pre>
-<b>CLASS</b> sapsan.lib.experiments.train.Train(<i>backend: ExperimentBackend, model: Estimator, inputs: np.ndarray, targets: np.ndarray, data_parameters: dict, show_log = True</i>)
+<b>CLASS</b> sapsan.lib.experiments.train.Train(<i>backend: ExperimentBackend, model: Estimator, loaders: dict, data_parameters: dict, show_log = True</i>)
 </pre>
 
 &nbsp; call Train to set up your run
@@ -36,8 +36,7 @@ The following page is organized based on the method types. Feel free to jump thr
 `Parameters`
 * backend (object) - backend to track the experiment
 * model (object) - model to use for training
-* inputs (np.ndarray) - input data for trainig
-* targets (np.ndarray) - the target data
+* loaders (dict) - contains input and target data (loaders['train'], loaders['valid']). Datasets themselves can be either in torch loader format or numpy arrays, depending on the model used
 * data_parameters (dict) - data parameters from the data loader, necessary for tracking
 * show_log (bool) - show the loss vs. epoch progress plot (it will be save in mlflow in either case). Default *True*
 
@@ -59,7 +58,7 @@ sapsan.lib.experiments.train.Train.run()
 ---
 
 <pre>
-<b>CLASS</b> sapsan.lib.experiments.evaluate.Evaluate(<i>backend: ExperimentBackend, model: Estimator, inputs: np.ndarray, targets: np.ndarray, data_parameters: dict, cmap: str = 'plasma', axis: int = 3, flat: bool = False</i>)
+<b>CLASS</b> sapsan.lib.experiments.evaluate.Evaluate(<i>backend: ExperimentBackend, model: Estimator, loaders: dict, data_parameters: dict, cmap: str = 'plasma', axis: int = 3, flat: bool = False</i>)
 </pre>
 
 &nbsp; call Evaluate to set up the testing of the trained model
@@ -67,8 +66,7 @@ sapsan.lib.experiments.train.Train.run()
 `Parameters`
 * backend (object) - backend to track the experiment
 * model (object) - model to use for testing
-* inputs (np.ndarray) - input data for testing
-* targets (np.ndarray) - the target data
+* loaders (dict) - contains input and target data (loaders['train'], loaders['valid']). Datasets have to be numpy arrays
 * data_parameters (dict) - data parameters from the data loader, necessary for tracking
 * cmap (str) - matplotlib colormap to use for slice plots. Default *plasma*.
 * axis (int) - dimensionality of the data (2D or 3D). Default *3*
