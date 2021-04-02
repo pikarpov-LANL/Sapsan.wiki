@@ -14,6 +14,6 @@ Note: currently Sapsan is in beta, but we are actively working on it and introdu
 
 ## News and Publications
 
-SIAM News (CSE21) - [*Machine Learning for Supernova Turbulence, March 04, 2021*](https://sinews.siam.org/Details-Page/machine-learning-for-supernova-turbulence)
+SIAM News (CSE21) - [*Machine Learning for Supernova Turbulence*](https://sinews.siam.org/Details-Page/machine-learning-for-supernova-turbulence), March 4, 2021
 
-Provectus Press Release - [*Provectus Brings Machine Learning to Numerical Astrophysics, Helping Simulate Turbulence in Supernovae Models*](https://provectus.com/provectus-machine-learning-numerical-astrophysics-supernovae-turbulence/)
+Provectus IT Press Release - [*Provectus Brings Machine Learning to Numerical Astrophysics, Helping Simulate Turbulence in Supernovae Models*](https://provectus.com/provectus-machine-learning-numerical-astrophysics-supernovae-turbulence/), March 9, 2021
