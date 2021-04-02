@@ -16,7 +16,7 @@ model_graph(model = estimator.model, shape = [1,1,32,32,32])
 `shape` of the input data is in the format [N, C<sub>in</sub>, D<sub>b</sub>, H<sub>b</sub>, W<sub>b</sub>], where C<sub>in</sub>=1. If provided C<sub>in</sub> != 1, then it will automatically be changed to 1.
   
 
-`transforms` allow you to adjust the graph to your liking. For example, they can allow you to combine layers to be displayed in a single box, instead of separate. Please refer to the [API of model_graph](##API-for-model_graph) to see what options are available for transformations.
+`transforms` allow you to adjust the graph to your liking. For example, they can allow you to combine layers to be displayed in a single box, instead of separate. Please refer to the [API of model_graph](#API-for-model_graph) to see what options are available for transformations.
 
 ## Limitations
 
