@@ -1,17 +1,23 @@
 ## Install Sapsan
-#### 1. Clone from git (recommended)
+
+#### 1. Install PyTorch (prerequisite)
+
+Sapsan can be run on both cpu and gpu. Below are the requirements for each version
+||||
+| ------------- |-------------| -----|
+| CPU | torch>=1.7.1       | torchvision>=0.8.2       |
+| GPU | torch>=1.7.1+cu110 | torchvision>=0.8.2+cu110 |
+
+Please follow the instructions on [PyTorch](https://pytorch.org/get-started/locally/) to install either version. CUDA>=11.0 can be installed directly with PyTorch as well.
+
+#### 2. Clone from git (recommended)
 ```shell script
 git clone https://github.com/pikarpov-LANL/Sapsan.git
 cd Sapsan/
 python setup.py install
 ```
 
-For **GPU** enabled version change the last line to
-```shell script
-python setup_gpu.py install
-```
-
-#### 2. Install via pip (cpu-only)
+#### OR Install via pip
 ```shell script
 pip install sapsan
 ```
