@@ -18,12 +18,6 @@ In order to try out Sapsan's GUI, start a streamlit instance to open in a browse
 streamlit run sapsan/examples/GUI/st_intro.py
 ```
 
-# Web
-### Google-Colab
-https://colab.research.google.com/drive/19_6fnvhKS5ZvsxX_RppKUTjQU_V7C35o?usp=sharing
-
-
-
 ### Sample Data
 
 The [data](sapsan/examples/data/t0) for the examples has been sourced from [JHTDB](http://turbulence.pha.jhu.edu/). Specifically the [Forced MHD Dataset](http://turbulence.pha.jhu.edu/Forced_MHD_turbulence.aspx) (1024<sup>3</sup>) has been used as a starting point.
