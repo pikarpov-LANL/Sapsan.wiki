@@ -1,16 +1,25 @@
-# Overview
+## Overview
 
- ### [Installation](Installation)
- ### [Examples](Examples)
- ### [Interfaces](Interfaces)
+ #### [Installation](Installation)
 
-# Tutorials
+<details open>
+<font size=100><summary>Examples</summary></font>
 
- ### [Custom Estimator](Custom-Estimator)
- ### [Custom Docker](Custom-Docker)
- ### [Model Graph](Model-Graph)
++ <a href="https://github.com/pikarpov-LANL/Sapsan/wiki/Local">Local</a>
++ <a href="https://github.com/pikarpov-LANL/Sapsan/wiki/Web">Web</a>
+</details>
 
-# Technical Details
- ### [Structure](Structure)
- ### [Estimators](Estimators)
- ### [API Reference](API-Reference)
+ #### [Interfaces](Interfaces)
+
+
+
+## Tutorials
+
+ #### [Custom Estimator](Custom-Estimator)
+ #### [Custom Docker](Custom-Docker)
+ #### [Model Graph](Model-Graph)
+
+## Technical Details
+ #### [Structure](Structure)
+ #### [Estimators](Estimators)
+ #### [API Reference](API-Reference)
