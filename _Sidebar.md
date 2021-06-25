@@ -2,9 +2,9 @@
 
 - [Installation](installation)
 - Examples
-  * [Local](#local)
-  * [Web](#web)
-- [Interfaces](#interfaces)
+  * [Local](local)
+  * [Web](web)
+- [Interfaces](interfaces)
 
 ### Tutorials
 
