@@ -9,3 +9,8 @@ Proceed via the link [cnn_example.ipynb on google-colab](https://colab.research.
 Sapsan's GUI is powered by [streamlit](https://streamlit.io/). A short demo with the CNN example has been setup on google cloud. 
 
 Try it out on [sapsan.app](https://sapsan.app)
+
+<p align="center">
+  <img src="https://github.com/pikarpov-LANL/Sapsan/blob/images/docs/images/sapsan_gui.png" alt="cnn_model_graph">
+</p>
+
