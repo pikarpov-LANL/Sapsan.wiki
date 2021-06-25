@@ -4,7 +4,7 @@ You can play around with the CNN example on the google-colab. Besides the initia
 
 Proceed via the link [cnn_example.ipynb on google-colab](https://colab.research.google.com/drive/19_6fnvhKS5ZvsxX_RppKUTjQU_V7C35o?usp=sharing).
 
-## GUI web demo
+## GUI Web Demo
 
 Sapsan's GUI is powered by [streamlit](https://streamlit.io/). A short demo with the CNN example has been setup on google cloud. 
 
