@@ -1,6 +1,6 @@
 ### Overview
 
-- [Installation](#installation)
+- [Installation](installation)
 - Examples
   * [Local](#local)
   * [Web](#web)
