@@ -1,10 +1,10 @@
-### Jupyter Notebook on Google-Colab
+## Jupyter Notebook on Google-Colab
 
 You can play around with the CNN example on the google-colab. Besides the initial setup in the first cell, the rest of the notebook is identical to the one on github.
 
 Proceed via the link [cnn_example.ipynb on google-colab](https://colab.research.google.com/drive/19_6fnvhKS5ZvsxX_RppKUTjQU_V7C35o?usp=sharing).
 
-### GUI web demo
+## GUI web demo
 
 Sapsan's GUI is powered by [streamlit](https://streamlit.io/). A short demo with the CNN example has been setup on google cloud. 
 
