@@ -27,7 +27,7 @@ Every estimator consists of 3 classes:
 3. AlgorithmName
    * Set the [Optimizer](https://pytorch.org/docs/stable/optim.html)
    * Set the [Loss Functions](https://pytorch.org/docs/stable/nn.html#loss-functions)
-   * Set the Scheduler
+   * Set the [Scheduler](https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate)
    * Set the Model (based on AlgorithmNameModel & AlgorithmNameConfig)
 
 ```python
