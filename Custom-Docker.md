@@ -12,12 +12,14 @@ While you can write and handle Docker containers in any fashion you want, Sapsan
 
 That's it! Now there won't be any struggle or emails to you, the author, about the setup and configuration of your methods!
 
-In order to make this work, we will need to set up a Dockerfile, build a container, and run it. The latter steps are combined into a Makefile. When it comes to publishing your Docker you have 2 options: share the Docker setup files for the container to be built on-site (_recommended_) or release the Docker container itself (_can be very heavy_). In this article, we will first discuss the Docker setup and then the release options.
+In order to make this work, we will need to set up a Dockerfile, build a container, and run it. The latter steps are combined into a Makefile. When it comes to publishing your Docker, share the Docker setup files for the container to be built on-site. In this article, we will first discuss the Docker setup and then the release options.
+
+_Note: make sure Docker is installed on your machine as per [instructions](https://github.com/pikarpov-LANL/Sapsan/wiki/Installation#install-docker-optional)._
 
 # Docker Setup
 ### Dockerfile
 
-The [template](https://github.com/pikarpov-LANL/Sapsan/blob/images/Dockerfile) below is located in the root directory of Sapsan. Feel free to edit it to your liking, such as adding further packages to install outside of Sapsan, name of working directories and etc.
+The [template](https://github.com/pikarpov-LANL/Sapsan/blob/images/Dockerfile) below is located in the root directory of Sapsan. Feel free to edit it to your likings, such as adding further packages to install outside of Sapsan, name of working directories and etc.
 
 ```shell script
 FROM python:3.8.5-slim
@@ -60,7 +62,7 @@ make run-container
 
 # Release Your Docker
 
-### Providing the Setup Files
+### Provide the Setup Files
 
 In order for someone to reproduce your results, you will need to provide:
 
@@ -69,7 +71,7 @@ In order for someone to reproduce your results, you will need to provide:
 3. Jupyter Notebook
 4. Training Data
 
-The virtual environment will be built from the ground up on the user's local machine. This is the easiest way to share your code, since, besides the training data, the other files won't weigh anything.
+The virtual environment will be built from the ground up on the user's local machine. Besides the training data, the other files won't weigh anything. The only pre-requisite is to have the Docker installed, which can be done through `pip`.
 
 
 
