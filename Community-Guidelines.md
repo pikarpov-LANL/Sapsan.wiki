@@ -25,8 +25,8 @@ from .custom_model.custom_model import Custom_Model, Custom_ModelConfig
 Once approved, your model will be included in automatic testing on _push_ for all future Sapsan releases.
 
 # Analytical Tools
-We use a huge variety of tools to analyze our results depending on the problem at hand. Sapsan certainly won't be able to cover everything, but it tries to cover the most general ones (i.e. power spectrum). If there is something major missing, please write about it in the [Issues](https://github.com/pikarpov-LANL/Sapsan/issues) or create a [Pull Request](https://github.com/pikarpov-LANL/Sapsan/pulls). For the latter, the tools should be added into `sapsan/utils`. You can further add to either
-1. `plot.py` as a separate `function` if it is a visual analysis (i.e. plotting probability density function) 
+We use a huge variety of tools to analyze our results depending on the problem at hand. Sapsan certainly won't be able to cover everything, but it tries to cover the most general ones (e.g. power spectrum). If there is something major missing, please write about it in the [Issues](https://github.com/pikarpov-LANL/Sapsan/issues) or create a [Pull Request](https://github.com/pikarpov-LANL/Sapsan/pulls). For the latter, the tools should be added into `sapsan/utils`. You can further add to either
+1. `plot.py` as a separate `function` if it is a visual analysis (e.g. plotting probability density function) 
 2. `physics.py` as a separate `Class` for any type of physics-based calculations
 3. Anything custom is fine too
 
