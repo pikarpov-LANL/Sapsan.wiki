@@ -38,9 +38,14 @@ sudo apt-get install graphviz
 
 <br/>
 
-## Install through Docker
+## Install Docker (optional)
 
-You can build a docker setup with the following:
+In order to run Sapsan through Docker or build your own container to share, you will need to install it
+```shell script
+pip install docker
+```
+
+Next, you can build a docker setup with the following:
 
 ```shell script
 make build-container
