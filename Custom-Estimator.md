@@ -1,5 +1,6 @@
 Sapsan makes it easy to get started on designing your own ML model layer-by-layer.
 
+## Command-line Interface (CLI)
 The easiest would be to start by:
 
 ```shell script
