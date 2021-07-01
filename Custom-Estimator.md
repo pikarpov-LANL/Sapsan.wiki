@@ -17,6 +17,19 @@ The template is structured to utilize a custom backend `sapsan.lib.estimator.cnn
 
 ## Estimator Template
 
+Every estimator consists of 3 classes:
+1. AlgorithmNameModel
+   * define your ML layers
+   * forward function (layer order)
+2. AlgorithmNameConfig
+   * set parameters (e.g. number of epochs) - usually set through a high-level interface (e.g. a [jupyter notebook](https://github.com/pikarpov-LANL/Sapsan/blob/master/sapsan/examples/cnn_example.ipynb))
+   * add custom parameters to be tracked by MLflow
+3. AlgorithmName
+   * Set the [Optimizer](https://pytorch.org/docs/stable/optim.html)
+   * Set the [Loss Functions](https://pytorch.org/docs/stable/nn.html#loss-functions)
+   * Set the Scheduler
+   * Set the Model (based on AlgorithmNameModel & AlgorithmNameConfig)
+
 ```python
 """
 Estimator Template
