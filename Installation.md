@@ -46,10 +46,11 @@ You can build a docker setup with the following:
 make build-container
 ```
 
-this will create and run a container named `sapsan-docker`, launching a jupyter notebook at `localhost:7654`
+this will create a container named `sapsan-docker`.
 
-If you want to run the container again, type:
+If you want to run the container, type:
 
 ```shell script
 make run-container
 ```
+a Jupyter notebook will be launched at `localhost:7654`
