@@ -5,6 +5,7 @@
   * [Local](local)
   * [Web](web)
 - [Interfaces](interfaces)
+- [Community Guidelines](Community-Guidelines)
 
 ### Tutorials
 
