@@ -33,8 +33,7 @@ Every estimator consists of 3 classes:
 ```python
 """
 Estimator Template
-Please replace everything between triple quotes to create
-your custom estimator.
+Please replace everything between triple quotes to create your custom estimator.
 """
 import json
 import numpy as np
