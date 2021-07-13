@@ -297,8 +297,8 @@ sapsan.lib.data.data_functions.get_loader_shape()
 &nbsp; Returns the shape of the loaded tensors - the loaded data that has been split into `train` and `valid` datasets.
 
 `Parameters`
-loaders (torch Dataloader) - the loader passed for training
-name (str) - name of the dataset in the loaders; usually either `train` or `valid`. Default *None* - chooses the first entry in loaders.
+* loaders (torch Dataloader) - the loader of tensors passed for training
+* name (str) - name of the dataset in the loaders; usually either `train` or `valid`. Default *None* - chooses the first entry in loaders.
 
 `Return`
 
