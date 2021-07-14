@@ -1,4 +1,4 @@
-In order to add a new variable to be tracked with MLflow per your run, add said variable as a parameter in the ModelConfig. Let's take the example form the [CNN3d estimator](https://github.com/pikarpov-LANL/Sapsan/blob/master/sapsan/lib/estimator/cnn/spacial_3d_encoder.py). There, find the `class CNN3dConfig()`, and its `self.parameters` dictionary. Feel free to add anything you would like to be recorded by mlflow as a new entry in the dictionary.
+In order to add a new variable to be tracked with [MLflow](https://www.mlflow.org/docs/latest/index.html) per your run, add said variable as a parameter in the ModelConfig. Let's take the example form the [CNN3d estimator](https://github.com/pikarpov-LANL/Sapsan/blob/master/sapsan/lib/estimator/cnn/spacial_3d_encoder.py). There, find the `class CNN3dConfig()`, and its `self.parameters` dictionary. Feel free to add anything you would like to be recorded by mlflow as a new entry in the dictionary.
 
 ```python
 class CNN3dConfig(EstimatorConfig):
