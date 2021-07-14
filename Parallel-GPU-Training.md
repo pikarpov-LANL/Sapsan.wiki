@@ -8,6 +8,12 @@ estimator = CNN3dJHTDB(
 
 **DDP is not supported on Jupyter Notebooks! You will have to prepare a script.**
 
+Thus, it is advised to start off developing and testing your model on a single CPU or GPU in a jupyter notebook, then downloading it as a python script to run on multiple GPUs locally or on HPC. In addition, you will have to add the following statement in the beginning of your script or suffer torch.multiprocessing errors:
+
+```python
+if __name__ == '__main__':
+```
+
 Even though Training will be performed on the GPUs, evaluation will be done on the CPU.
 
 For more information and further customization of your parallel setup, see [DDP Tutorial from Catalyst](https://catalyst-team.github.io/catalyst/tutorials/ddp.html). The runner itself can be found in [pytorch_estimator.py](https://github.com/pikarpov-LANL/Sapsan/blob/master/sapsan/lib/estimator/pytorch_estimator.py).
