@@ -1,1 +1,1 @@
-Sapsan takes the basis of Catalyst to implement Distributed Data Parallel (DDP).
+Sapsan relies on Catalyst to implement [Distributed Data Parallel (DDP)](https://pytorch.org/docs/stable/generated/torch.nn.parallel.DistributedDataParallel.html).
