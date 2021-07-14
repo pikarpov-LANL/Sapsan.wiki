@@ -19,3 +19,5 @@ class CNN3dConfig(EstimatorConfig):
                         "model - patience": self.patience,
                     }
 ```
+
+Note: MLflow doesn't like labels that contain `/` symbol. Please avoid or you will encounter an error.
