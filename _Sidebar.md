@@ -12,6 +12,7 @@
 - [Custom Estimator](Custom-Estimator)
 - [Custom Docker](Custom-Docker)
 - [Model Graph](Model-Graph)
+- [Parallel GPU Training](parallel-GPU-Training)
 
 ### Technical Details
 - [Structure](Structure)
