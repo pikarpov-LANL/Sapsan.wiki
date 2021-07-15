@@ -724,9 +724,7 @@ gradient model
 <b>CLASS</b> sapsan.utils.physics.DynamicSmagorinskyModel(<i>u: np.ndarray, filt, original_filt_size, filt_ratio, du, delta_u</i>)
 </pre>
 
-&nbsp; sets up to apply a gradient turbulence subgrid model: 
-
-&nbsp; *τ*<sub>*ij*</sub> = -2(C<sub>s</sub>Δ<sup>\*</sup>)<sup>2</sup>|S<sup>\*</sup>|S<sup>\*</sup><sub>*ij*</sub>
+&nbsp; sets up to apply a Dynamic Smagorinsky (DS) turbulence subgrid model: &nbsp; *τ*<sub>*ij*</sub> = -2(C<sub>s</sub>Δ<sup>\*</sup>)<sup>2</sup>|S<sup>\*</sup>|S<sup>\*</sup><sub>*ij*</sub>
 
 &nbsp; where Δ is the filter width and S<sup>\*</sup> is the filtered u
 
@@ -739,30 +737,11 @@ gradient model
 * delta_u (float) - distance between the points on the grid to use for scaling. Default *1*
 * filt_ratio - the ratio of additional filter that will be applied on the data to find the slope for Dynamic Smagorinsky extrapolation over `original_filt_size`. Default *0.5*
 
-
-du, delta_u
-
-
 <pre>
-sapsan.utils.physics.GradientModel.gradient()
+sapsan.utils.physics.DynamicSmagorinskyModel.model()
 </pre>
 
-&nbsp; calculated the gradient of the given input data from GradientModel 
-
-`Return`
-
-gradient with shape [column, row, D, H, W]
-
-`Return Type`
-
-&nbsp; np.ndarray
-
-
-<pre>
-sapsan.utils.physics.GradientModel.model()
-</pre>
-
-&nbsp; calculates the gradient model tensor with shape [column, row, D, H, W]
+&nbsp; calculates the DS model tensor with shape [column, row, D, H, W]
 
 `Return`
 
