@@ -614,6 +614,8 @@ sapsan.utils.physics.tensor(<i>u: np.ndarray, filt, filt_size</i>)
 
 &nbsp; calculates a stress tensor of the form *τ*<sub>*ij*</sub> = (u<sub>*i*</sub>u<sub>*j*</sub>)<sup>\*</sup>-u<sup>\*</sup><sub>*i*</sub>*u<sup>\*</sup><sub>*j*</sub>*
 
+&nbsp; u<sup>\*</sup> is the filtered u
+
 `Parameters`
 * u (np.ndarray) - input velocity in 3D - [axis, D, H, W]
 * filt (sapsan.utils.filters) - the type of filter to use (spectral, box, gaussian). Pass the filter itself by loading the appropriate one from `sapsan.utils.filters`. Default *gaussian*
