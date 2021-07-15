@@ -655,13 +655,13 @@ sapsan.utils.physics.PowerSpectrum.plot_spectrum(<i>kolmogorov=True, kl_a</i>)
 
 &nbsp; sets up to apply a gradient turbulence subgrid model: 
 
-&nbsp; *τ*<sub>*ij*</sub> = 1/12 Δ<sup>2</sup> ∂u<sup>\*</sup><sub>i</sub> ∂u<sup>\*</sup><sub>j</sub>
+&nbsp; *τ*<sub>*ij*</sub> = 1/12 Δ<sup>2</sup> ∂<sub>*k*</sub>u<sup>\*</sup><sub>i</sub> ∂<sub>*k*</sub>u<sup>\*</sup><sub>j</sub>
 
 &nbsp; where Δ is the filter width and u<sup>\*</sup> is the filtered u
 
 
 `Parameters`
-* u (np.ndarray) - input filtered velocity in 3D - [3, D, H, W]
+* u (np.ndarray) - input filtered velocity in 3D - [axis, D, H, W]
 * filter_width (float) - width of the filter which was applied onto `u`
 * delta_u (float) - distance between the points on the grid to use for scaling. Default *1*
 
@@ -674,7 +674,7 @@ sapsan.utils.physics.GradientModel.gradient()
 
 `Return`
 
-gradient
+gradient with shape [column, row, D, H, W]
 
 `Return Type`
 
@@ -685,7 +685,7 @@ gradient
 sapsan.utils.physics.GradientModel.model()
 </pre>
 
-&nbsp; calculates the gradient model itself
+&nbsp; calculates the gradient model tensor with shape [column, row, D, H, W]
 
 `Return`
 
