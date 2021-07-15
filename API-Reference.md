@@ -609,13 +609,32 @@ sapsan.utils.plot.model_graph(<i>model, shape: np.array, transforms</i>)
 # Physics
 
 <pre>
+sapsan.utils.physics.tensor(<i>u: np.ndarray, filt, filt_size</i>)
+</pre>
+
+&nbsp; calculates a stress tensor of the form *τ*<sub>*ij*</sub> = (u<sub>*i*</sub>u<sub>*j*</sub>)<sup>\*</sup>-u<sup>\*</sup><sub>*i*</sub>*u<sup>\*</sup><sub>*j*</sub>*
+
+`Parameters`
+* u (np.ndarray) - input velocity in 3D - [axis, D, H, W]
+* filt (sapsan.utils.filters) - the type of filter to use (spectral, box, gaussian). Pass the filter itself by loading the appropriate one from `sapsan.utils.filters`. Default *gaussian*
+* filt_size (int) - size of the filter to apply. For different filter types, the size is defined differently. Spectral - fourier mode to filter to, Box - k_size (box size), Gaussian - sigma. Default *2* (sigma=2 for gaussian)
+
+`Return`
+
+&nbsp;  tensor of shape [column, row, D, H, W]
+
+`Return Type`
+
+&nbsp;  np.ndarray
+
+<pre>
 <b>CLASS</b> sapsan.utils.physics.PowerSpectrum(<i>u: np.ndarray</i>)
 </pre>
 
 &nbsp; sets up to produce a power spectrum
 
 `Parameters`
-* u (np.ndarray) - input velocity in 3D - [3, D, H, W]
+* u (np.ndarray) - input velocity in 3D - [axis, D, H, W]
 
 `Attributes`
 * k_bins (np.array) - array of k-modes - populated after calculate()
