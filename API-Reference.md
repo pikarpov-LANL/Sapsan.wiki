@@ -609,7 +609,7 @@ sapsan.utils.plot.model_graph(<i>model, shape: np.array, transforms</i>)
 # Physics
 
 <pre>
-sapsan.utils.physics.tensor(<i>u: np.ndarray, filt, filt_size</i>)
+sapsan.utils.physics.tensor(<i>u, filt, filt_size</i>)
 </pre>
 
 &nbsp; calculates a stress tensor of the form *τ*<sub>*ij*</sub> = (u<sub>*i*</sub>u<sub>*j*</sub>)<sup>\*</sup>-u<sup>\*</sup><sub>*i*</sub>*u<sup>\*</sup><sub>*j*</sub>*
