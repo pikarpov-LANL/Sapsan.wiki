@@ -712,7 +712,7 @@ sapsan.utils.physics.GradientModel.model()
 
 `Return`
 
-gradient model
+gradient model tensor
 
 `Return Type`
 
@@ -745,7 +745,7 @@ sapsan.utils.physics.DynamicSmagorinskyModel.model()
 
 `Return`
 
-gradient model
+DS model tensor
 
 `Return Type`
 
