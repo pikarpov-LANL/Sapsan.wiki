@@ -684,7 +684,7 @@ sapsan.utils.physics.PowerSpectrum.plot_spectrum(<i>kolmogorov=True, kl_a</i>)
 
 
 `Parameters`
-* u (np.ndarray) - input filtered velocity in 3D - [axis, D, H, W]
+* u (np.ndarray) - input **filtered** quantity in 3D - [axis, D, H, W]
 * filter_width (float) - width of the filter which was applied onto `u`
 * delta_u (float) - distance between the points on the grid to use for scaling. Default *1*
 
