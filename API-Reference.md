@@ -629,6 +629,8 @@ sapsan.utils.physics.tensor(<i>u, filt, filt_size</i>)
 
 &nbsp;  np.ndarray
 
+---
+
 <pre>
 <b>CLASS</b> sapsan.utils.physics.PowerSpectrum(<i>u: np.ndarray</i>)
 </pre>
