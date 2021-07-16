@@ -326,7 +326,7 @@ Samples the data to a lower dimension, keeping separation between the data point
 
 
 <pre>
-sapsan.lib.data.sampling.EquidistantSampling.sample(data)
+sapsan.lib.data.sampling.EquidistantSampling.sample(<i>data</i>)
 </pre>
 
 &nbsp; performs sampling of the data
