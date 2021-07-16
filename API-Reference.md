@@ -651,14 +651,24 @@ sapsan.utils.physics.PowerSpectrum.calculate()
 
 &nbsp; calculates the power spectrum
 
+`Return`
+
+&nbsp;  k_bins (fourier modes), Ek_bins (E(k))
+
+`Return Type`
+
+&nbsp;  np.ndarray, np.ndarray
+
 
 <pre>
-sapsan.utils.physics.PowerSpectrum.plot_spectrum(<i>kolmogorov=True, kl_a</i>)
+sapsan.utils.physics.PowerSpectrum.plot_spectrum(<i>k_bins, Ek_bins, kolmogorov=True, kl_a</i>)
 </pre>
 
 &nbsp; plots the calculated power spectrum
 
 `Parameters`
+* k_bins (np.ndarray) - fourier mode values along x-axis
+* Ek_bins (np.ndarray) -  energy as a function of k: E(k)
 * kolmogorov (bool) - plots scaled Kolmogorov's -5/3 spectrum alongside the calculated one. Default *True*
 * kl_A (float) - scaling factor of Kolmogorov's law. Default _np.amax(self.Ek_bins)*1e1_
 
