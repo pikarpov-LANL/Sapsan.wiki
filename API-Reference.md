@@ -480,7 +480,7 @@ sapsan.utils.filter.box(<i>im: np.ndarray, sigma</i>)
 `Parameters`
 
 * im (np.ndarray) - input dataset (ex: [C<sub>in</sub>, H, W])
-* sigma (int or a sequence of ints) - standard deviation for Gaussian kernel. Sigma can be defined for each axis individually
+* sigma (float or a sequence of floats) - standard deviation for Gaussian kernel. Sigma can be defined for each axis individually
 
 `Return`
 
@@ -651,7 +651,7 @@ sapsan.utils.physics.tensor(<i>u, filt, filt_size</i>)
 `Parameters`
 * u (np.ndarray) - input velocity in 3D - [axis, D, H, W]
 * filt (sapsan.utils.filters) - the type of filter to use (spectral, box, gaussian). Pass the filter itself by loading the appropriate one from `sapsan.utils.filters`. Default *gaussian*
-* filt_size (int) - size of the filter to apply. For different filter types, the size is defined differently. Spectral - fourier mode to filter to, Box - k_size (box size), Gaussian - sigma. Default *2* (sigma=2 for gaussian)
+* filt_size (int or float) - size of the filter to apply. For different filter types, the size is defined differently. Spectral - fourier mode to filter to, Box - k_size (box size), Gaussian - sigma. Default *2* (sigma=2 for gaussian)
 
 `Return`
 
