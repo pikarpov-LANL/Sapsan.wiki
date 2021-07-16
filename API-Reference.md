@@ -314,6 +314,38 @@ sapsan.lib.data.data_functions.get_loader_shape()
 
 # Data Manipulation
 <pre>
+<b>CLASS</b> sapsan.lib.data.sampling.EquidistantSampling(<i>original_dim, target_dim</i>)
+</pre> 
+
+Samples the data to a lower dimension, keeping separation between the data points equally distant
+
+`Parameters`
+
+* original_dim (np.ndarray) - original shape of the input in the form [D, H, W]
+* target_dim (np.ndarray) - new shape of the input in the form [D, H, W]
+
+
+<pre>
+sapsan.lib.data.sampling.EquidistantSampling.sample(data)
+</pre>
+
+&nbsp; performs sampling of the data
+
+`Parameters`
+
+* data (np.ndarray) - input data to be sampled - has the shape of [axis, D, H, W]
+
+`Return`
+
+sampled data with the shape [axis, D, H, W]
+
+`Return Type`
+
+&nbsp; np.ndarray
+
+---
+
+<pre>
 sapsan.utils.shapes.split_cube_by_batch(<i>data: np.ndarray, size: int, batch_size: int, n_features: int</i>)
 </pre>
 &nbsp; [3D data]: splits big cube into smaller ones - batches.
