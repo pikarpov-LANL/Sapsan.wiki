@@ -640,10 +640,6 @@ sapsan.utils.physics.tensor(<i>u, filt, filt_size</i>)
 `Parameters`
 * u (np.ndarray) - input velocity in 3D - [axis, D, H, W]
 
-`Attributes`
-* k_bins (np.array) - array of k-modes - populated after calculate()
-* Ek_bins (np.array) - array of E(k) - populated after calculate()
-
 
 <pre>
 sapsan.utils.physics.PowerSpectrum.calculate()
