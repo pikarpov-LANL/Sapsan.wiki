@@ -314,14 +314,13 @@ sapsan.lib.data.data_functions.get_loader_shape()
 
 # Data Manipulation
 <pre>
-<b>CLASS</b> sapsan.lib.data.sampling.EquidistantSampling(<i>original_dim, target_dim</i>)
+<b>CLASS</b> sapsan.lib.data.sampling.EquidistantSampling(<i>target_dim</i>)
 </pre> 
 
 Samples the data to a lower dimension, keeping separation between the data points equally distant
 
 `Parameters`
 
-* original_dim (np.ndarray) - original shape of the input in the form [D, H, W]
 * target_dim (np.ndarray) - new shape of the input in the form [D, H, W]
 
 
