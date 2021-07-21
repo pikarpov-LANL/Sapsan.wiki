@@ -34,10 +34,10 @@ The following page is organized based on the method types. Feel free to jump thr
 &nbsp; call Train to set up your run
 
 `Parameters`
-* backend (object) - backend to track the experiment. Default *FakeBackend()*
 * model (object) - model to use for training
 * loaders (dict) - contains input and target data (loaders['train'], loaders['valid']). Datasets themselves can be either in torch loader format or numpy arrays, depending on the model used
 * data_parameters (dict) - data parameters from the data loader, necessary for tracking
+* backend (object) - backend to track the experiment. Default *FakeBackend()*
 * show_log (bool) - show the loss vs. epoch progress plot (it will be save in mlflow in either case). Default *True*
 
 
@@ -64,10 +64,10 @@ sapsan.lib.experiments.train.Train.run()
 &nbsp; call Evaluate to set up the testing of the trained model
 
 `Parameters`
-* backend (object) - backend to track the experiment, Default *FakeBackend()*
 * model (object) - model to use for testing
 * loaders (dict) - contains input and target data (loaders['train'], loaders['valid']). Datasets have to be numpy arrays
 * data_parameters (dict) - data parameters from the data loader, necessary for tracking
+* backend (object) - backend to track the experiment. Default *FakeBackend()*
 * cmap (str) - matplotlib colormap to use for slice plots. Default *plasma*.
 * axis (int) - dimensionality of the data (2D or 3D). Default *3*
 * flat (bool) - dealing with the flattened data, [C<sub>in</sub>, D\*H\*W], required for sk-learn models: tells how to reassemble the data for plotting slice comparison. Default *False*
