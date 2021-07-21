@@ -28,13 +28,13 @@ The following page is organized based on the method types. Feel free to jump thr
 # Train/Evaluate
 
 <pre>
-<b>CLASS</b> sapsan.lib.experiments.train.Train(<i>backend: ExperimentBackend, model: Estimator, loaders: dict, data_parameters: dict, show_log = True</i>)
+<b>CLASS</b> sapsan.lib.experiments.train.Train(<i>model: Estimator, loaders: dict, data_parameters: dict, backend = FakeBackend(), show_log = True</i>)
 </pre>
 
 &nbsp; call Train to set up your run
 
 `Parameters`
-* backend (object) - backend to track the experiment
+* backend (object) - backend to track the experiment. Default *FakeBackend()*
 * model (object) - model to use for training
 * loaders (dict) - contains input and target data (loaders['train'], loaders['valid']). Datasets themselves can be either in torch loader format or numpy arrays, depending on the model used
 * data_parameters (dict) - data parameters from the data loader, necessary for tracking
@@ -58,13 +58,13 @@ sapsan.lib.experiments.train.Train.run()
 ---
 
 <pre>
-<b>CLASS</b> sapsan.lib.experiments.evaluate.Evaluate(<i>backend: ExperimentBackend, model: Estimator, loaders: dict, data_parameters: dict, cmap: str = 'plasma', axis: int = 3, flat: bool = False</i>)
+<b>CLASS</b> sapsan.lib.experiments.evaluate.Evaluate(<i>model: Estimator, loaders: dict, data_parameters: dict, backend = FakeBackend(), cmap: str = 'plasma', axis: int = 3, flat: bool = False</i>)
 </pre>
 
 &nbsp; call Evaluate to set up the testing of the trained model
 
 `Parameters`
-* backend (object) - backend to track the experiment
+* backend (object) - backend to track the experiment, Default *FakeBackend()*
 * model (object) - model to use for testing
 * loaders (dict) - contains input and target data (loaders['train'], loaders['valid']). Datasets have to be numpy arrays
 * data_parameters (dict) - data parameters from the data loader, necessary for tracking
