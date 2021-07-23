@@ -642,7 +642,7 @@ sapsan.utils.plot.model_graph(<i>model, shape: np.array, transforms</i>)
 # Physics
 
 <pre>
-sapsan.utils.physics.tensor(<i>u, filt, filt_size</i>)
+sapsan.utils.physics.tensor(<i>u, filt, filt_size, only_x_components=False</i>)
 </pre>
 
 &nbsp; calculates a stress tensor of the form *τ*<sub>*ij*</sub> = (u<sub>*i*</sub>u<sub>*j*</sub>)<sup>\*</sup>-u<sup>\*</sup><sub>*i*</sub>*u<sup>\*</sup><sub>*j*</sub>*
@@ -653,6 +653,7 @@ sapsan.utils.physics.tensor(<i>u, filt, filt_size</i>)
 * u (np.ndarray) - input velocity in 3D - [axis, D, H, W]
 * filt (sapsan.utils.filters) - the type of filter to use (spectral, box, gaussian). Pass the filter itself by loading the appropriate one from `sapsan.utils.filters`. Default *gaussian*
 * filt_size (int or float) - size of the filter to apply. For different filter types, the size is defined differently. Spectral - fourier mode to filter to, Box - k_size (box size), Gaussian - sigma. Default *2* (sigma=2 for gaussian)
+* only_x_components (bool) - calculates and outputs only x components of the tensor in shape [row, D, H, W] - calculating all 9 can be taxing on memory. Default *False*
 
 `Return`
 
