@@ -238,7 +238,7 @@ sapsan.lib.estimator.KRR.train(<i>loaders</i>)
 * path (str) - path to the data in the following format: `"data/t_{checkpoint:1.0f}/{feature}_data.h5"`
 * features (List[str]) - list of train features to load. Default *['not_specified_data']* 
 * target (List[str]) - list of target features to load. Default *None*
-* checkpoints (List[int]) - list of checkpoints to load
+* checkpoints (List[int]) - list of checkpoints to load (they will be appended as batches)
 * batch_size (int) - dimension of a batch in each axis
 * input_size (int) - dimension of the loaded data in each axis
 * sampler (object)- what sample to use (ex: EquidistanceSampling(...))
