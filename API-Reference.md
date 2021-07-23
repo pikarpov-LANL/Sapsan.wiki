@@ -471,10 +471,12 @@ sapsan.utils.filter.box(<i>im: np.ndarray, ksize</i>)
 ---
 
 <pre>
-sapsan.utils.filter.box(<i>im: np.ndarray, sigma</i>)
+sapsan.utils.filter.gaussian(<i>im: np.ndarray, sigma</i>)
 </pre>
 
 &nbsp; [2D, 3D] apply a [gaussian filter](https://docs.scipy.org/doc/scipy/reference/generated/scipy.ndimage.gaussian_filter.html)
+
+&nbsp; Note: Guassian filter assumes dx=1 between the points. Adjust sigma accordingly.
 
 `Parameters`
 
