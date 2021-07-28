@@ -40,6 +40,8 @@ import numpy as np
 import torch
 from sapsan.core.models import EstimatorConfig
 from sapsan.lib.estimator.cnn.pytorch_estimator import TorchEstimator
+from sapsan.utils.naming_conventions import get_original_param_names
+
 class """AlgorithmNameModel"""(torch.nn.Module):
     # input channels, output channels
     def __init__(self):
@@ -86,6 +88,7 @@ class """AlgorithmNameConfig"""(EstimatorConfig):
     def load(cls, path: str):
         with open(path, 'r') as f:
             cfg = json.load(f)
+            cfg = get_original_param_names(cfg)
             return cls(**cfg)
     def to_dict(self):
         return self.parameters    
