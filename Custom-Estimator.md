@@ -77,15 +77,12 @@ class """AlgorithmNameConfig"""(EstimatorConfig):
         self.patience = patience
         self.min_delta = min_delta
         
-        #a few custom names for parameters to record in mlflow
+        #everything in self.parameters will get recorded by MLflow
         self.parameters = {{
                         "model - n_epochs": self.n_epochs,
                         "model - min_delta": self.min_delta,
                         "model - patience": self.patience,
-                    }}
-
-    def to_dict(self):
-        return self.parameters    
+                    }}   
     
     
 class """AlgorithmName"""(TorchEstimator):
