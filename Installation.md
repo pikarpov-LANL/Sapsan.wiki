@@ -1,3 +1,7 @@
+* [Install Sapsan](#install-sapsan)
+* [Install Graphviz](#install-graphviz-optional)
+* [Install Docker](#install-docker-optional)
+
 ## Install Sapsan
 
 ### 1. Install PyTorch (prerequisite)
