@@ -1,6 +1,10 @@
+* [Convolutional Neural Network (CNN)](#convolution-neural-network-cnn)
+* [Kernel Ridge Regression (KRR)](#kernel-ridge-regression-krr)
+* [Physics Informed Convolutional Autoencoder (PICAE)](#physics-informed-convolutional-autoencoder-picae)
+
 Sapsan has several models in its arsenal to get started.
 
-## Convolution Neural Network
+## Convolution Neural Network (CNN)
 
 The network is based around [Conv3d](https://pytorch.org/docs/stable/generated/torch.nn.Conv3d.html) and [MaxPool3d](https://pytorch.org/docs/stable/generated/torch.nn.MaxPool3d.html#maxpool3d) layers, reducing the spatial dimensions down to 1 by increasing the number of _features_. In order to do that, the network iterates over the following NN block:
 
@@ -17,7 +21,7 @@ As final layers, [ReLU](https://pytorch.org/docs/stable/generated/torch.nn.ReLU.
   <img src="https://github.com/pikarpov-LANL/Sapsan/blob/images/docs/images/cnn_model_graph.png" alt="cnn_model_graph">
 </p>
 
-## Kernel Ridge Regression
+## Kernel Ridge Regression (KRR)
 
 We have included one of the classic regression-based methods used in machine learning - [Kernel Ridge Regression](https://scikit-learn.org/stable/modules/generated/sklearn.kernel_ridge.KernelRidge.html). The model has two hyperparameters to be tuned: regularization term `α` and full-width at half-max `σ`. KRR has the following form:
 
@@ -27,7 +31,7 @@ where *K* is the kernel, chosen to be the radial basis function (gaussian):
 
 *K*(*x*, *x*′) = exp( − \|\|*x* − *x*′\|\|<sup>2</sup> / 2*σ*<sup>2</sup>)
 
-## Physics-Informed Convolutional Autoencoder
+## Physics-Informed Convolutional Autoencoder (PICAE)
 
 *Note: Full description coming soon. The estimator is based on [Embedding Hard Physical Constraints in Neural Network Coarse-Graining of 3D Turbulence](https://ui.adsabs.harvard.edu/abs/2020arXiv200200021M) by M.T.Arvind et al.*
 
