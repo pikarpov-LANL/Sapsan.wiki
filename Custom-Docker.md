@@ -19,7 +19,7 @@ _Note: make sure Docker is installed on your machine as per [instructions](https
 # Docker Setup
 ### Dockerfile
 
-The [template](https://github.com/pikarpov-LANL/Sapsan/blob/images/Dockerfile) below is located in the root directory of Sapsan. Feel free to edit it to your likings, such as adding further packages to install outside of Sapsan, name of working directories and etc.
+The template below is will be created when starting a project via `sapsan create -n {name}`, `{name}` will be your custom project name. Feel free to edit it to your likings, such as adding further packages to install outside of Sapsan, name of working directories and etc.
 
 ```shell script
 FROM python:3.8.5-slim
@@ -29,29 +29,32 @@ EXPOSE 7654
 
 ENV GIT_PYTHON_REFRESH=quiet
 RUN pip install -U pip
-RUN pip install sapsan
+
+RUN pip install sapsan=={version}
 
 # copy the notebook and data into a directory of its own (so it isn't in the top-level dir)
-COPY sapsan/examples/cnn_example.ipynb sapsan_docker_examples/
-COPY sapsan/examples/data sapsan_docker_examples/data/
-WORKDIR /sapsan_docker_examples
+COPY {name}_estimator.py {name}_docker/
+COPY {name}.ipynb {name}_docker/
+COPY ./data/ {name}_docker/data/
+WORKDIR /{name}_docker
 
 # run it!
- ENTRYPOINT ["jupyter", "notebook", "cnn_example.ipynb", "--port=7654", "--ip=0.0.0.0", "--allow-root", "--NotebookApp.token    =''", "--NotebookApp.password=''", "--no-browser"]
+ENTRYPOINT ["jupyter", "notebook", "{name}.ipynb", "--port=7654", "--ip=0.0.0.0", "--allow-root", "--NotebookApp.token=''", "--NotebookApp.password=''", "--no-browser"]
 ```
+Here is a working [Dockerfile](https://github.com/pikarpov-LANL/Sapsan/blob/master/Dockerfile) to 'dockerize' the Sapsan's included CNN example.
 
 ### Makefile to build and run the container
-The [Makefile](https://github.com/pikarpov-LANL/Sapsan/blob/master/Makefile) is also located in the root directory of Sapsan. Instead of "sapsan-docker", change the name of the container to one of your liking.
+The `Makefile` is also created upon initializing a project. It makes it straightforward to build and run your Docker container, launching a Jupyter Notebook as a result.
 
 ```shell script
 # to build and start the container 
 build-container:
-	@docker build . -t sapsan-docker
+	@docker build . -t {name}-docker
 
 # to run existing the container created above
 # (jupyter notebook will be started at --port==7654)
 run-container:
-	@docker run -p 7654:7654 sapsan-docker:latest
+	@docker run -p 7654:7654 {name}-docker:latest
 ```
 
 Thus, the user will need to type the following to build and run the Docker container:
@@ -59,6 +62,7 @@ Thus, the user will need to type the following to build and run the Docker conta
 make build-container
 make run-container
 ```
+Here is a working [Makefile](https://github.com/pikarpov-LANL/Sapsan/blob/master/Makefile) for Sapsan's included CNN example.
 
 # Release Your Docker
 
