@@ -5,6 +5,8 @@ The easiest way to engage with Sapsan is through jupyter notebooks. Please follo
 jupyter notebook sapsan/examples/cnn_example.ipynb
 ```
 
+To get started on your custom project, the most convenient way is to proceed via the CLI as discussed below.
+
 <br/>
 
 ## Command Line Interface (CLI)
