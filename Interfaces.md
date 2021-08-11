@@ -7,20 +7,6 @@ jupyter notebook sapsan/examples/cnn_example.ipynb
 
 <br/>
 
-## Graphical User Interface (GUI) - *alpha*
-
-In the aim to provide a user-friendly experience, while attempting to not sacrifice too much on customizability we have designed a GUI for Sapsan. By utilizing [Streamlit](https://www.streamlit.io/), a python library to build web applications, Sapsan can be fully interacted in the browser running locally. A user can tweak the parameters, edit the portion of the code responsible for the ML model, perform visual layer-by-layer analysis, train/validate, analyze the results, and more.
-
-Lastly, Sapsan can be tried out in the demo-mode directly on the website - [sapsan.app](https://sapsan.app). There, one has limited editing capabilities but can explore the hyper-parameters and get a general understanding of what the framework is capable of.
-
-### Running GUI
-In order to run it type in the following and follow the instructions - the interface will be opened in your browser.
-```shell script
-streamlit run sapsan/examples/GUI/st_intro.py
-```
-
-<br/>
-
 ## Command Line Interface (CLI)
 
 CLI allows users to create new projects leveraging the structure and abstractions of Sapsan providing a unified interface of interaction with the experiments. 
@@ -29,7 +15,31 @@ CLI allows users to create new projects leveraging the structure and abstraction
 In order to get started on your own project, proceed as follows:
 
 ```shell script
-sapsan create new_project
+sapsan create --name {name}
+```
+where `{name}` should be replaced with your custom project name. This will result in creation of the following file structure:
+
+```shell script
+Project Folder:             {name}/
+Data Folder:                {name}/data/
+Estimator Template:         {name}/{name}_estimator.py
+Jupyter Notebook Template:  {name}/{name}.ipynb
+Docker Template:            {name}/Dockerfile  
+Docker Makefile:            {name}/Makefile  
 ```
 
-will create a module structure with predefined implementation examples, tests, and CI/CD process for GitHub, which will run tests on each commit, publish release drafts and publish to PyPi via GitHub releases. CI/CD processes implemented using GitHub Actions and can be found under .github directory within the newly created project.
+This structure allows you to focus on the designing your network structure itself in `{name}_estimator.py`. At the same time, you can quickly jump into Jupyter Notebook and start running your custom setup. Lastly, `Dockfile` is already pre-filled to easily share your work with your collaborators or as part of a publication.
+
+<br/>
+
+## Graphical User Interface (GUI) - *alpha*
+
+In the aim to provide a user-friendly experience, best suited for demonstrations of your models at talks and conferences, while attempting to not sacrifice too much on customizability we have designed a GUI for Sapsan. By utilizing [Streamlit](https://www.streamlit.io/), a python library to build web applications, Sapsan can be fully interacted in the browser running locally. A user can tweak the parameters, edit the portion of the code responsible for the ML model, perform visual layer-by-layer analysis, train/validate, analyze the results, and more.
+
+Lastly, Sapsan can be tried out in the demo-mode directly on the website - [sapsan.app](https://sapsan.app). There, one has limited editing capabilities but can explore the hyper-parameters and get a general understanding of what the framework is capable of.
+
+### Running GUI
+In order to run it type in the following and follow the instructions - the interface will be opened in your browser.
+```shell script
+streamlit run sapsan/examples/GUI/st_intro.py
+```
