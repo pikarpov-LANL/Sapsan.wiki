@@ -1,4 +1,11 @@
-## Command Line Interface (CLI) & Jupyter Notebooks
+* [Command Line Interface (CLI)](#command-line-interface-cli--jupyter-notebooks)
+  * [Testing](#testing)
+  * [Running Examples](#running-examples)
+  * [Custom Projects](#custom-projects)
+* [Graphical User Interface (GUI)](#graphical-user-interface-gui---beta)
+  * [Running GUI](#running-gui)
+
+# Command Line Interface (CLI) & Jupyter Notebooks
 
 CLI allows users to create new projects leveraging the structure and abstractions of Sapsan providing a unified interface of interaction with the experiments. In addition, you can test your installation and play around with a few included examples.
 
@@ -19,12 +26,12 @@ This will create a folder `./sapsan_examples` with appropriate example jupyter n
 ### Custom Projects
 In order to get started on your own project, proceed as follows:
 
-```shell script
+```
 sapsan create --name {name}
 ```
 where `{name}` should be replaced with your custom project name. This will result in creation of the following file structure:
 
-```shell script
+```
 Project Folder:             {name}/
 Data Folder:                {name}/data/
 Estimator Template:         {name}/{name}_estimator.py
@@ -37,7 +44,7 @@ This structure allows you to focus on the designing your network structure itsel
 
 <br/>
 
-## Graphical User Interface (GUI) - *alpha*
+# Graphical User Interface (GUI) - *beta*
 
 In the aim to provide a user-friendly experience, best suited for demonstrations of your models at talks and conferences, while attempting to not sacrifice too much on customizability we have designed a GUI for Sapsan. By utilizing [Streamlit](https://www.streamlit.io/), a python library to build web applications, Sapsan can be fully interacted in the browser running locally. A user can tweak the parameters, edit the portion of the code responsible for the ML model, perform visual layer-by-layer analysis, train/validate, analyze the results, and more.
 
@@ -45,6 +52,6 @@ Lastly, Sapsan can be tried out in the demo-mode directly on the website - [saps
 
 ### Running GUI
 In order to run it type in the following and follow the instructions - the interface will be opened in your browser.
-```shell script
+```
 streamlit run sapsan/examples/GUI/st_intro.py
 ```
