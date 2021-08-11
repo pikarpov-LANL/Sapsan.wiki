@@ -94,7 +94,7 @@ sapsan.lib.experiments.evaluate.Evaluate.run()
 <pre>
 <b>CLASS</b> sapsan.lib.estimator.CNN3d(<i>config=CNN3dConfig</i>)
 </pre>
-&nbsp; a model based on Pytorch's [3D Convolutional Neural Network](https://github.com/pikarpov-LANL/Sapsan/wiki/Estimators#convolution-neural-network)
+&nbsp; a model based on Pytorch's [3D Convolutional Neural Network](https://github.com/pikarpov-LANL/Sapsan/wiki/Estimators#convolution-neural-network-cnn)
 
 `Parameters`
 
@@ -140,7 +140,7 @@ sapsan.lib.estimator.CNN3d.train(<i>loaders</i>)
 <pre>
 <b>CLASS</b> sapsan.lib.estimator.PICAE(<i>config=PICAEConfig</i>)
 </pre>
-&nbsp; Convolutional Auto Encoder with Divergence-Free Kernel and with periodic padding. Further details can be found on the [PICAE page](https://github.com/pikarpov-LANL/Sapsan/wiki/Estimators/_edit#physics-informed-convolutional-autoencoder)
+&nbsp; Convolutional Auto Encoder with Divergence-Free Kernel and with periodic padding. Further details can be found on the [PICAE page](https://github.com/pikarpov-LANL/Sapsan/wiki/Estimators/_edit#physics-informed-convolutional-autoencoder-picae)
 
 `Parameters`
 
@@ -189,7 +189,7 @@ sapsan.lib.estimator.PICAE.train(<i>loaders</i>)
 <pre>
 <b>CLASS</b> sapsan.lib.estimator.KRR(<i>config=KRRConfig</i>)
 </pre>
-&nbsp; a model based on sk-learn [Kernel Ridge Regression](https://github.com/pikarpov-LANL/Sapsan/wiki/Estimators#kernel-ridge-regression)
+&nbsp; a model based on sk-learn [Kernel Ridge Regression](https://github.com/pikarpov-LANL/Sapsan/wiki/Estimators#kernel-ridge-regression-krr)
 
 `Parameters`
 
