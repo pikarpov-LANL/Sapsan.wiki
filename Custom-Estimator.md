@@ -1,16 +1,16 @@
 Sapsan makes it easy to get started on designing your own ML model layer-by-layer.
 
 ## Command-line Interface (CLI)
-The easiest would be to start by:
+Here is the easiest way to get started, where you should replace `{name}` with your custom project name.
 
 ```shell script
-sapsan create my_custom
+sapsan create -n {name}
 ```
 
-This will create the full structure for your project, including everything contained in Sapsan, but in a template form. You don't have to edit everything, but instead only focus on the new modules (models) that you would like to use for your custom project. Thus, let's focus on the model (estimator) design itself. You will find the template for it in
+This will create the full structure for your project, but in a template form. You will primarily focus on the designing your ML model (estimator). You will find the template for it in
 
 ```shell script
-my_custom/my_custom/estimator/estimator.py
+{name}/{name_}_estimator.py
 ```
 
 The template is structured to utilize a custom backend `sapsan.lib.estimator.cnn.pytorch_estimator`, hence it revolves around using PyTorch. In the template, you will define the layers your want to use, the order in which they should be executed, and a few custom model parameters (Optimizer, Loss Function, Scheduler). Since we are talking about PyTorch, refer to its [API to define your layers](https://pytorch.org/docs/stable/nn.html).
