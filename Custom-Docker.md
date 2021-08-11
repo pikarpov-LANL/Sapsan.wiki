@@ -39,7 +39,9 @@ COPY ./data/ {name}_docker/data/
 WORKDIR /{name}_docker
 
 # run it!
-ENTRYPOINT ["jupyter", "notebook", "{name}.ipynb", "--port=7654", "--ip=0.0.0.0", "--allow-root", "--NotebookApp.token=''", "--NotebookApp.password=''", "--no-browser"]
+ENTRYPOINT ["jupyter", "notebook", "{name}.ipynb", "--port=7654", 
+            "--ip=0.0.0.0", "--allow-root", "--NotebookApp.token=''", 
+            "--NotebookApp.password=''", "--no-browser"]
 ```
 Here is a working [Dockerfile](https://github.com/pikarpov-LANL/Sapsan/blob/master/Dockerfile) to 'dockerize' the Sapsan's included CNN example.
 
