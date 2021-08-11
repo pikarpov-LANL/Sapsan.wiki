@@ -19,7 +19,7 @@ _Note: make sure Docker is installed on your machine as per [instructions](https
 # Docker Setup
 ### Dockerfile
 
-The template below is will be created when starting a project via `sapsan create -n {name}`, `{name}` will be your custom project name. Feel free to edit it to your likings, such as adding further packages to install outside of Sapsan, name of working directories and etc.
+The template below is will be created when starting a project via `sapsan create -n {name}`, where `{name}` is your custom project name. Feel free to edit it to your liking, such as adding further packages to install outside of Sapsan, name of working directories and etc.
 
 ```shell script
 FROM python:3.8.5-slim
