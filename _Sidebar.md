@@ -4,7 +4,7 @@
 - Examples
   * [Local](local)
   * [Web](web)
-- [Interfaces](interfaces)
+- [Getting Started](getting-started)
 - [Community Guidelines](Community-Guidelines)
 
 ### Tutorials
