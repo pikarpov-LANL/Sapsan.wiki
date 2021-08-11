@@ -10,7 +10,7 @@ sapsan create -n {name}
 This will create the full structure for your project, but in a template form. You will primarily focus on the designing your ML model (estimator). You will find the template for it in
 
 ```shell script
-{name}/{name_}_estimator.py
+{name}/{name}_estimator.py
 ```
 
 The template is structured to utilize a custom backend `sapsan.lib.estimator.cnn.pytorch_estimator`, hence it revolves around using PyTorch. In the template, you will define the layers your want to use, the order in which they should be executed, and a few custom model parameters (Optimizer, Loss Function, Scheduler). Since we are talking about PyTorch, refer to its [API to define your layers](https://pytorch.org/docs/stable/nn.html).
@@ -18,17 +18,17 @@ The template is structured to utilize a custom backend `sapsan.lib.estimator.cnn
 ## Estimator Template
 
 Every estimator consists of 3 classes:
-1. AlgorithmNameModel
+1. {name}Model
    * define your ML layers
    * forward function (layer order)
-2. AlgorithmNameConfig
+2. {name}Config
    * set parameters (e.g. number of epochs) - usually set through a high-level interface (e.g. a [jupyter notebook](https://github.com/pikarpov-LANL/Sapsan/blob/master/sapsan/examples/cnn_example.ipynb))
    * add custom parameters to be tracked by MLflow
-3. AlgorithmName
+3. {name}
    * Set the [Optimizer](https://pytorch.org/docs/stable/optim.html)
    * Set the [Loss Functions](https://pytorch.org/docs/stable/nn.html#loss-functions)
    * Set the [Scheduler](https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate)
-   * Set the Model (based on AlgorithmNameModel & AlgorithmNameConfig)
+   * Set the Model (based on {name}Model & {name}Config)
 
 ```python
 """
@@ -37,31 +37,36 @@ Please replace everything between triple quotes to create your custom estimator.
 """
 import json
 import numpy as np
+
 import torch
+
 from sapsan.core.models import EstimatorConfig
 from sapsan.lib.estimator.cnn.pytorch_estimator import TorchEstimator
 
-class """AlgorithmNameModel"""(torch.nn.Module):
+class {name}Model(torch.nn.Module):
     # input channels, output channels
     def __init__(self):
-        super("""AlgorithmNameModel""", self).__init__()
+        super({name}Model, self).__init__()
         
         # define your layers
         """
         self.layer_1 = torch.nn.Linear(4, 8)
         self.layer_2 = torch.nn.Linear(8, 16)
         """
+
     def forward(self, x): 
+
         # set the layer order here
         
         """
         l1 = self.layer_1(x)
         output = self.layer_2(l1)
         """
+
         return output
     
     
-class """AlgorithmNameConfig"""(EstimatorConfig):
+class {name}Config(EstimatorConfig):
     
     # set defaults per your liking, add more parameters
     def __init__(self,
@@ -76,26 +81,28 @@ class """AlgorithmNameConfig"""(EstimatorConfig):
         self.logdir = logdir
         self.patience = patience
         self.min_delta = min_delta
+        self.kwargs = kwargs
         
         #everything in self.parameters will get recorded by MLflow
         self.parameters = {{
                         "model - n_epochs": self.n_epochs,
                         "model - min_delta": self.min_delta,
                         "model - patience": self.patience,
-                    }}   
+                    }} 
     
     
-class """AlgorithmName"""(TorchEstimator):
-    def __init__(self, config = """AlgorithmNameConfig"""(), 
-                       model = """AlgorithmNameModel"""()):
+class {name}(TorchEstimator):
+    def __init__(self, config = {name}Config(), 
+                       model = {name}Model()):
         super().__init__(config, model)
         self.config = config
         
     def train(self, loaders):
+
         #uncomment if you need dataloader shapes for model input
         #x_shape, y_shape = get_shape(loaders)
         
-        model = """AlgorithmNameModel"""()
+        model = {name}Model()
         optimizer = """ optimizer """
         loss_func = """ loss finctions """
         scheduler = """ scheduler """
@@ -104,5 +111,4 @@ class """AlgorithmName"""(TorchEstimator):
                                  optimizer, loss_func, scheduler, self.config)
                 
         return model
-
 ```
