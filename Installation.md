@@ -1,6 +1,6 @@
 ## Install Sapsan
 
-#### 1. Install PyTorch (prerequisite)
+### 1. Install PyTorch (prerequisite)
 
 Sapsan can be run on both cpu and gpu. Below are the requirements for each version
 ||||
@@ -10,16 +10,16 @@ Sapsan can be run on both cpu and gpu. Below are the requirements for each versi
 
 Please follow the instructions on [PyTorch](https://pytorch.org/get-started/locally/) to install either version. CUDA>=11.0 can be installed directly with PyTorch as well.
 
-#### 2. Clone from git (recommended)
-```shell script
+### 2. Install via pip (recommended)
+```
+pip install sapsan
+```
+
+#### OR Clone from git
+```
 git clone https://github.com/pikarpov-LANL/Sapsan.git
 cd Sapsan/
 python setup.py install
-```
-
-#### OR Install via pip
-```shell script
-pip install sapsan
 ```
 
 Note: make sure you are using the latest release version
@@ -28,11 +28,11 @@ Note: make sure you are using the latest release version
 
 ## Install Graphviz (Optional)
 In order to create model graphs, Sapsan is using [graphviz](https://graphviz.org/). If you would like to utilize this functionality, then please install graphviz via:
-```shell script
+```
 conda install graphviz
 ```
 or
-```shell script
+```
 sudo apt-get install graphviz
 ```
 
@@ -41,13 +41,13 @@ sudo apt-get install graphviz
 ## Install Docker (optional)
 
 In order to run Sapsan through Docker or build your own container to share, you will need to install it
-```shell script
+```
 pip install docker
 ```
 
 Next, you can build a docker setup with the following:
 
-```shell script
+```
 make build-container
 ```
 
@@ -55,7 +55,7 @@ this will create a container named `sapsan-docker`.
 
 If you want to run the container, type:
 
-```shell script
+```
 make run-container
 ```
 a Jupyter notebook will be launched at `localhost:7654`
