@@ -1,6 +1,6 @@
 * [Install Sapsan](#install-sapsan)
-* [Install Graphviz](#install-graphviz-optional)
-* [Install Docker](#install-docker-optional)
+* [Install Graphviz (Optional)](#install-graphviz-optional)
+* [Install Docker (Optional)](#install-docker-optional)
 
 ## Install Sapsan
 
