@@ -1,5 +1,5 @@
 ## Jupyter Notebook (recommended)
-The easiest way to engage with Sapsan is through jupyter notebooks. Please follow provided examples to get started and build your own applications.
+The easiest way to engage with Sapsan is through jupyter notebooks. Please follow provided examples to familiarize yourself with Sapsan.
 
 ```shell script
 jupyter notebook sapsan/examples/cnn_example.ipynb
