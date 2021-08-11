@@ -1,19 +1,22 @@
-## Jupyter Notebook (recommended)
-The easiest way to engage with Sapsan is through jupyter notebooks. Please follow provided examples to familiarize yourself with Sapsan.
+## Command Line Interface (CLI) & Jupyter Notebooks
 
-```shell script
-jupyter notebook sapsan/examples/cnn_example.ipynb
+CLI allows users to create new projects leveraging the structure and abstractions of Sapsan providing a unified interface of interaction with the experiments. In addition, you can test your installation and play around with a few included examples.
+
+### Testing
+To make sure everything is working correctly and Sapsan was installed without issues, run:
+```
+sapsan test
 ```
 
-To get started on your custom project, the most convenient way is to proceed via the CLI as discussed below.
+### Running Examples
+To get started and familiarize yourself with the Jupyter Notebook interface, feel free to run the included examples ([CNN](https://github.com/pikarpov-LANL/Sapsan/wiki/Estimators#convolution-neural-network) or [PICAE](https://github.com/pikarpov-LANL/Sapsan/wiki/Estimators#physics-informed-convolutional-autoencoder) on 3D data, and [KRR](https://github.com/pikarpov-LANL/Sapsan/wiki/Estimators#kernel-ridge-regression) on 2D data). To copy the examples, type:
 
-<br/>
+```
+sapsan get_examples
+```
+This will create a folder `./sapsan_examples` with appropriate example jupyter notebooks.
 
-## Command Line Interface (CLI)
-
-CLI allows users to create new projects leveraging the structure and abstractions of Sapsan providing a unified interface of interaction with the experiments. 
-
-### Running CLI
+### Custom Projects
 In order to get started on your own project, proceed as follows:
 
 ```shell script
@@ -30,7 +33,7 @@ Docker Template:            {name}/Dockerfile
 Docker Makefile:            {name}/Makefile  
 ```
 
-This structure allows you to focus on the designing your network structure itself in `{name}_estimator.py`. At the same time, you can quickly jump into Jupyter Notebook and start running your custom setup. Lastly, `Dockfile` is already pre-filled to easily share your work with your collaborators or as part of a publication.
+This structure allows you to focus on the designing your network structure itself in `{name}_estimator.py`. At the same time, you can quickly jump into Jupyter Notebook and start running your custom setup. Lastly, `Dockerfile` is already pre-filled to easily share your work with your collaborators or as part of a publication.
 
 <br/>
 
