@@ -1,6 +1,6 @@
 * [Install Sapsan](#install-sapsan)
-* [Install Graphviz (Optional)](#install-graphviz-optional)
-* [Install Docker (Optional)](#install-docker-optional)
+* [Install Graphviz (optional)](#install-graphviz-optional)
+* [Install Docker (optional)](#install-docker-optional)
 
 ## Install Sapsan
 
@@ -30,7 +30,7 @@ Note: make sure you are using the latest release version
 
 <br/>
 
-## Install Graphviz (Optional)
+## Install Graphviz (optional)
 In order to create model graphs, Sapsan is using [graphviz](https://graphviz.org/). If you would like to utilize this functionality, then please install graphviz via:
 ```
 conda install graphviz
