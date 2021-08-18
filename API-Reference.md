@@ -121,7 +121,7 @@ sapsan.lib.estimator.CNN3d.train(<i>loaders</i>)
 ---
 
 <pre>
-<b>CLASS</b> sapsan.lib.estimator.CNN3dConfig(<i>n_epochs, patience, min_delta, logdir, *args, **kwargs</i>)
+<b>CLASS</b> sapsan.lib.estimator.CNN3dConfig(<i>n_epochs, patience, min_delta, logdir, lr, min_lr, *args, **kwargs</i>)
 </pre>
 &nbsp; configuration for the CNN3d - based on pytorch and catalyst libraries
 
@@ -131,6 +131,8 @@ sapsan.lib.estimator.CNN3d.train(<i>loaders</i>)
 * patience (int) - number of epochs with no improvement after which training will be stopped. Default *10*
 * min_delta (float) -  minimum change in the monitored metric to qualify as an improvement, i.e. an absolute change of less than min_delta, will count as no improvement. Default *1e-5*
 * log_dir (int) - path to store the logs. Default *./logs/*
+* lr (float) - learning rate. Default *1e-3*
+* min_lr (float) - a lower bound of the learning rate  for [ReduceLROnPlateau](https://pytorch.org/docs/stable/generated/torch.optim.lr_scheduler.ReduceLROnPlateau.html). Default *lr\*1e-2*
 * device (str) - specify the device to run the model on. Default *auto* - unless not available, will try to run on multi-GPU
 * ddp (bool) - turn on Distributed Data Parallel (DDP) in order to distribute the data and train the model across multiple GPUs.  This is passed to Catalyst to activate the `ddp` flag in `runner` (see more [Distributed Training Tutorial](https://catalyst-team.github.io/catalyst/tutorials/ddp.html); the `runner` is set up in [pytorch_estimator.py](https://github.com/pikarpov-LANL/Sapsan/blob/master/sapsan/lib/estimator/pytorch_estimator.py)). **Note: doesn't support jupyter notebooks - prepare a script!** Default *False*
 
@@ -168,7 +170,7 @@ sapsan.lib.estimator.PICAE.train(<i>loaders</i>)
 ---
 
 <pre>
-<b>CLASS</b> sapsan.lib.estimator.PICAEConfig(<i>n_epochs, patience, min_delta, logdir, nfilters, kernel_size, enc_nlayers, dec_nlayers, *args, **kwargs</i>)
+<b>CLASS</b> sapsan.lib.estimator.PICAEConfig(<i>n_epochs, patience, min_delta, logdir, lr, min_lr, weight_decay, nfilters, kernel_size, enc_nlayers, dec_nlayers, *args, **kwargs</i>)
 </pre>
 &nbsp; configuration for the CNN3d - based on pytorch and catalyst libraries
 
@@ -179,6 +181,9 @@ sapsan.lib.estimator.PICAE.train(<i>loaders</i>)
 * patience (int) - number of epochs with no improvement after which training will be stopped. Default *10*
 * min_delta (float) -  minimum change in the monitored metric to qualify as an improvement, i.e. an absolute change of less than min_delta, will count as no improvement. Default *1e-5*
 * log_dir (int) - path to store the logs. Default *./logs/*
+* lr (float) - learning rate. Default *1e-3*
+* min_lr (float) - a lower bound of the learning rate  for [ReduceLROnPlateau](https://pytorch.org/docs/stable/generated/torch.optim.lr_scheduler.ReduceLROnPlateau.html). Default *lr\*1e-2*
+* weight_decay (float) -  weight decay (L2 penalty). Default *1e-5*
 * nfilters (int) - the output dim for each convolutional layer, which is the number of "filters" learned by that layer. Default *6*
 * kernel_size (tuple) - size of the convolutional kernel. Default *(3,3,3)*
 * enc_layers (int) - number of encoding layers. Default *3*
