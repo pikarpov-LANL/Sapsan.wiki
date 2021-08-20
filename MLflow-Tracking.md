@@ -5,19 +5,24 @@ class CNN3dConfig(EstimatorConfig):
     def __init__(self,
                  n_epochs: int = 1,
                  patience: int = 10,
-                 min_delta: float = 1e-5, 
+                 min_delta: float = 1e-5,
                  logdir: str = "./logs/",
+                 lr: float = 1e-3,
+                 min_lr = None,
                  *args, **kwargs):
         self.n_epochs = n_epochs
         self.logdir = logdir
         self.patience = patience
         self.min_delta = min_delta
+        self.lr = lr
+        if min_lr==None: self.min_lr = lr*1e-2
+        else: self.min_lr = min_lr
         self.kwargs = kwargs
-        self.parameters = {
-                        "model - n_epochs": self.n_epochs,
-                        "model - min_delta": self.min_delta,
-                        "model - patience": self.patience,
-                    }
+        
+        #everything in self.parameters will get recorded by MLflow
+        #by default, all 'self' variables will get recorded
+        self.parameters = {f'model - {k}': v for k, v in self.__dict__.items() if k != 'kwargs'}
+        if bool(self.kwargs): self.parameters.update({f'model - {k}': v for k, v in self.kwargs.items()})
 ```
 
 Note: MLflow doesn't like labels that contain `/` symbol. Please avoid or you will encounter an error.
