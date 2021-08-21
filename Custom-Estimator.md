@@ -33,7 +33,9 @@ Every estimator consists of 3 classes:
 ```python
 """
 Estimator Template
-Please replace everything between triple quotes to create your custom estimator.
+
+Please replace everything between triple quotes to create
+your custom estimator.
 """
 import json
 import numpy as np
@@ -41,12 +43,12 @@ import numpy as np
 import torch
 
 from sapsan.core.models import EstimatorConfig
-from sapsan.lib.estimator.cnn.pytorch_estimator import TorchEstimator
+from sapsan.lib.estimator.torch_backend import TorchBackend
 
-class {name}Model(torch.nn.Module):
+class {name_upper}Model(torch.nn.Module):
     # input channels, output channels
     def __init__(self):
-        super({name}Model, self).__init__()
+        super({name_upper}Model, self).__init__()
         
         # define your layers
         """
@@ -66,7 +68,7 @@ class {name}Model(torch.nn.Module):
         return output
     
     
-class {name}Config(EstimatorConfig):
+class {name_upper}Config(EstimatorConfig):
     
     # set defaults per your liking, add more parameters
     def __init__(self,
@@ -75,25 +77,28 @@ class {name}Config(EstimatorConfig):
                  patience: int = 10,
                  min_delta: float = 1e-5, 
                  logdir: str = "./logs/",
+                 lr: float = 1e-3,
+                 min_lr = None,                 
                  *args, **kwargs):
         self.n_epochs = n_epochs
         self.batch_dim = batch_dim
         self.logdir = logdir
         self.patience = patience
         self.min_delta = min_delta
+        self.lr = lr
+        if min_lr==None: self.min_lr = lr*1e-2
+        else: self.min_lr = min_lr
         self.kwargs = kwargs
         
         #everything in self.parameters will get recorded by MLflow
-        self.parameters = {{
-                        "model - n_epochs": self.n_epochs,
-                        "model - min_delta": self.min_delta,
-                        "model - patience": self.patience,
-                    }} 
+        #by default, all 'self' variables will get recorded
+        self.parameters = {{f'model - {{k}}': v for k, v in self.__dict__.items() if k != 'kwargs'}}
+        if bool(self.kwargs): self.parameters.update({{f'model - {{k}}': v for k, v in self.kwargs.items()}})
     
     
-class {name}(TorchEstimator):
-    def __init__(self, config = {name}Config(), 
-                       model = {name}Model()):
+class {name_upper}(TorchBackend):
+    def __init__(self, config = {name_upper}Config(), 
+                       model = {name_upper}Model()):
         super().__init__(config, model)
         self.config = config
         
@@ -102,7 +107,7 @@ class {name}(TorchEstimator):
         #uncomment if you need dataloader shapes for model input
         #x_shape, y_shape = get_shape(loaders)
         
-        model = {name}Model()
+        model = {name_upper}Model()
         optimizer = """ optimizer """
         loss_func = """ loss finctions """
         scheduler = """ scheduler """
