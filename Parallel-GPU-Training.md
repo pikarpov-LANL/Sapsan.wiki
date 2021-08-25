@@ -3,9 +3,8 @@
 Sapsan relies on Catalyst to implement [Distributed Data Parallel (DDP)](https://pytorch.org/docs/stable/generated/torch.nn.parallel.DistributedDataParallel.html). You can specify `ddp=True` in `ModelConfig`, which in turn will set `ddp=True` parameter for the Catalyst [runner.train()](https://github.com/pikarpov-LANL/Sapsan/blob/master/sapsan/examples/cnn_example.ipynb). Let's take a look at how it could be done by adjusting [cnn_example](https://github.com/pikarpov-LANL/Sapsan/blob/master/sapsan/examples/cnn_example.ipynb):
 
 ```python
-estimator = CNN3dJHTDB(
-    config=CNN3dJHTDBConfig(n_epochs=5, patience=10, min_delta=1e-5, ddp=True)
-)
+estimator = CNN3d(config = CNN3dConfig(n_epochs=5, patience=10, min_delta=1e-5, ddp=True),
+                  loaders = loaders)
 ```
 
 **DDP is not supported on Jupyter Notebooks! You will have to prepare a script.**
