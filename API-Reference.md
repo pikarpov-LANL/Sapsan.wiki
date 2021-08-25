@@ -275,6 +275,63 @@ sapsan.lib.estimator.KRR.load(<i>path: str, estimator, load_saved_config = False
 * alpha (float) - regularization term, hyperparameter. Default *None*
 * gamma (float) - full-width at half-max for the RBF kernel, hyperparameter. Default *None*
 
+---
+
+<pre>
+<b>CLASS</b> sapsan.lib.estimator.load_estimator(<i></i>)
+</pre>
+&nbsp; dummy estimator to call `load()` to load the saved pytorch models
+
+<pre>
+sapsan.lib.estimator.load_estimator.load(<i>path: str, estimator, load_saved_config = False</i>)
+</pre>
+
+&nbsp; Loads model and optimizer states, as well as final epoch and loss
+
+`Parameters`
+
+* path (str) - save path of the model and its config parameters, `{path}/model.pt` and `{path}/params.json` respectively
+* estimator (estimator) - need to provide an initialized model for which to load the weights. The estimator can include a new config setup, changing `n_epochs` to keep training the model further.
+* load_saved_config (bool) - updates config parameters from `{path}/params.json`. Default *False*
+
+`Return`
+
+&nbsp; loaded model
+
+`Return type`
+
+&nbsp; pytorch model
+
+---
+
+<pre>
+<b>CLASS</b> sapsan.lib.estimator.load_sklearn_estimator(<i></i>)
+</pre>
+&nbsp; dummy estimator to call `load()` to load the saved sklearn models
+
+<pre>
+sapsan.lib.estimator.load_sklearn_estimator.load(<i>path: str, estimator, load_saved_config = False</i>)
+</pre>
+
+&nbsp; Loads model
+
+`Parameters`
+
+* path (str) - save path of the model and its config parameters, `{path}/model.pt` and `{path}/params.json` respectively
+* estimator (estimator) - need to provide an initialized model for which to load the weights. The estimator can include a new config setup, changing `n_epochs` to keep training the model further.
+* load_saved_config (bool) - updates config parameters from `{path}/params.json`. Default *False*
+
+`Return`
+
+&nbsp; loaded model
+
+`Return type`
+
+&nbsp; sklearn model
+
+---
+
+
 <br/>
 
 # Data Loaders
