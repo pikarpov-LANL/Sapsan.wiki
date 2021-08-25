@@ -1,4 +1,4 @@
-In order to add a new variable to be tracked with [MLflow](https://www.mlflow.org/docs/latest/index.html) per your run, simply pass that variable to `ModelConfig()`. It will be recorded under `ModelConfig().kwargs` and then passed to MLflow. You will see it there labeled as `model - {new_par}`.
+In order to add a `new_parameter` to be tracked with [MLflow](https://www.mlflow.org/docs/latest/index.html) per your run, simply pass that `new_parameter` to `ModelConfig(new_parameter=value)`. Since it will be initialized under `ModelConfig().kwargs['new_parameter']`, the parameter name can be anything. You will see it in MLflow recorded as `model - new_parameter`.
 
 Internally, everything in `ModelConfig().parameters` gets recorded to MLflow. By default, all `ModelConfig()` variables, including `kwargs` are passed to it. Here is the implementation from the [CNN3d estimator](https://github.com/pikarpov-LANL/Sapsan/blob/master/sapsan/lib/estimator/cnn/spacial_3d_encoder.py).
 
