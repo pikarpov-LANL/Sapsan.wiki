@@ -100,6 +100,37 @@ sapsan.lib.experiments.evaluate.Evaluate.run()
 * configure (class) - configuration to use for the model. Default *CNN3dConfig*
 * model (class) - the model itself - should not be adjusted. Default *CNN3dModel*
 
+<pre>
+sapsan.lib.estimator.CNN3d.save(<i>path: str</i>)
+</pre>
+
+&nbsp; Saves model and optimizer states, as well as final epoch and loss
+
+`Parameters`
+
+* path (str) - save path of the model and its config parameters, `{path}/model.pt` and `{path}/params.json` respectively
+
+
+<pre>
+sapsan.lib.estimator.CNN3d.load(<i>path: str, estimator, load_saved_config = False</i>)
+</pre>
+
+&nbsp; Loads model and optimizer states, as well as final epoch and loss
+
+`Parameters`
+
+* path (str) - save path of the model and its config parameters, `{path}/model.pt` and `{path}/params.json` respectively
+* estimator (estimator) - need to provide an initialized model for which to load the weights. The estimator can include a new config setup, changing `n_epochs` to keep training the model further.
+* load_saved_config (bool) - updates config parameters from `{path}/params.json`. Default *False*
+
+`Return`
+
+&nbsp; loaded model
+
+`Return type`
+
+&nbsp; pytorch or sklearn model
+
 ---
 
 <pre>
