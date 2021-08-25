@@ -26,7 +26,7 @@ For more information and further customization of your parallel setup, see [DDP 
 sapsan create --ddp -n {name}
 ```
 
-Most likely you will need to adjust `self.runner` to either another Catalyst runner or your own, custom runner. Next, you will need to edit `self.runner.train()` parameters accordingly.
+The `torch_backend.py` contains lots of important functions, but for customizing `DDP` you will need to focus on `TorchBackend.torch_train()` as shown below. Most likely you will need to adjust `self.runner` to either another Catalyst runner or your own, custom runner. Next, you will need to edit `self.runner.train()` parameters accordingly.
 
 ```python
 class TorchBackend(Estimator):
