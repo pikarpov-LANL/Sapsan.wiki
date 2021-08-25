@@ -1,4 +1,4 @@
-In order to add a `new_parameter` to be tracked with [MLflow](https://www.mlflow.org/docs/latest/index.html) per your run, simply pass to config as such: `ModelConfig(new_parameter=value)`. 
+In order to add a `new_parameter` to be tracked with [MLflow](https://www.mlflow.org/docs/latest/index.html) per your run, simply pass it to config as such: `ModelConfig(new_parameter=value)`. 
 
 Since it will be initialized under `ModelConfig().kwargs['new_parameter']`, the parameter name can be anything. You will see it in MLflow recorded as `model - new_parameter`.
 
