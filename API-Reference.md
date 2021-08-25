@@ -28,14 +28,13 @@ The following page is organized based on the method types. Feel free to jump thr
 # Train/Evaluate
 
 <pre>
-<b>CLASS</b> sapsan.lib.experiments.train.Train(<i>model: Estimator, loaders: dict, data_parameters: dict, backend = FakeBackend(), show_log = True</i>)
+<b>CLASS</b> sapsan.lib.experiments.train.Train(<i>model: Estimator, data_parameters: dict, backend = FakeBackend(), show_log = True</i>)
 </pre>
 
 &nbsp; call Train to set up your run
 
 `Parameters`
 * model (object) - model to use for training
-* loaders (dict) - contains input and target data (loaders['train'], loaders['valid']). Datasets themselves can be either in torch loader format or numpy arrays, depending on the model used
 * data_parameters (dict) - data parameters from the data loader, necessary for tracking
 * backend (object) - backend to track the experiment. Default *FakeBackend()*
 * show_log (bool) - show the loss vs. epoch progress plot (it will be save in mlflow in either case). Default *True*
@@ -58,14 +57,13 @@ sapsan.lib.experiments.train.Train.run()
 ---
 
 <pre>
-<b>CLASS</b> sapsan.lib.experiments.evaluate.Evaluate(<i>model: Estimator, loaders: dict, data_parameters: dict, backend = FakeBackend(), cmap: str = 'plasma', axis: int = 3, flat: bool = False</i>)
+<b>CLASS</b> sapsan.lib.experiments.evaluate.Evaluate(<i>model: Estimator, data_parameters: dict, backend = FakeBackend(), cmap: str = 'plasma', axis: int = 3, flat: bool = False</i>)
 </pre>
 
-&nbsp; call Evaluate to set up the testing of the trained model
+&nbsp; call Evaluate to set up the testing of the trained model. Don't forget to update `estimator.loaders` with the new data for testing.
 
 `Parameters`
 * model (object) - model to use for testing
-* loaders (dict) - contains input and target data (loaders['train'], loaders['valid']). Datasets have to be numpy arrays
 * data_parameters (dict) - data parameters from the data loader, necessary for tracking
 * backend (object) - backend to track the experiment. Default *FakeBackend()*
 * cmap (str) - matplotlib colormap to use for slice plots. Default *plasma*.
@@ -92,31 +90,15 @@ sapsan.lib.experiments.evaluate.Evaluate.run()
 # Estimators
 
 <pre>
-<b>CLASS</b> sapsan.lib.estimator.CNN3d(<i>config=CNN3dConfig</i>)
+<b>CLASS</b> sapsan.lib.estimator.CNN3d(<i>loaders: dict, config=CNN3dConfig(), model=CNN3dModel()</i>)
 </pre>
 &nbsp; a model based on Pytorch's [3D Convolutional Neural Network](https://github.com/pikarpov-LANL/Sapsan/wiki/Estimators#convolution-neural-network-cnn)
 
 `Parameters`
 
+* loaders (dict) - contains input and target data (loaders['train'], loaders['valid']). Datasets themselves have to be torch.tensor(s)
 * configure (class) - configuration to use for the model. Default *CNN3dConfig*
-
-
-<pre>
-sapsan.lib.estimator.CNN3d.train(<i>loaders</i>)
-</pre>
-&nbsp; setup the the model
-
-`Parameters`
-
-* loaders (collections.OrderedDict) - input and target data used for both training (loaders['train']) and validation (loaders['valid']). The data is contained in `torch.utils.data.dataloader.DataLoader` type
-
-`Return`
-
-&nbsp; trained model
-
-`Return type`
-
-&nbsp; pytorch model
+* model (class) - the model itself - should not be adjusted. Default *CNN3dModel*
 
 ---
 
@@ -141,31 +123,15 @@ sapsan.lib.estimator.CNN3d.train(<i>loaders</i>)
 
 
 <pre>
-<b>CLASS</b> sapsan.lib.estimator.PICAE(<i>config=PICAEConfig</i>)
+<b>CLASS</b> sapsan.lib.estimator.PICAE(<i>loaders: dict, config=PICAEConfig(), model=PICAEModel()</i>)
 </pre>
 &nbsp; Convolutional Auto Encoder with Divergence-Free Kernel and with periodic padding. Further details can be found on the [PICAE page](https://github.com/pikarpov-LANL/Sapsan/wiki/Estimators/_edit#physics-informed-convolutional-autoencoder-picae)
 
 `Parameters`
 
+* loaders (dict) - contains input and target data (loaders['train'], loaders['valid']). Datasets themselves have to be torch.tensor(s)
 * configure (class) - configuration to use for the model. Default *PICAEConfig*
-
-
-<pre>
-sapsan.lib.estimator.PICAE.train(<i>loaders</i>)
-</pre>
-&nbsp; setup the the model
-
-`Parameters`
-
-* loaders (collections.OrderedDict) - input and target data used for both training (loaders['train']) and validation (loaders['valid']). The data is contained in `torch.utils.data.dataloader.DataLoader` type
-
-`Return`
-
-&nbsp; trained model
-
-`Return type`
-
-&nbsp; pytorch model
+* model (class) - the model itself - should not be adjusted. Default *PICAEModel*
 
 ---
 
@@ -194,31 +160,15 @@ sapsan.lib.estimator.PICAE.train(<i>loaders</i>)
 ---
 
 <pre>
-<b>CLASS</b> sapsan.lib.estimator.KRR(<i>config=KRRConfig</i>)
+<b>CLASS</b> sapsan.lib.estimator.KRR(<i>loaders: np.array or list, config=KRRConfig(), model=KRRModel()</i>)
 </pre>
 &nbsp; a model based on sk-learn [Kernel Ridge Regression](https://github.com/pikarpov-LANL/Sapsan/wiki/Estimators#kernel-ridge-regression-krr)
 
 `Parameters`
 
+* loaders (np.array or list) - contains input and target data.
 * configure (class) - configuration to use for the model. Default *KRRConfig*
-
-
-<pre>
-sapsan.lib.estimator.KRR.train(<i>loaders</i>)
-</pre>
-&nbsp; setup the the model
-
-`Parameters`
-
-* loaders (collections.OrderedDict) - input and target data used for both training (loaders['train']) and validation (loaders['valid']). The data is contained in `np.ndarray` type
-
-`Return`
-
-&nbsp; trained model
-
-`Return type`
-
-&nbsp; sk-learn model
+* model (class) - the model itself - should not be adjusted. Default *KRRModel*
 
 ---
 
