@@ -129,7 +129,7 @@ sapsan.lib.estimator.CNN3d.load(<i>path: str, estimator, load_saved_config = Fal
 
 `Return type`
 
-&nbsp; pytorch or sklearn model
+&nbsp; pytorch model
 
 ---
 
@@ -163,6 +163,37 @@ sapsan.lib.estimator.CNN3d.load(<i>path: str, estimator, load_saved_config = Fal
 * loaders (dict) - contains input and target data (loaders['train'], loaders['valid']). Datasets themselves have to be torch.tensor(s)
 * configure (class) - configuration to use for the model. Default *PICAEConfig*
 * model (class) - the model itself - should not be adjusted. Default *PICAEModel*
+
+<pre>
+sapsan.lib.estimator.PICAE.save(<i>path: str</i>)
+</pre>
+
+&nbsp; Saves model and optimizer states, as well as final epoch and loss
+
+`Parameters`
+
+* path (str) - save path of the model and its config parameters, `{path}/model.pt` and `{path}/params.json` respectively
+
+
+<pre>
+sapsan.lib.estimator.PICAE.load(<i>path: str, estimator, load_saved_config = False</i>)
+</pre>
+
+&nbsp; Loads model and optimizer states, as well as final epoch and loss
+
+`Parameters`
+
+* path (str) - save path of the model and its config parameters, `{path}/model.pt` and `{path}/params.json` respectively
+* estimator (estimator) - need to provide an initialized model for which to load the weights. The estimator can include a new config setup, changing `n_epochs` to keep training the model further.
+* load_saved_config (bool) - updates config parameters from `{path}/params.json`. Default *False*
+
+`Return`
+
+&nbsp; loaded model
+
+`Return type`
+
+&nbsp; pytorch model
 
 ---
 
@@ -200,6 +231,37 @@ sapsan.lib.estimator.CNN3d.load(<i>path: str, estimator, load_saved_config = Fal
 * loaders (np.array or list) - contains input and target data.
 * configure (class) - configuration to use for the model. Default *KRRConfig*
 * model (class) - the model itself - should not be adjusted. Default *KRRModel*
+
+<pre>
+sapsan.lib.estimator.KRR.save(<i>path: str</i>)
+</pre>
+
+&nbsp; Saves model
+
+`Parameters`
+
+* path (str) - save path of the model and its config parameters, `{path}/model.pt` and `{path}/params.json` respectively
+
+
+<pre>
+sapsan.lib.estimator.KRR.load(<i>path: str, estimator, load_saved_config = False</i>)
+</pre>
+
+&nbsp; Loads model
+
+`Parameters`
+
+* path (str) - save path of the model and its config parameters, `{path}/model.pt` and `{path}/params.json` respectively
+* estimator (estimator) - need to provide an initialized model for which to load the weights. The estimator can include a new config setup, changing `n_epochs` to keep training the model further.
+* load_saved_config (bool) - updates config parameters from `{path}/params.json`. Default *False*
+
+`Return`
+
+&nbsp; loaded model
+
+`Return type`
+
+&nbsp; sklearn model
 
 ---
 
