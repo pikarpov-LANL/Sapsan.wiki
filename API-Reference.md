@@ -291,7 +291,7 @@ sapsan.lib.estimator.load_estimator.load(<i>path: str, estimator, load_saved_con
 `Parameters`
 
 * path (str) - save path of the model and its config parameters, `{path}/model.pt` and `{path}/params.json` respectively
-* estimator (estimator) - need to provide an initialized model for which to load the weights. The estimator can include a new config setup, changing `n_epochs` to keep training the model further.
+* estimator (estimator) - need to provide an initialized model for which to load the weights. The estimator can include a new config setup, changing `n_epochs` to keep training the model further
 * load_saved_config (bool) - updates config parameters from `{path}/params.json`. Default *False*
 
 `Return`
@@ -318,7 +318,7 @@ sapsan.lib.estimator.load_sklearn_estimator.load(<i>path: str, estimator, load_s
 `Parameters`
 
 * path (str) - save path of the model and its config parameters, `{path}/model.pt` and `{path}/params.json` respectively
-* estimator (estimator) - need to provide an initialized model for which to load the weights. The estimator can include a new config setup, changing `n_epochs` to keep training the model further.
+* estimator (estimator) - need to provide an initialized model for which to load the weights. The estimator can include a new config setup to keep training the model further
 * load_saved_config (bool) - updates config parameters from `{path}/params.json`. Default *False*
 
 `Return`
