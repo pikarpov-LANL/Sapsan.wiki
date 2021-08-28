@@ -34,10 +34,10 @@ The following page is organized based on the method types. Feel free to jump thr
 &nbsp; call Train to set up your run
 
 `Parameters`
-* model (object) - model to use for training
-* data_parameters (dict) - data parameters from the data loader, necessary for tracking
-* backend (object) - backend to track the experiment. Default *FakeBackend()*
-* show_log (bool) - show the loss vs. epoch progress plot (it will be save in mlflow in either case). Default *True*
+* __model (object)__ - model to use for training
+* __data_parameters (dict)__ - data parameters from the data loader, necessary for tracking
+* __backend (object)__ - backend to track the experiment. Default *FakeBackend()*
+* __show_log (bool)__ - show the loss vs. epoch progress plot (it will be save in mlflow in either case). Default *True*
 
 
 <pre>
@@ -63,12 +63,12 @@ sapsan.lib.experiments.train.Train.run()
 &nbsp; call Evaluate to set up the testing of the trained model. Don't forget to update `estimator.loaders` with the new data for testing.
 
 `Parameters`
-* model (object) - model to use for testing
-* data_parameters (dict) - data parameters from the data loader, necessary for tracking
-* backend (object) - backend to track the experiment. Default *FakeBackend()*
-* cmap (str) - matplotlib colormap to use for slice plots. Default *plasma*.
-* axis (int) - dimensionality of the data (2D or 3D). Default *3*
-* flat (bool) - dealing with the flattened data, [C<sub>in</sub>, D\*H\*W], required for sk-learn models: tells how to reassemble the data for plotting slice comparison. Default *False*
+* __model (object)__ - model to use for testing
+* __data_parameters (dict)__ - data parameters from the data loader, necessary for tracking
+* __backend (object)__ - backend to track the experiment. Default *FakeBackend()*
+* __cmap (str)__ - matplotlib colormap to use for slice plots. Default *plasma*.
+* __axis (int)__ - dimensionality of the data (2D or 3D). Default *3*
+* __flat (bool)__ - dealing with the flattened data, [C<sub>in</sub>, D\*H\*W], required for sk-learn models: tells how to reassemble the data for plotting slice comparison. Default *False*
 
 
 <pre>
@@ -96,9 +96,9 @@ sapsan.lib.experiments.evaluate.Evaluate.run()
 
 `Parameters`
 
-* loaders (dict) - contains input and target data (loaders['train'], loaders['valid']). Datasets themselves have to be torch.tensor(s)
-* configure (class) - configuration to use for the model. Default *CNN3dConfig*
-* model (class) - the model itself - should not be adjusted. Default *CNN3dModel*
+* __loaders (dict)__ - contains input and target data (loaders['train'], loaders['valid']). Datasets themselves have to be torch.tensor(s)
+* __configure (class)__ - configuration to use for the model. Default *CNN3dConfig*
+* __model (class)__ - the model itself - should not be adjusted. Default *CNN3dModel*
 
 <pre>
 sapsan.lib.estimator.CNN3d.save(<i>path: str</i>)
