@@ -13,7 +13,7 @@ jupyter notebook ./sapsan_examples/cnn_example.ipynb
 
 ### GUI Examples
 
-In order to try out Sapsan's GUI, start a streamlit instance to open in a browser. The following path is in the root package directory. (you can git clone this repo to make it easier)
+In order to try out Sapsan's GUI, start a streamlit instance to open in a browser. The following path is in the root package directory (you can git clone this repo to make it easier).
 
 ```shell script
 streamlit run sapsan/examples/GUI/st_intro.py
