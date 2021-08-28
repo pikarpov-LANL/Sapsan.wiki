@@ -1,10 +1,10 @@
 ### Overview
 
 - [Installation](installation)
+- [Getting Started](getting-started)
 - Examples
   * [Local](local)
   * [Web](web)
-- [Getting Started](getting-started)
 - [Community Guidelines](Community-Guidelines)
 
 ### Tutorials
