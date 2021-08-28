@@ -55,3 +55,13 @@ In order to run it type in the following and follow the instructions - the inter
 ```
 streamlit run sapsan/examples/GUI/st_intro.py
 ```
+
+### Troubleshooting 
+
+If you encounter the following error when launching streamlit
+
+```
+upper limit on inotify watches reached!
+```
+
+Then follow the following [instruction by Shivani Bhardwaj](https://unixia.wordpress.com/2018/04/28/inotify-watch-limit-reached-wait-what/) to increase the watchdog limit (it won't hog your RAM)
