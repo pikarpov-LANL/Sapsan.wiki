@@ -627,7 +627,22 @@ pass to `train` in order to disable backend (tracking)
 # Plotting
 
 <pre>
-sapsan.utils.plot.pdf_plot(<i>series: List[np.ndarray], bins: int = 100, names: Optional[List[str]] = None</i>)
+sapsan.utils.plot.plot_parameters()
+</pre>
+&nbsp; contains and returns the matplotlib parameters that format all of the plots (font.size, axes.labelsize, etc.).
+
+`Return`
+
+&nbsp; matplotlib parameters
+
+`Return type`
+
+&nbsp; dict
+
+---
+
+<pre>
+sapsan.utils.plot.pdf_plot(<i>series: List[np.ndarray], bins: int = 100, names: Optional[List[str]] = None, figsize: tuple, ax: matplotlib.axes</i>)
 </pre>
 &nbsp; plot a probability density function (pdf) of a single or multiple dataset
 
@@ -636,19 +651,21 @@ sapsan.utils.plot.pdf_plot(<i>series: List[np.ndarray], bins: int = 100, names: 
 * series (List[np.ndarray]) - input datasets
 * bins (int) - number of bins to use for the dataset to generate the pdf. Default *100*.
 * names (List[str]) - names to use as labels in the legend.  Default *None*.
+* figsize (tuple) - figure size as passed to matplotlib figure. Default *(6,6)*
+* ax (matplotlib.axes) - axes object to use for plotting (if you want to define your own figure and subplots). Default *None* - creates a separate figure
 
 `Return`
 
-&nbsp; plot figure
+&nbsp; ax
 
 `Return type`
 
-&nbsp; matplotlib.pyplot.hist object
+&nbsp; matplotlib.axes object
 
 ---
 
 <pre>
-sapsan.utils.plot.cdf_plot(<i>series: List[np.ndarray], names: Optional[List[str]] = None</i>)
+sapsan.utils.plot.cdf_plot(<i>series: List[np.ndarray], names: Optional[List[str]] = None, figsize: tuple, ax: matplotlib.axes</i>)
 </pre>
 &nbsp; plot a cumulative distribution function (cdf) of a single or multiple dataset
 
@@ -656,20 +673,44 @@ sapsan.utils.plot.cdf_plot(<i>series: List[np.ndarray], names: Optional[List[str
 
 * series (List[np.ndarray]) - input datasets
 * names (List[str]) - names to use as labels in the legend.  Default *None*.
+* figsize (tuple) - figure size as passed to matplotlib figure. Default *(6,6)*
+* ax (matplotlib.axes) - axes object to use for plotting (if you want to define your own figure and subplots). Default *None* - creates a separate figure
 
 `Return`
 
-&nbsp; plot figure
+&nbsp; ax
 
 `Return type`
 
-&nbsp; matplotlib.pyplot.plot object
-
+&nbsp; matplotlib.axes object
 
 ---
 
 <pre>
-sapsan.utils.plot.slice_plot(<i>series: List[np.ndarray], names: Optional[List[str]] = None, cmap = 'plasma'</i>)
+sapsan.utils.plot.line_plot(<i>series: List[np.ndarray], names: Optional[List[str]] = None, plot_type: str, figsize: tuple, ax: matplotlib.axes</i>)
+</pre>
+&nbsp; plot linear data of x vs y - same matplotlib formatting will be used as the other plots
+
+`Parameters`
+
+* series (List[np.ndarray]) - input datasets in the format: [[x1,y1], [x2,y2], ... ]
+* names (List[str]) - names to use as labels in the legend.  Default *None*.
+* plot_type (str) - axis type of the matplotlib plot; options = ['plot', 'semilogx', 'semilogy', 'loglog']. Default *'plot'*
+* figsize (tuple) - figure size as passed to matplotlib figure. Default *(6,6)*
+* ax (matplotlib.axes) - axes object to use for plotting (if you want to define your own figure and subplots). Default *None* - creates a separate figure
+
+`Return`
+
+&nbsp; ax
+
+`Return type`
+
+&nbsp; matplotlib.axes object
+
+---
+
+<pre>
+sapsan.utils.plot.slice_plot(<i>series: List[np.ndarray], names: Optional[List[str]] = None, cmap = 'plasma', figsize: tuple</i>)
 </pre>
 &nbsp; plot 2D spatial distributions (slices) of your target and prediction datasets
 
@@ -678,14 +719,15 @@ sapsan.utils.plot.slice_plot(<i>series: List[np.ndarray], names: Optional[List[s
 * series (List[np.ndarray]) - input datasets
 * names (List[str]) - names to use as labels in the legend.  Default *None*.
 * cmap (str) - matplotlib colormap to use. Default *plasma*.
+* figsize (tuple) - figure size as passed to matplotlib figure. Default *(6,6)*
 
 `Return`
 
-&nbsp; plot figure
+&nbsp; ax
 
 `Return type`
 
-&nbsp; matplotlib.pyplot.imshow object
+&nbsp; matplotlib.axes object
 
 ---
 
