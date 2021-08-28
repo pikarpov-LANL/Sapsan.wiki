@@ -1,12 +1,14 @@
 ### Jupyter Notebook Examples
 
-To make sure everything is alright and to familiarize yourself with the interface, please run the following CNN example on 3D data:
-```shell script
-jupyter notebook sapsan/examples/cnn_example.ipynb
+You can run the included examples ([CNN](https://github.com/pikarpov-LANL/Sapsan/wiki/Estimators#convolution-neural-network) or [PICAE](https://github.com/pikarpov-LANL/Sapsan/wiki/Estimators#physics-informed-convolutional-autoencoder) on 3D data, and [KRR](https://github.com/pikarpov-LANL/Sapsan/wiki/Estimators#kernel-ridge-regression) on 2D data). To copy the examples, type:
+
 ```
-or a KRR example on 2D data:
-```shell script
-jupyter notebook sapsan/examples/krr_example.ipynb
+sapsan get_examples
+```
+This will create a folder `./sapsan_examples` with appropriate example jupyter notebooks. For starters, to launch a CNN example:
+
+```
+jupyter notebook ./sapsan_examples/cnn_example.ipynb
 ```
 
 ### GUI Examples
