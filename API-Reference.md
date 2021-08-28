@@ -629,7 +629,7 @@ pass to `train` in order to disable backend (tracking)
 <pre>
 sapsan.utils.plot.plot_parameters()
 </pre>
-&nbsp; contains and returns the matplotlib parameters that format all of the plots (font.size, axes.labelsize, etc.).
+&nbsp; contains the matplotlib parameters that format all of the plots (font.size, axes.labelsize, etc.)
 
 `Return`
 
