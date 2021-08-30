@@ -219,7 +219,7 @@ sapsan.lib.estimator.PICAE.load(<i>path: str, estimator, load_saved_config = Fal
 * __enc_layers (int)__ - number of encoding layers. Default *3*
 * __dec_layers (int)__ - number of decoding layers. Default *3*
 * __device (str)__ - specify the device to run the model on. Default *auto* - unless not available, will try to run on multi-GPU
-* ddp (bool) - turn on Distributed Data Parallel (DDP) in order to distribute the data and train the model across multiple GPUs.  This is passed to Catalyst to activate the `ddp` flag in `runner` (see more [Distributed Training Tutorial](https://catalyst-team.github.io/catalyst/tutorials/ddp.html); the `runner` is set up in [pytorch_estimator.py](https://github.com/pikarpov-LANL/Sapsan/blob/master/sapsan/lib/estimator/pytorch_estimator.py)). **Note: doesn't support jupyter notebooks - prepare a script!** Default *False*
+* __ddp (bool)__ - turn on Distributed Data Parallel (DDP) in order to distribute the data and train the model across multiple GPUs.  This is passed to Catalyst to activate the `ddp` flag in `runner` (see more [Distributed Training Tutorial](https://catalyst-team.github.io/catalyst/tutorials/ddp.html); the `runner` is set up in [pytorch_estimator.py](https://github.com/pikarpov-LANL/Sapsan/blob/master/sapsan/lib/estimator/pytorch_estimator.py)). **Note: doesn't support jupyter notebooks - prepare a script!** Default *False*
 
 ---
 
@@ -230,9 +230,9 @@ sapsan.lib.estimator.PICAE.load(<i>path: str, estimator, load_saved_config = Fal
 
 `Parameters`
 
-* loaders (np.array or list) - contains input and target data.
-* configure (class) - configuration to use for the model. Default *KRRConfig*
-* model (class) - the model itself - should not be adjusted. Default *KRRModel*
+* __loaders (np.array or list)__ - contains input and target data.
+* __configure (class)__ - configuration to use for the model. Default *KRRConfig*
+* __model (class)__ - the model itself - should not be adjusted. Default *KRRModel*
 
 <pre>
 sapsan.lib.estimator.KRR.save(<i>path: str</i>)
@@ -242,7 +242,7 @@ sapsan.lib.estimator.KRR.save(<i>path: str</i>)
 
 `Parameters`
 
-* path (str) - save path of the model and its config parameters, `{path}/model.pt` and `{path}/params.json` respectively
+* __path (str)__ - save path of the model and its config parameters, `{path}/model.pt` and `{path}/params.json` respectively
 
 
 <pre>
@@ -253,9 +253,9 @@ sapsan.lib.estimator.KRR.load(<i>path: str, estimator, load_saved_config = False
 
 `Parameters`
 
-* path (str) - save path of the model and its config parameters, `{path}/model.pt` and `{path}/params.json` respectively
-* estimator (estimator) - need to provide an initialized model for which to load the weights. The estimator can include a new config setup, changing `n_epochs` to keep training the model further.
-* load_saved_config (bool) - updates config parameters from `{path}/params.json`. Default *False*
+* __path (str)__ - save path of the model and its config parameters, `{path}/model.pt` and `{path}/params.json` respectively
+* __estimator (estimator)__ - need to provide an initialized model for which to load the weights. The estimator can include a new config setup, changing `n_epochs` to keep training the model further.
+* __load_saved_config (bool)__ - updates config parameters from `{path}/params.json`. Default *False*
 
 `Return`
 
@@ -274,8 +274,8 @@ sapsan.lib.estimator.KRR.load(<i>path: str, estimator, load_saved_config = False
 
 `Parameters`
 
-* alpha (float) - regularization term, hyperparameter. Default *None*
-* gamma (float) - full-width at half-max for the RBF kernel, hyperparameter. Default *None*
+* __alpha (float)__ - regularization term, hyperparameter. Default *None*
+* __gamma (float)__ - full-width at half-max for the RBF kernel, hyperparameter. Default *None*
 
 ---
 
@@ -292,9 +292,9 @@ sapsan.lib.estimator.load_estimator.load(<i>path: str, estimator, load_saved_con
 
 `Parameters`
 
-* path (str) - save path of the model and its config parameters, `{path}/model.pt` and `{path}/params.json` respectively
-* estimator (estimator) - need to provide an initialized model for which to load the weights. The estimator can include a new config setup, changing `n_epochs` to keep training the model further
-* load_saved_config (bool) - updates config parameters from `{path}/params.json`. Default *False*
+* __path (str)__ - save path of the model and its config parameters, `{path}/model.pt` and `{path}/params.json` respectively
+* __estimator (estimator)__ - need to provide an initialized model for which to load the weights. The estimator can include a new config setup, changing `n_epochs` to keep training the model further
+* __load_saved_config (bool)__ - updates config parameters from `{path}/params.json`. Default *False*
 
 `Return`
 
@@ -319,9 +319,9 @@ sapsan.lib.estimator.load_sklearn_estimator.load(<i>path: str, estimator, load_s
 
 `Parameters`
 
-* path (str) - save path of the model and its config parameters, `{path}/model.pt` and `{path}/params.json` respectively
-* estimator (estimator) - need to provide an initialized model for which to load the weights. The estimator can include a new config setup to keep training the model further
-* load_saved_config (bool) - updates config parameters from `{path}/params.json`. Default *False*
+* __path (str)__ - save path of the model and its config parameters, `{path}/model.pt` and `{path}/params.json` respectively
+* __estimator (estimator)__ - need to provide an initialized model for which to load the weights. The estimator can include a new config setup to keep training the model further
+* __load_saved_config (bool)__ - updates config parameters from `{path}/params.json`. Default *False*
 
 `Return`
 
@@ -344,19 +344,19 @@ sapsan.lib.estimator.load_sklearn_estimator.load(<i>path: str, estimator, load_s
 
 `Parameters`
 
-* path (str) - path to the data in the following format: `"data/t_{checkpoint:1.0f}/{feature}_data.h5"`
-* features (List[str]) - list of train features to load. Default *['not_specified_data']* 
-* target (List[str]) - list of target features to load. Default *None*
-* checkpoints (List[int]) - list of checkpoints to load (they will be appended as batches)
-* batch_size (int) - dimension of a batch in each axis
-* input_size (int) - dimension of the loaded data in each axis
-* sampler (object)- what sample to use (ex: EquidistanceSampling(...))
-* time_granularity (float) - what is the time separation (dt) between checkpoints. Default *1*
-* features_label ([List[str]) - hdf5 data label for the train features. Default *list(file.keys())[-1], i.e. last one in hdf5 file*
-* target_label (List[str]) - hdf5 data label for the target features. Default *list(file.keys())[-1], i.e. last one in hdf5 file*
-* flat (bool) - flatten the data into [C<sub>in</sub>, D\*H\*W]. Required for sk-learn models. Default *False*
-* shuffle (bool) - shuffle the dataset. Default *False*
-* train_fraction (float or int) - a fraction of the dataset to be used for training (accessed through loaders['train']). The rest will be used for validation (accessed through loaders['valid']). If *int* is provided, then that number of *batches* will be used for training. If *float* is provided, then it will try to split the data either by batch or by actually slicing the data cube into smaller chunks. Default *None* - training data will be used for validation, effectively skipping the latter.
+* __path (str)__ - path to the data in the following format: `"data/t_{checkpoint:1.0f}/{feature}_data.h5"`
+* __features (List[str])__ - list of train features to load. Default *['not_specified_data']* 
+* __target (List[str])__ - list of target features to load. Default *None*
+* __checkpoints (List[int])__ - list of checkpoints to load (they will be appended as batches)
+* __batch_size (int)__ - dimension of a batch in each axis
+* __input_size (int)__ - dimension of the loaded data in each axis
+* __sampler (object)__ - what sample to use (ex: EquidistanceSampling(...))
+* __time_granularity (float)__ - what is the time separation (dt) between checkpoints. Default *1*
+* __features_label ([List[str])__ - hdf5 data label for the train features. Default *list(file.keys())[-1], i.e. last one in hdf5 file*
+* __target_label (List[str])__ - hdf5 data label for the target features. Default *list(file.keys())[-1], i.e. last one in hdf5 file*
+* __flat (bool)__ - flatten the data into [C<sub>in</sub>, D\*H\*W]. Required for sk-learn models. Default *False*
+* __shuffle (bool)__ - shuffle the dataset. Default *False*
+* __train_fraction (float or int)__ - a fraction of the dataset to be used for training (accessed through loaders['train']). The rest will be used for validation (accessed through loaders['valid']). If *int* is provided, then that number of *batches* will be used for training. If *float* is provided, then it will try to split the data either by batch or by actually slicing the data cube into smaller chunks. Default *None* - training data will be used for validation, effectively skipping the latter.
 
 <pre>
 sapsan.lib.data.hdf5_dataset.HDF5Dataset.load_numpy()
@@ -378,7 +378,7 @@ sapsan.lib.data.hdf5_dataset.HDF5Dataset.convert_to_torch([x, y])
 
 `Parameters`
 
-* [x, y] (list or np.ndarray) - a list of input datasets to batch and convert to torch loaders
+* __[x, y] (list or np.ndarray)__ - a list of input datasets to batch and convert to torch loaders
 
 `Return`
 
@@ -408,8 +408,8 @@ sapsan.lib.data.data_functions.get_loader_shape()
 &nbsp; Returns the shape of the loaded tensors - the loaded data that has been split into `train` and `valid` datasets.
 
 `Parameters`
-* loaders (torch Dataloader) - the loader of tensors passed for training
-* name (str) - name of the dataset in the loaders; usually either `train` or `valid`. Default *None* - chooses the first entry in loaders.
+* __loaders (torch Dataloader)__ - the loader of tensors passed for training
+* __name (str)__ - name of the dataset in the loaders; usually either `train` or `valid`. Default *None* - chooses the first entry in loaders.
 
 `Return`
 
@@ -430,7 +430,7 @@ Samples the data to a lower dimension, keeping separation between the data point
 
 `Parameters`
 
-* target_dim (np.ndarray) - new shape of the input in the form [D, H, W]
+* __target_dim (np.ndarray)__ - new shape of the input in the form [D, H, W]
 
 
 <pre>
