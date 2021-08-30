@@ -28,7 +28,7 @@ The following page is organized based on the method types. Feel free to jump thr
 # Train/Evaluate
 
 <pre>
-<b>CLASS</b> sapsan.lib.experiments.train.Train(<i>model: Estimator, data_parameters: dict, backend = FakeBackend(), show_log = True</i>)
+<b>CLASS</b> sapsan.lib.experiments.train.Train(<i>model: Estimator, data_parameters: dict, backend = FakeBackend(), show_log = True, run_name = 'train'</i>)
 </pre>
 
 &nbsp; call Train to set up your run
@@ -38,6 +38,7 @@ The following page is organized based on the method types. Feel free to jump thr
 * __data_parameters (dict)__ - data parameters from the data loader, necessary for tracking
 * __backend (object)__ - backend to track the experiment. Default *FakeBackend()*
 * __show_log (bool)__ - show the loss vs. epoch progress plot (it will be save in mlflow in either case). Default *True*
+* __run_name__ (str) - 'run name' tag as recorded under MLflow. Default *train*
 
 
 <pre>
@@ -57,7 +58,7 @@ sapsan.lib.experiments.train.Train.run()
 ---
 
 <pre>
-<b>CLASS</b> sapsan.lib.experiments.evaluate.Evaluate(<i>model: Estimator, data_parameters: dict, backend = FakeBackend(), cmap: str = 'plasma', axis: int = 3, flat: bool = False</i>)
+<b>CLASS</b> sapsan.lib.experiments.evaluate.Evaluate(<i>model: Estimator, data_parameters: dict, backend = FakeBackend(), cmap: str = 'plasma', axis: int = 3, flat: bool = False, run_name: str = 'evaluate'</i>)
 </pre>
 
 &nbsp; call Evaluate to set up the testing of the trained model. Don't forget to update `estimator.loaders` with the new data for testing.
@@ -69,6 +70,7 @@ sapsan.lib.experiments.train.Train.run()
 * __cmap (str)__ - matplotlib colormap to use for slice plots. Default *plasma*.
 * __axis (int)__ - dimensionality of the data (2D or 3D). Default *3*
 * __flat (bool)__ - dealing with the flattened data, [C<sub>in</sub>, D\*H\*W], required for sk-learn models: tells how to reassemble the data for plotting slice comparison. Default *False*
+* __run_name__ (str) - 'run name' tag as recorded under MLflow. Default *evaluate*
 
 
 <pre>
@@ -108,7 +110,7 @@ sapsan.lib.estimator.CNN3d.save(<i>path: str</i>)
 
 `Parameters`
 
-* path (str) - save path of the model and its config parameters, `{path}/model.pt` and `{path}/params.json` respectively
+* __path (str)__ - save path of the model and its config parameters, `{path}/model.pt` and `{path}/params.json` respectively
 
 
 <pre>
@@ -119,9 +121,9 @@ sapsan.lib.estimator.CNN3d.load(<i>path: str, estimator, load_saved_config = Fal
 
 `Parameters`
 
-* path (str) - save path of the model and its config parameters, `{path}/model.pt` and `{path}/params.json` respectively
-* estimator (estimator) - need to provide an initialized model for which to load the weights. The estimator can include a new config setup, changing `n_epochs` to keep training the model further.
-* load_saved_config (bool) - updates config parameters from `{path}/params.json`. Default *False*
+* __path (str)__ - save path of the model and its config parameters, `{path}/model.pt` and `{path}/params.json` respectively
+* __estimator (estimator)__ - need to provide an initialized model for which to load the weights. The estimator can include a new config setup, changing `n_epochs` to keep training the model further.
+* __load_saved_config (bool)__ - updates config parameters from `{path}/params.json`. Default *False*
 
 `Return`
 
@@ -140,14 +142,14 @@ sapsan.lib.estimator.CNN3d.load(<i>path: str, estimator, load_saved_config = Fal
 
 `Parameters`
 
-* n_epochs (int) - number of epochs. Default *1*
-* patience (int) - number of epochs with no improvement after which training will be stopped. Default *10*
-* min_delta (float) -  minimum change in the monitored metric to qualify as an improvement, i.e. an absolute change of less than min_delta, will count as no improvement. Default *1e-5*
-* log_dir (int) - path to store the logs. Default *./logs/*
-* lr (float) - learning rate. Default *1e-3*
-* min_lr (float) - a lower bound of the learning rate  for [ReduceLROnPlateau](https://pytorch.org/docs/stable/generated/torch.optim.lr_scheduler.ReduceLROnPlateau.html). Default *lr\*1e-2*
-* device (str) - specify the device to run the model on. Default *auto* - unless not available, will try to run on multi-GPU
-* ddp (bool) - turn on Distributed Data Parallel (DDP) in order to distribute the data and train the model across multiple GPUs.  This is passed to Catalyst to activate the `ddp` flag in `runner` (see more [Distributed Training Tutorial](https://catalyst-team.github.io/catalyst/tutorials/ddp.html); the `runner` is set up in [pytorch_estimator.py](https://github.com/pikarpov-LANL/Sapsan/blob/master/sapsan/lib/estimator/pytorch_estimator.py)). **Note: doesn't support jupyter notebooks - prepare a script!** Default *False*
+* __n_epochs (int)__ - number of epochs. Default *1*
+* __patience (int)__ - number of epochs with no improvement after which training will be stopped. Default *10*
+* __min_delta (float)__ -  minimum change in the monitored metric to qualify as an improvement, i.e. an absolute change of less than min_delta, will count as no improvement. Default *1e-5*
+* __log_dir (int)__ - path to store the logs. Default *./logs/*
+* __lr (float)__ - learning rate. Default *1e-3*
+* __min_lr (float)__ - a lower bound of the learning rate  for [ReduceLROnPlateau](https://pytorch.org/docs/stable/generated/torch.optim.lr_scheduler.ReduceLROnPlateau.html). Default *lr\*1e-2*
+* __device (str)__ - specify the device to run the model on. Default *auto* - unless not available, will try to run on multi-GPU
+* __ddp (bool)__ - turn on Distributed Data Parallel (DDP) in order to distribute the data and train the model across multiple GPUs.  This is passed to Catalyst to activate the `ddp` flag in `runner` (see more [Distributed Training Tutorial](https://catalyst-team.github.io/catalyst/tutorials/ddp.html); the `runner` is set up in [pytorch_estimator.py](https://github.com/pikarpov-LANL/Sapsan/blob/master/sapsan/lib/estimator/pytorch_estimator.py)). **Note: doesn't support jupyter notebooks - prepare a script!** Default *False*
 
 
 ---
@@ -160,9 +162,9 @@ sapsan.lib.estimator.CNN3d.load(<i>path: str, estimator, load_saved_config = Fal
 
 `Parameters`
 
-* loaders (dict) - contains input and target data (loaders['train'], loaders['valid']). Datasets themselves have to be torch.tensor(s)
-* configure (class) - configuration to use for the model. Default *PICAEConfig*
-* model (class) - the model itself - should not be adjusted. Default *PICAEModel*
+* __loaders (dict)__ - contains input and target data (loaders['train'], loaders['valid']). Datasets themselves have to be torch.tensor(s)
+* __configure (class)__ - configuration to use for the model. Default *PICAEConfig*
+* __model (class)__ - the model itself - should not be adjusted. Default *PICAEModel*
 
 <pre>
 sapsan.lib.estimator.PICAE.save(<i>path: str</i>)
@@ -172,7 +174,7 @@ sapsan.lib.estimator.PICAE.save(<i>path: str</i>)
 
 `Parameters`
 
-* path (str) - save path of the model and its config parameters, `{path}/model.pt` and `{path}/params.json` respectively
+* __path (str)__ - save path of the model and its config parameters, `{path}/model.pt` and `{path}/params.json` respectively
 
 
 <pre>
@@ -183,9 +185,9 @@ sapsan.lib.estimator.PICAE.load(<i>path: str, estimator, load_saved_config = Fal
 
 `Parameters`
 
-* path (str) - save path of the model and its config parameters, `{path}/model.pt` and `{path}/params.json` respectively
-* estimator (estimator) - need to provide an initialized model for which to load the weights. The estimator can include a new config setup, changing `n_epochs` to keep training the model further.
-* load_saved_config (bool) - updates config parameters from `{path}/params.json`. Default *False*
+* __path (str)__ - save path of the model and its config parameters, `{path}/model.pt` and `{path}/params.json` respectively
+* __estimator (estimator)__ - need to provide an initialized model for which to load the weights. The estimator can include a new config setup, changing `n_epochs` to keep training the model further.
+* __load_saved_config (bool)__ - updates config parameters from `{path}/params.json`. Default *False*
 
 `Return`
 
@@ -204,19 +206,19 @@ sapsan.lib.estimator.PICAE.load(<i>path: str, estimator, load_saved_config = Fal
 
 `Parameters`
 
-* n_epochs (int) - number of epochs. Default *1*
-* batch_dim (int) - dimension of a batch in each axis. Default *64*
-* patience (int) - number of epochs with no improvement after which training will be stopped. Default *10*
-* min_delta (float) -  minimum change in the monitored metric to qualify as an improvement, i.e. an absolute change of less than min_delta, will count as no improvement. Default *1e-5*
-* log_dir (int) - path to store the logs. Default *./logs/*
-* lr (float) - learning rate. Default *1e-3*
-* min_lr (float) - a lower bound of the learning rate  for [ReduceLROnPlateau](https://pytorch.org/docs/stable/generated/torch.optim.lr_scheduler.ReduceLROnPlateau.html). Default *lr\*1e-2*
-* weight_decay (float) -  weight decay (L2 penalty). Default *1e-5*
-* nfilters (int) - the output dim for each convolutional layer, which is the number of "filters" learned by that layer. Default *6*
-* kernel_size (tuple) - size of the convolutional kernel. Default *(3,3,3)*
-* enc_layers (int) - number of encoding layers. Default *3*
-* dec_layers (int) - number of decoding layers. Default *3*
-* device (str) - specify the device to run the model on. Default *auto* - unless not available, will try to run on multi-GPU
+* __n_epochs (int)__ - number of epochs. Default *1*
+* __batch_dim (int)__ - dimension of a batch in each axis. Default *64*
+* __patience (int)__ - number of epochs with no improvement after which training will be stopped. Default *10*
+* __min_delta (float)__ -  minimum change in the monitored metric to qualify as an improvement, i.e. an absolute change of less than min_delta, will count as no improvement. Default *1e-5*
+* __log_dir (int)__ - path to store the logs. Default *./logs/*
+* __lr (float)__ - learning rate. Default *1e-3*
+* __min_lr (float)__ - a lower bound of the learning rate  for [ReduceLROnPlateau](https://pytorch.org/docs/stable/generated/torch.optim.lr_scheduler.ReduceLROnPlateau.html). Default *lr\*1e-2*
+* __weight_decay (float)__ -  weight decay (L2 penalty). Default *1e-5*
+* __nfilters (int)__ - the output dim for each convolutional layer, which is the number of "filters" learned by that layer. Default *6*
+* __kernel_size (tuple)__ - size of the convolutional kernel. Default *(3,3,3)*
+* __enc_layers (int)__ - number of encoding layers. Default *3*
+* __dec_layers (int)__ - number of decoding layers. Default *3*
+* __device (str)__ - specify the device to run the model on. Default *auto* - unless not available, will try to run on multi-GPU
 * ddp (bool) - turn on Distributed Data Parallel (DDP) in order to distribute the data and train the model across multiple GPUs.  This is passed to Catalyst to activate the `ddp` flag in `runner` (see more [Distributed Training Tutorial](https://catalyst-team.github.io/catalyst/tutorials/ddp.html); the `runner` is set up in [pytorch_estimator.py](https://github.com/pikarpov-LANL/Sapsan/blob/master/sapsan/lib/estimator/pytorch_estimator.py)). **Note: doesn't support jupyter notebooks - prepare a script!** Default *False*
 
 ---
