@@ -38,7 +38,7 @@ The following page is organized based on the method types. Feel free to jump thr
 * __data_parameters (dict)__ - data parameters from the data loader, necessary for tracking
 * __backend (object)__ - backend to track the experiment. Default *FakeBackend()*
 * __show_log (bool)__ - show the loss vs. epoch progress plot (it will be save in mlflow in either case). Default *True*
-* __run_name__ (str) - 'run name' tag as recorded under MLflow. Default *train*
+* __run_name (str)__ - 'run name' tag as recorded under MLflow. Default *train*
 
 
 <pre>
@@ -70,7 +70,7 @@ sapsan.lib.experiments.train.Train.run()
 * __cmap (str)__ - matplotlib colormap to use for slice plots. Default *plasma*.
 * __axis (int)__ - dimensionality of the data (2D or 3D). Default *3*
 * __flat (bool)__ - dealing with the flattened data, [C<sub>in</sub>, D\*H\*W], required for sk-learn models: tells how to reassemble the data for plotting slice comparison. Default *False*
-* __run_name__ (str) - 'run name' tag as recorded under MLflow. Default *evaluate*
+* __run_name (str)__ - 'run name' tag as recorded under MLflow. Default *evaluate*
 
 
 <pre>
