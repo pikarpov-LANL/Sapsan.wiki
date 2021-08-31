@@ -441,7 +441,7 @@ sapsan.lib.data.sampling.EquidistantSampling.sample(<i>data</i>)
 
 `Parameters`
 
-* data (np.ndarray) - input data to be sampled - has the shape of [axis, D, H, W]
+* __data (np.ndarray)__ - input data to be sampled - has the shape of [axis, D, H, W]
 
 `Return`
 
@@ -459,10 +459,10 @@ sapsan.utils.shapes.split_cube_by_batch(<i>data: np.ndarray, size: int, batch_si
 &nbsp; [3D data]: splits big cube into smaller ones - batches.
 
 `Parameters`
-* data (np.ndarray) - input 3D data, [C<sub>in</sub>, D, H, W]
-* size (int) - dimensionality of the data in each axis
-* batch_size (int) - dimensionality of the batch in each axis
-* n_features (int) - number of channels of the input data
+* __data (np.ndarray)__ - input 3D data, [C<sub>in</sub>, D, H, W]
+* __size (int)__ - dimensionality of the data in each axis
+* __batch_size (int)__ - dimensionality of the batch in each axis
+* __n_features (int)__ - number of channels of the input data
 
 `Return`
 
@@ -480,10 +480,10 @@ sapsan.utils.shapes.split_square_by_batch(<i>data: np.ndarray, size: int, batch_
 &nbsp; [2D] - splits big square into smaller ones - batches.
 
 `Parameters`
-* data (np.ndarray) - input 2D data, [C<sub>in</sub>, H, W]
-* size (int) - dimensionality of the data in each axis
-* batch_size (int) - dimensionality of the batch in each axis
-* n_features (int) - number of channels of the input data
+* __data (np.ndarray)__ - input 2D data, [C<sub>in</sub>, H, W]
+* __size (int)__ - dimensionality of the data in each axis
+* __batch_size (int)__ - dimensionality of the batch in each axis
+* __n_features (int)__ - number of channels of the input data
 
 `Return`
 
@@ -501,9 +501,9 @@ sapsan.utils.shapes.combine_cubes(<i>cubes: np.ndarray, input_size: int, batch_s
 &nbsp; [3D] - reverse of `split_cube_by_batch` function
 
 `Parameters`
-* cubes (np.ndarray) - input 3D data, [N, C<sub>in</sub>, D<sub>b</sub>, H<sub>b</sub>, W<sub>b</sub>]
-* input_size (int) - dimensionality of the original data in each axis
-* batch_size (int) - dimensionality of the batch in each axis
+* __cubes (np.ndarray)__ - input 3D data, [N, C<sub>in</sub>, D<sub>b</sub>, H<sub>b</sub>, W<sub>b</sub>]
+* __input_size (int)__ - dimensionality of the original data in each axis
+* __batch_size (int)__ - dimensionality of the batch in each axis
 
 `Return`
 
@@ -521,9 +521,9 @@ sapsan.utils.shapes.slice_of_cube(<i>data: np.ndarray, feature: Optional[int] = 
 &nbsp; select a slice of a cube (to plot later)
 
 `Parameters`
-* data (np.ndarray) - input 3D data, [C<sub>in</sub>, D, H, W]
-* feature (int) - feature to take the slice of, i.e. the value of C<sub>in</sub>. Default *1*
-* n_slice (int) - what slice to select, i.e. the value of D. Default *1*
+* __data (np.ndarray)__ - input 3D data, [C<sub>in</sub>, D, H, W]
+* __feature (int)__ - feature to take the slice of, i.e. the value of C<sub>in</sub>. Default *1*
+* __n_slice (int)__ - what slice to select, i.e. the value of D. Default *1*
 
 `Return`
 
@@ -545,8 +545,8 @@ sapsan.utils.filter.spectral(<i>im: np.ndarray, fm: int</i>)
 
 `Parameters`
 
-* im (np.ndarray) - input dataset (ex: [C<sub>in</sub>, D, H, W])
-* fm (int) - number of Fourier modes to filter down to
+* __im (np.ndarray)__ - input dataset (ex: [C<sub>in</sub>, D, H, W])
+* __fm (int)__ - number of Fourier modes to filter down to
 
 `Return`
 
@@ -566,8 +566,8 @@ sapsan.utils.filter.box(<i>im: np.ndarray, ksize</i>)
 
 `Parameters`
 
-* im (np.ndarray) - input dataset (ex: [C<sub>in</sub>, H, W])
-* ksize - kernel size (ex: ksize = (2,2))
+* __im (np.ndarray)__ - input dataset (ex: [C<sub>in</sub>, H, W])
+* __ksize (tupple)__ - kernel size (ex: ksize = (2,2))
 
 `Return`
 
@@ -589,8 +589,8 @@ sapsan.utils.filter.gaussian(<i>im: np.ndarray, sigma</i>)
 
 `Parameters`
 
-* im (np.ndarray) - input dataset (ex: [C<sub>in</sub>, H, W])
-* sigma (float or a sequence of floats) - standard deviation for Gaussian kernel. Sigma can be defined for each axis individually
+* __im (np.ndarray)__ - input dataset (ex: [C<sub>in</sub>, H, W])
+* __sigma (float or a sequence of floats)__ - standard deviation for Gaussian kernel. Sigma can be defined for each axis individually
 
 `Return`
 
@@ -612,9 +612,9 @@ initilizes [mlflow](https://www.mlflow.org/) and starts up [mlflow ui](https://w
 
 `Parameters`
 
-* name (str) - name under which to record the experiment. Default *"experiment"*
-* host (str) - host of mlflow ui. Default *"localhost"*
-* port (int) - port of mlflow ui. Default *9000*
+* __name (str)__ - name under which to record the experiment. Default *"experiment"*
+* __host (str)__ - host of mlflow ui. Default *"localhost"*
+* __port (int)__ - port of mlflow ui. Default *9000*
 
 ---
 
@@ -650,11 +650,11 @@ sapsan.utils.plot.pdf_plot(<i>series: List[np.ndarray], bins: int = 100, names: 
 
 `Parameters`
 
-* series (List[np.ndarray]) - input datasets
-* bins (int) - number of bins to use for the dataset to generate the pdf. Default *100*.
-* names (List[str]) - names to use as labels in the legend.  Default *None*.
-* figsize (tuple) - figure size as passed to matplotlib figure. Default *(6,6)*
-* ax (matplotlib.axes) - axes object to use for plotting (if you want to define your own figure and subplots). Default *None* - creates a separate figure
+* __series (List[np.ndarray])__ - input datasets
+* __bins (int)__ - number of bins to use for the dataset to generate the pdf. Default *100*.
+* __names (List[str])__ - names to use as labels in the legend.  Default *None*.
+* __figsize (tuple)__ - figure size as passed to matplotlib figure. Default *(6,6)*
+* __ax (matplotlib.axes)__ - axes object to use for plotting (if you want to define your own figure and subplots). Default *None* - creates a separate figure
 
 `Return`
 
@@ -673,10 +673,10 @@ sapsan.utils.plot.cdf_plot(<i>series: List[np.ndarray], names: Optional[List[str
 
 `Parameters`
 
-* series (List[np.ndarray]) - input datasets
-* names (List[str]) - names to use as labels in the legend.  Default *None*.
-* figsize (tuple) - figure size as passed to matplotlib figure. Default *(6,6)*
-* ax (matplotlib.axes) - axes object to use for plotting (if you want to define your own figure and subplots). Default *None* - creates a separate figure
+* __series (List[np.ndarray])__ - input datasets
+* __names (List[str])__ - names to use as labels in the legend.  Default *None*.
+* __figsize (tuple)__ - figure size as passed to matplotlib figure. Default *(6,6)*
+* __ax (matplotlib.axes)__ - axes object to use for plotting (if you want to define your own figure and subplots). Default *None* - creates a separate figure
 
 `Return`
 
@@ -695,11 +695,11 @@ sapsan.utils.plot.line_plot(<i>series: List[np.ndarray], names: Optional[List[st
 
 `Parameters`
 
-* series (List[np.ndarray]) - input datasets in the format: [[x1,y1], [x2,y2], ... ]
-* names (List[str]) - names to use as labels in the legend.  Default *None*.
-* plot_type (str) - axis type of the matplotlib plot; options = ['plot', 'semilogx', 'semilogy', 'loglog']. Default *'plot'*
-* figsize (tuple) - figure size as passed to matplotlib figure. Default *(6,6)*
-* ax (matplotlib.axes) - axes object to use for plotting (if you want to define your own figure and subplots). Default *None* - creates a separate figure
+* __series (List[np.ndarray])__ - input datasets in the format: [[x1,y1], [x2,y2], ... ]
+* __names (List[str])__ - names to use as labels in the legend.  Default *None*.
+* __plot_type (str)__ - axis type of the matplotlib plot; options = ['plot', 'semilogx', 'semilogy', 'loglog']. Default *'plot'*
+* __figsize (tuple)__ - figure size as passed to matplotlib figure. Default *(6,6)*
+* __ax (matplotlib.axes)__ - axes object to use for plotting (if you want to define your own figure and subplots). Default *None* - creates a separate figure
 
 `Return`
 
@@ -718,10 +718,10 @@ sapsan.utils.plot.slice_plot(<i>series: List[np.ndarray], names: Optional[List[s
 
 `Parameters`
 
-* series (List[np.ndarray]) - input datasets
-* names (List[str]) - names to use as labels in the legend.  Default *None*.
-* cmap (str) - matplotlib colormap to use. Default *plasma*.
-* figsize (tuple) - figure size as passed to matplotlib figure. Default *(6,6)*
+* __series (List[np.ndarray])__ - input datasets
+* __names (List[str])__ - names to use as labels in the legend.  Default *None*.
+* __cmap (str)__ - matplotlib colormap to use. Default *plasma*.
+* __figsize (tuple)__ - figure size as passed to matplotlib figure. Default *(6,6)*
 
 `Return`
 
@@ -740,8 +740,8 @@ sapsan.utils.plot.log_plot(<i>show_hlog = True, log_path = 'logs/log.txt'</i>)
 
 `Parameters`
 
-* show_log (bool) - show the loss vs. epoch progress plot (it will be save in mlflow in either case). Default *True*
-* log_path (str) - path to training log produced by the catalyst wrapper.  Default *'logs/log.txt'*.
+* __show_log (bool)__ - show the loss vs. epoch progress plot (it will be save in mlflow in either case). Default *True*
+* __log_path (str)__ - path to training log produced by the catalyst wrapper.  Default *'logs/log.txt'*.
 
 `Return`
 
@@ -762,9 +762,9 @@ sapsan.utils.plot.model_graph(<i>model, shape: np.array, transforms</i>)
 
 `Parameters`
 
-* model (object) - initialized pytorch or tensorflow model
-* shape (np.array) - shape of the input array in the form [N, C<sub>in</sub>, D<sub>b</sub>, H<sub>b</sub>, W<sub>b</sub>], where C<sub>in</sub>=1
-* transforms (list[methods]) - a list of hiddenlayer transforms to be applied (*Fold, FoldId, Prune, PruneBranch, FoldDuplicates, Rename*). Default:
+* __model (object)__ - initialized pytorch or tensorflow model
+* __shape (np.array)__ - shape of the input array in the form [N, C<sub>in</sub>, D<sub>b</sub>, H<sub>b</sub>, W<sub>b</sub>], where C<sub>in</sub>=1
+* __transforms (list[methods])__ - a list of hiddenlayer transforms to be applied (*Fold, FoldId, Prune, PruneBranch, FoldDuplicates, Rename*). Default:
 ```python
 > import sapsan.utils.hiddenlayer as hl
 > transforms = [
@@ -801,10 +801,10 @@ sapsan.utils.physics.tensor(<i>u, filt, filt_size, only_x_components=False</i>)
 &nbsp; where u<sup>\*</sup> is the filtered u
 
 `Parameters`
-* u (np.ndarray) - input velocity in 3D - [axis, D, H, W]
-* filt (sapsan.utils.filters) - the type of filter to use (spectral, box, gaussian). Pass the filter itself by loading the appropriate one from `sapsan.utils.filters`. Default *gaussian*
-* filt_size (int or float) - size of the filter to apply. For different filter types, the size is defined differently. Spectral - fourier mode to filter to, Box - k_size (box size), Gaussian - sigma. Default *2* (sigma=2 for gaussian)
-* only_x_components (bool) - calculates and outputs only x components of the tensor in shape [row, D, H, W] - calculating all 9 can be taxing on memory. Default *False*
+* __u (np.ndarray)__ - input velocity in 3D - [axis, D, H, W]
+* __filt (sapsan.utils.filters)__ - the type of filter to use (spectral, box, gaussian). Pass the filter itself by loading the appropriate one from `sapsan.utils.filters`. Default *gaussian*
+* __filt_size (int or float)__ - size of the filter to apply. For different filter types, the size is defined differently. Spectral - fourier mode to filter to, Box - k_size (box size), Gaussian - sigma. Default *2* (sigma=2 for gaussian)
+* __only_x_components (bool)__ - calculates and outputs only x components of the tensor in shape [row, D, H, W] - calculating all 9 can be taxing on memory. Default *False*
 
 `Return`
 
@@ -823,7 +823,7 @@ sapsan.utils.physics.tensor(<i>u, filt, filt_size, only_x_components=False</i>)
 &nbsp; sets up to produce a power spectrum
 
 `Parameters`
-* u (np.ndarray) - input velocity in 3D - [axis, D, H, W]
+* __u (np.ndarray)__ - input velocity in 3D - [axis, D, H, W]
 
 
 <pre>
@@ -848,10 +848,10 @@ sapsan.utils.physics.PowerSpectrum.plot_spectrum(<i>k_bins, Ek_bins, kolmogorov=
 &nbsp; plots the calculated power spectrum
 
 `Parameters`
-* k_bins (np.ndarray) - fourier mode values along x-axis
-* Ek_bins (np.ndarray) -  energy as a function of k: E(k)
-* kolmogorov (bool) - plots scaled Kolmogorov's -5/3 spectrum alongside the calculated one. Default *True*
-* kl_A (float) - scaling factor of Kolmogorov's law. Default _np.amax(self.Ek_bins)*1e1_
+* __k_bins (np.ndarray)__ - fourier mode values along x-axis
+* __Ek_bins (np.ndarray)__ -  energy as a function of k: E(k)
+* __kolmogorov (bool)__ - plots scaled Kolmogorov's -5/3 spectrum alongside the calculated one. Default *True*
+* __kl_A (float)__ - scaling factor of Kolmogorov's law. Default _np.amax(self.Ek_bins)*1e1_
 
 `Return`
 
@@ -875,9 +875,9 @@ sapsan.utils.physics.PowerSpectrum.plot_spectrum(<i>k_bins, Ek_bins, kolmogorov=
 
 
 `Parameters`
-* u (np.ndarray) - input **filtered** quantity in 3D - [axis, D, H, W]
-* filter_width (float) - width of the filter which was applied onto `u`
-* delta_u (float) - distance between the points on the grid to use for scaling. Default *1*
+* __u (np.ndarray)__ - input **filtered** quantity in 3D - [axis, D, H, W]
+* __filter_width (float)__ - width of the filter which was applied onto `u`
+* __delta_u (float)__ - distance between the points on the grid to use for scaling. Default *1*
 
 
 <pre>
@@ -921,12 +921,12 @@ gradient model tensor
 
 
 `Parameters`
-* u (np.ndarray) - input **filtered** quantity in 3D - [axis, D, H, W]
-* du (np.ndarray) - gradient of `u`. Default *None*: if `du` is not provided, then it will be calculated with `np.gradient()`
-* filt (sapsan.utils.filters) - the type of filter to use (spectral, box, gaussian). Pass the filter itself by loading the appropriate one from `sapsan.utils.filters`. Default *spectral*
-* original_filt_size (int) - width of the filter which was applied onto `u`. Default *15* (spectral, fourier modes = 15)
-* delta_u (float) - distance between the points on the grid to use for scaling. Default *1*
-* filt_ratio - the ratio of additional filter that will be applied on the data to find the slope for Dynamic Smagorinsky extrapolation over `original_filt_size`. Default *0.5*
+* __u (np.ndarray)__ - input **filtered** quantity in 3D - [axis, D, H, W]
+* __du (np.ndarray)__ - gradient of `u`. Default *None*: if `du` is not provided, then it will be calculated with `np.gradient()`
+* __filt (sapsan.utils.filters)__ - the type of filter to use (spectral, box, gaussian). Pass the filter itself by loading the appropriate one from `sapsan.utils.filters`. Default *spectral*
+* __original_filt_size (int)__ - width of the filter which was applied onto `u`. Default *15* (spectral, fourier modes = 15)
+* __delta_u (float)__ - distance between the points on the grid to use for scaling. Default *1*
+* __filt_ratio (float)__ - the ratio of additional filter that will be applied on the data to find the slope for Dynamic Smagorinsky extrapolation over `original_filt_size`. Default *0.5*
 
 <pre>
 sapsan.utils.physics.DynamicSmagorinskyModel.model()
