@@ -1,5 +1,38 @@
-## Default MLflow Structure in Sapsan
+* [Default MLflow Tracking in Sapsan](#default-mlflow-tracking-in-sapsan)
+   * [Structure](#structure)
+   * [Tracked Parameters](#tracked-parameters)
+* [Adding extra parameters](#adding-extra-parameters)
+   * [Before Training](#before-training)
+   * [After Training or Evaluation](#after-training-or-evaluation)
 
+## Default MLflow Tracking in Sapsan
+
+### Structure
+By default, Sapsan will keep the following structure in MLflow:
+
+- Train 1
+   - Evaluate 1
+   - Evaluate 2
+- Train 2
+   - Evaluate 1
+   - Evaluate 2
+
+where all evaluation runs are _nested_ under the trained run entry. This way all evaluations are grouped together under the model that was just trained.
+
+Every _Train_ checks for other active runs, terminates them, and starts a new run. At the end of the _Train_ method, the run does not terminate, awaiting _Evaluate_ runs to be nested under it. Thus, _Evaluate_ runs start and end at the end of the method. However, one can still add extra metrics, artifacts and etc by resuming the previously closed run and writing to it, as discussed in the [later section](#after-training-or-evaluation).
+
+### Tracked Parameters
+
+- Everything passed to `ModelConfig()`
+   - including new parameters passed to `kwargs`
+- All model metrics provided by Catalyst and PyTorch `model.metrics()`
+- Model layer initialization
+- Model Optimizer settings
+- `Model.forward()` function
+- Plots
+   - Probability Density Function (PDF) plot
+   - Cummulative Distribution Function (CDF) plot with Kolmogorov-Smirnov Statistic
+   - 2D Spatial Distribution, i.e., slice snapshot
 
 ## Adding extra parameters
 ### Before Training
@@ -39,4 +72,10 @@ Note: MLflow doesn't like labels that contain `/` symbol. Please avoid or you mi
 
 ### After Training or Evaluation
 
-If you want to perform some extra analysis on your predictions and record additional metrics after you have called `Evaluation()`, Sapsan has an interface to do so. By default
+If you want to perform some extra analysis on your predictions and record additional metrics after you have called `Evaluation()`, Sapsan has an interface to do so. To add extra parameters to the most recent _Train_ entry, simply use either the `backend()` interface or standard MLflow interface. However, for _Evaluation_ you will need to resume the appropriate run first, record to it, and later end it.
+
+```python
+backend.resume(run_id=evaluation.run_id)
+backend.log_metric('run #', 1)
+backend.end()
+```
