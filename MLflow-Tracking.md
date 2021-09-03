@@ -33,6 +33,8 @@ Every _Train_ checks for other active runs, terminates them, and starts a new ru
    - Probability Density Function (PDF) plot
    - Cummulative Distribution Function (CDF) plot with Kolmogorov-Smirnov Statistic
    - 2D Spatial Distribution, i.e., slice snapshot
+- MSE Error if the target is provided
+- Runtime for Training or Evaluation
 
 ## Adding extra parameters
 ### Before Training
