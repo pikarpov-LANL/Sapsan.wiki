@@ -36,6 +36,20 @@ Every _Train_ checks for other active runs, terminates them, and starts a new ru
 - MSE Error if the target is provided
 - Runtime for Training or Evaluation
 
+|Parameter|Train|Evaluate|
+|-----|-----|-----|
+|Everything passed to `ModelConfig()`| * | * |
+|including new parameters passed to `kwargs`|
+|All model metrics provided by Catalyst and PyTorch `model.metrics()`|
+|Model layer initialization|
+|Model Optimizer settings|
+|`Model.forward()` function|
+|Probability Density Function (PDF) plot|
+|Cummulative Distribution Function (CDF) plot with Kolmogorov-Smirnov Statistic|
+|2D Spatial Distribution, i.e., slice snapshot|
+|MSE Error if the target is provided|
+|Runtime for Training or Evaluation|
+
 ## Adding extra parameters
 ### Before Training
 
