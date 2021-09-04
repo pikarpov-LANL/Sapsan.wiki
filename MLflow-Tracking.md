@@ -99,6 +99,6 @@ cubes = eval.run()
 new_metric = np.amax(cubes['pred_cube'] / cubes['target_cube'])
 
 backend.resume(run_id=evaluation.run_id)
-backend.log_metric('new_metric', new_metric)
+backend.log_metric('new_metric', new_metric) #or use backend.log_parameter() or backend.log_artifact()
 backend.end()
 ```
