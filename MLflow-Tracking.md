@@ -92,7 +92,13 @@ Note: MLflow doesn't like labels that contain `/` symbol. Please avoid or you mi
 If you want to perform some extra analysis on your predictions and record additional metrics after you have called `Evaluation()`, Sapsan has an interface to do so. To add extra parameters to the most recent _Train_ entry, simply use either the `backend()` interface or standard MLflow interface. However, for _Evaluation_ you will need to resume the appropriate run first, record to it, and later end it.
 
 ```python
+eval = Evaluate(...)
+cubes = eval.run()
+
+#do something with the prediction and/or target cube
+new_metric = np.amax(cubes['pred_cube'] / cubes['target_cube'])
+
 backend.resume(run_id=evaluation.run_id)
-backend.log_metric('run #', 1)
+backend.log_metric('new_metric', new_metric)
 backend.end()
 ```
