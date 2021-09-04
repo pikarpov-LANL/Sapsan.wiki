@@ -23,32 +23,33 @@ Every _Train_ checks for other active runs, terminates them, and starts a new ru
 
 ### Tracked Parameters
 
-- Everything passed to `ModelConfig()`
-   - including new parameters passed to `kwargs`
-- All model metrics provided by Catalyst and PyTorch `model.metrics()`
-- Model layer initialization
-- Model Optimizer settings
-- `Model.forward()` function
-- Plots
-   - Probability Density Function (PDF) plot
-   - Cummulative Distribution Function (CDF) plot with Kolmogorov-Smirnov Statistic
-   - 2D Spatial Distribution, i.e., slice snapshot
-- MSE Error if the target is provided
-- Runtime for Training or Evaluation
+Evaluation runs include the training model parameters and metrics to make it easier to parse through. Here is a complete list of what is tracked by default after running _Train_ or _Evaluate_ loop.
 
 |Parameter|Train|Evaluate|
-|-----|-----|-----|
-|Everything passed to `ModelConfig()`| * | * |
-|including new parameters passed to `kwargs`|
-|All model metrics provided by Catalyst and PyTorch `model.metrics()`|
-|Model layer initialization|
-|Model Optimizer settings|
-|`Model.forward()` function|
-|Probability Density Function (PDF) plot|
-|Cummulative Distribution Function (CDF) plot with Kolmogorov-Smirnov Statistic|
-|2D Spatial Distribution, i.e., slice snapshot|
-|MSE Error if the target is provided|
-|Runtime for Training or Evaluation|
+|-----| :---: | :---: |
+|Everything passed to `ModelConfig()` <br/> (including new parameters passed to `kwargs`) | :steam_locomotive: | :steam_locomotive:|
+|`model - {parameter}` - device, logdir, lr, min_delta, <br/> min_lr, n_epochs, patience <br/> | :steam_locomotive: | :steam_locomotive:|
+|`data - {parameter}` - features, features_label, <br/> target, target_label, axis, path, path, shuffle | :steam_locomotive: | :steam_locomotive:|
+|`chkpnt - {parameter}` - initial_size, sample to size, <br/> batch_size, batch_num, time, time_granularity <br/> | :steam_locomotive: | :steam_locomotive:|
+
+
+Since _Train_ metrics are recorded for _Evaluate_ runs, they are prefixed as `train - {metric}`. Subsequently, all _Evaluate_ metrics are written as `eval - {metric}`
+
+Metrics|Train|Evaluate|
+|-----| :---: | :---: |
+|`eval - MSE Loss` - Mean Squared Error (if the target is provided)| | :steam_locomotive: |
+|`eval - KS Stat` - Kolmogorov-Smirnov Statistic (if the target is provided)| | :steam_locomotive: |
+|`train - final epoch` - final training epoch| :steam_locomotive: | :steam_locomotive: |
+|All model metrics `model.metrics()` <br/> (provided by Catalyst and PyTorch) | :steam_locomotive: | :steam_locomotive: |
+|Runtime| :steam_locomotive: | :steam_locomotive: |
+
+|Artifacts|Train|Evaluate|
+|-----| :---: | :---: |
+|`model_details.txt` - model layer init & optimizer settings| :steam_locomotive: | |
+|`model_forward.txt` - Model.forward() function| :steam_locomotive: | |
+|`runtime_log.html` - loss vs. epoch training progress| :steam_locomotive: | |
+|`pdf_cdf.png` - Probability Density Function (PDF) & <br/> Cummulative Distribution Function (CDF) plots| | :steam_locomotive: |
+|`slices_plot.png` - 2D Spatial Distribution (slice snapshots)| | :steam_locomotive: |
 
 ## Adding extra parameters
 ### Before Training
