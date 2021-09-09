@@ -89,7 +89,7 @@ Note: MLflow doesn't like labels that contain `/` symbol. Please avoid or you mi
 
 ### After Training or Evaluation
 
-If you want to perform some extra analysis on your predictions and record additional metrics after you have called `Evaluation()`, Sapsan has an interface to do so. To add extra parameters to the most recent _Train_ entry, simply use either the `backend()` interface or standard MLflow interface. However, for _Evaluation_ you will need to resume the appropriate run first, record to it, and later end it.
+If you want to perform some extra analysis on your model or predictions and record additional metrics after you have called `Train.run()` or `Evaluation.run()`, Sapsan has an interface to do so. To add extra parameters to the most recent _Train_ or _Evaluate_ entry in MLflow, simply use either the `backend()` interface or the standard MLflow interface.
 
 ```python
 eval = Evaluate(...)
@@ -98,7 +98,21 @@ cubes = eval.run()
 #do something with the prediction and/or target cube
 new_metric = np.amax(cubes['pred_cube'] / cubes['target_cube'])
 
-backend.resume(run_id=evaluation.run_id)
+backend.log_metric('new_metric', new_metric) 
+#or use backend.log_parameter() or backend.log_artifact()
+```
+
+In addition, both _Train_ and _Evaluate_ classes have a parameter `run_id` which contains the MLflow run_id. Thus, you can always save it to a variable, resume the run, and write to it.
+
+```python
+eval = Evaluate(...)
+cubes = eval.run()
+
+run_id = eval.run_id
+
+# an eternity later
+
+backend.resume(run_id=run_id)
 backend.log_metric('new_metric', new_metric) #or use backend.log_parameter() or backend.log_artifact()
 backend.end()
 ```
