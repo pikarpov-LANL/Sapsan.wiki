@@ -667,7 +667,7 @@ sapsan.utils.plot.pdf_plot(<i>series: List[np.ndarray], bins: int = 100, names: 
 ---
 
 <pre>
-sapsan.utils.plot.cdf_plot(<i>series: List[np.ndarray], names: Optional[List[str]] = None, figsize: tuple, ax: matplotlib.axes</i>)
+sapsan.utils.plot.cdf_plot(<i>series: List[np.ndarray], names: Optional[List[str]] = None, figsize: tuple, ax: matplotlib.axes, ks: Bool</i>)
 </pre>
 &nbsp; plot a cumulative distribution function (cdf) of a single or multiple dataset
 
@@ -677,14 +677,15 @@ sapsan.utils.plot.cdf_plot(<i>series: List[np.ndarray], names: Optional[List[str
 * __names (List[str])__ - names to use as labels in the legend.  Default *None*.
 * __figsize (tuple)__ - figure size as passed to matplotlib figure. Default *(6,6)*
 * __ax (matplotlib.axes)__ - axes object to use for plotting (if you want to define your own figure and subplots). Default *None* - creates a separate figure
+* __ks (bool)__ - if _True_ prints out on the plot itself the [Kolomogorov-Smirnov Statistic](https://en.wikipedia.org/wiki/Kolmogorov%E2%80%93Smirnov_test). It will also be returned along with the _ax_ object. Default *False*
 
 `Return`
 
-&nbsp; ax
+&nbsp; ax, ks (if ks==True)
 
 `Return type`
 
-&nbsp; matplotlib.axes object
+&nbsp; matplotlib.axes object, float (if ks==True)
 
 ---
 
