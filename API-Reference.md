@@ -631,9 +631,10 @@ sapsan.lib.backends.mlflow.MLflowBackend.start(<i>run_name: str, nested = False,
 &nbsp; starts a tracking run
 
 `Parameters`
-__run_name (str)__ - name of the run. Default *train* for `Train()` and *evaluate* for `Evaluate()`
-__nested (bool)__ - whether or not to nest the recorded run. Default *False* (*False* for `Train()` and *True* for `Evaluate()`)
-__run_id (str)__ - run id. Default *None* - a new will be generated
+
+* __run_name (str)__ - name of the run. Default "train" for *Train()* and "evaluate" for *Evaluate()*
+* __nested (bool)__ - whether or not to nest the recorded run. Default *False* (*False* for *Train()* and *True* for *Evaluate()*)
+* __run_id (str)__ - run id. Default *None* - a new will be generated
 
 `Return`
 
@@ -647,8 +648,9 @@ sapsan.lib.backends.mlflow.MLflowBackend.resume(<i>run_id, nested = True</i>)
 &nbsp; resumes a previous run
 
 `Parameters`
-__run_id (str)__ - id of the run to resume
-__nested (bool)__ - nested (bool) - whether or not to nest the recorded run. Default *True*, since it will usually be an `Evaluate()` run
+
+* __run_id (str)__ - id of the run to resume
+* __nested (bool)__ - whether or not to nest the recorded run. Default *True*, since it will usually be an *Evaluate()* run
 
 <pre>
 sapsan.lib.backends.mlflow.MLflowBackend.log_metric(<i></i>)
