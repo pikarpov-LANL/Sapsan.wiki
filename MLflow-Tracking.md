@@ -116,3 +116,4 @@ backend.resume(run_id=run_id)
 backend.log_metric('new_metric', new_metric) #or use backend.log_parameter() or backend.log_artifact()
 backend.end()
 ```
+Feel free to review the full [API Reference: Backend (Tracking)](https://github.com/pikarpov-LANL/Sapsan/wiki/API-Reference#backend-tracking) for the full description of MLflow-related functions built into Sapsan. 
