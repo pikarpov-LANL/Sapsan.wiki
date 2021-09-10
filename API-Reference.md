@@ -608,13 +608,81 @@ sapsan.utils.filter.gaussian(<i>im: np.ndarray, sigma</i>)
 <b>CLASS</b> sapsan.lib.backends.mlflow.MLflowBackend(<i>name, host, port</i>)
 </pre> 
 
-initilizes [mlflow](https://www.mlflow.org/) and starts up [mlflow ui](https://www.mlflow.org/docs/latest/tracking.html#tracking-ui) at a given host:port
+&nbsp; initilizes [mlflow](https://www.mlflow.org/) and starts up [mlflow ui](https://www.mlflow.org/docs/latest/tracking.html#tracking-ui) at a given host:port
 
 `Parameters`
 
 * __name (str)__ - name under which to record the experiment. Default *"experiment"*
 * __host (str)__ - host of mlflow ui. Default *"localhost"*
 * __port (int)__ - port of mlflow ui. Default *9000*
+
+
+<pre>
+sapsan.lib.backends.mlflow.MLflowBackend.start_ui(<i></i>)
+</pre>
+
+&nbsp; starts MLflow ui at a specified host and port
+
+
+<pre>
+sapsan.lib.backends.mlflow.MLflowBackend.start(<i>run_name: str, nested = False, run_id = None</i>)
+</pre>
+
+&nbsp; starts a tracking run
+
+`Parameters`
+__run_name (str)__ - name of the run. Default *train* for `Train()` and *evaluate* for `Evaluate()`
+__nested (bool)__ - whether or not to nest the recorded run. Default *False* (*False* for `Train()` and *True* for `Evaluate()`)
+__run_id (str)__ - run id. Default *None* - a new will be generated
+
+`Return`
+
+&nbsp; run_id
+
+
+<pre>
+sapsan.lib.backends.mlflow.MLflowBackend.resume(<i>run_id, nested = True</i>)
+</pre>
+
+&nbsp; resumes a previous run
+
+`Parameters`
+__run_id (str)__ - id of the run to resume
+__nested (bool)__ - nested (bool) - whether or not to nest the recorded run. Default *True*, since it will usually be an `Evaluate()` run
+
+<pre>
+sapsan.lib.backends.mlflow.MLflowBackend.log_metric(<i></i>)
+</pre>
+
+&nbsp; logs a metric
+
+
+<pre>
+sapsan.lib.backends.mlflow.MLflowBackend.log_parameter(<i></i>)
+</pre>
+
+&nbsp; logs a parameter
+
+
+<pre>
+sapsan.lib.backends.mlflow.MLflowBackend.log_artifact(<i></i>)
+</pre>
+
+&nbsp; logs an artifact (any saved file such, e.g. .png, .txt)
+
+
+<pre>
+sapsan.lib.backends.mlflow.MLflowBackend.close_active_run(<i></i>)
+</pre>
+
+&nbsp; closes all active MLflow runs
+
+
+<pre>
+sapsan.lib.backends.mlflow.MLflowBackend.end(<i></i>)
+</pre>
+
+&nbsp; ends the most recent MLflow run
 
 ---
 
