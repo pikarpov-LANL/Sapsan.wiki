@@ -46,14 +46,15 @@ This structure allows you to focus on the designing your network structure itsel
 
 # Graphical User Interface (GUI) - *beta*
 
-In the aim to provide a user-friendly experience, best suited for demonstrations of your models at talks and conferences, while attempting to not sacrifice too much on customizability we have designed a GUI for Sapsan. By utilizing [Streamlit](https://www.streamlit.io/), a python library to build web applications, Sapsan can be fully interacted in the browser running locally. A user can tweak the parameters, edit the portion of the code responsible for the ML model, perform visual layer-by-layer analysis, train/validate, analyze the results, and more.
+In the aim to provide a user-friendly experience, best suited for demonstrations of your models at talks and conferences, while attempting to not sacrifice too much on customization we have designed a GUI for Sapsan. By utilizing [Streamlit](https://www.streamlit.io/), a python library to build web applications, Sapsan can be fully interacted in the browser running locally. A user can tweak the parameters, edit the portion of the code responsible for the ML model, perform visual layer-by-layer analysis, train/validate, analyze the results, and more.
 
 Lastly, Sapsan can be tried out in the demo-mode directly on the website - [sapsan.app](https://sapsan.app). There, one has limited editing capabilities but can explore the hyper-parameters and get a general understanding of what the framework is capable of.
 
 ### Running GUI
 In order to run it type in the following and follow the instructions - the interface will be opened in your browser.
 ```
-streamlit run sapsan/examples/GUI/st_intro.py
+sapsan get_examples
+streamlit run ./sapsan-examples/GUI/st_intro.py
 ```
 
 ### Troubleshooting 
