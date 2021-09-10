@@ -17,6 +17,11 @@ shape_x, shape_y = get_loader_shape(loaders)
 
 model_graph(model = estimator.model, shape = shape_x)
 ```
+Considering that `shape_x = (8,1,8,8,8)`, the following graph will be produced:
+
+<p align="center">
+  <img src="https://github.com/pikarpov-LANL/Sapsan/blob/images/docs/images/cnn_model_graph.png" alt="cnn_model_graph">
+</p>
 
 ## Details
 
