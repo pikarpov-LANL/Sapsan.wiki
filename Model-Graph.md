@@ -27,8 +27,6 @@ model_graph(model = estimator.model, shape = shape_x)
 
 ## Limitations
 
-* The input shape must be in the form [N, C<sub>in</sub>, D<sub>b</sub>, H<sub>b</sub>, W<sub>b</sub>], where __C<sub>in</sub>=1__. The graph builder only accepts 1 channel, but if you have _custom_ layers that _require_ 3-channel (ex: u<sub>x</sub>, u<sub>y</sub>, u<sub>z</sub>) input for initialization, then it is not possible to construct a model graph automatically using the method above (ex: can't construct a graph for PICAE, since physics-informed layers are not relaying on PyTorch).
-
 * `model` input param must be a PyTorch, TensorFlow, or Keras-with-TensorFlow-backend model.
 
 ## API for model_graph
