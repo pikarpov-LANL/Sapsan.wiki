@@ -8,6 +8,8 @@ from sapsan.lib.estimator import CNN3d, CNN3dConfig
 from sapsan.utils.plot import model_graph
 from sapsan.lib.data import get_loader_shape
 
+# load your data into loaders
+
 estimator = CNN3d(config = CNN3dConfig(),
                   loaders = loaders)
 
