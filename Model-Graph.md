@@ -6,14 +6,19 @@ This a page describing in detail how to construct nice-looking graphs of your mo
 ```python
 from sapsan.lib.estimator import CNN3d, CNN3dConfig
 from sapsan.utils.plot import model_graph
+from sapsan.lib.data import get_loader_shape
 
-estimator = CNN3d(config=CNN3dConfig())
-model_graph(model = estimator.model, shape = [1,1,32,32,32])
+estimator = CNN3d(config = CNN3dConfig(),
+                  loaders = loaders)
+
+shape_x, shape_y = get_loader_shape(loaders)
+
+model_graph(model = estimator.model, shape = shape_x)
 ```
 
 ## Details
 
-`shape` of the input data is in the format [N, C<sub>in</sub>, D<sub>b</sub>, H<sub>b</sub>, W<sub>b</sub>], where C<sub>in</sub>=1. If provided C<sub>in</sub> != 1, then it will automatically be changed to 1.
+`shape` of the input data is in the format [N, C<sub>in</sub>, D<sub>b</sub>, H<sub>b</sub>, W<sub>b</sub>]. You can either grab it from the loader as shown above or provide your own, as long as the number of channels C<sub>in</sub> matches the data your model was initialized with.
   
 
 `transforms` allow you to adjust the graph to your liking. For example, they can allow you to combine layers to be displayed in a single box, instead of separate. Please refer to the [API of model_graph](#API-for-model_graph) to see what options are available for transformations.
