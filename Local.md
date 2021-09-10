@@ -1,3 +1,7 @@
+* [Jupyter Notebook Examples](#Jupyter-Notebook-Examples)
+* [GUI Examples](#GUI-Examples)
+* [Sample Data](#Sample-Data)
+
 ### Jupyter Notebook Examples
 
 You can run the included examples ([CNN](https://github.com/pikarpov-LANL/Sapsan/wiki/Estimators#convolution-neural-network) or [PICAE](https://github.com/pikarpov-LANL/Sapsan/wiki/Estimators#physics-informed-convolutional-autoencoder) on 3D data, and [KRR](https://github.com/pikarpov-LANL/Sapsan/wiki/Estimators#kernel-ridge-regression) on 2D data). To copy the examples, type:
