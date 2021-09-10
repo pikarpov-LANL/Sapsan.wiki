@@ -1,3 +1,9 @@
+* [How to construct a graph of the model](#How-to-construct-a-graph-of-the-model)
+* [Examples](#Examples)
+* [Details](#Details)
+* [Limitations](#Limitations)
+* [API for model_graph](#API-for-model_graph)
+
 ## How to construct a graph of the model
 This a page describing in detail how to construct nice-looking graphs of your model automatically.
 
