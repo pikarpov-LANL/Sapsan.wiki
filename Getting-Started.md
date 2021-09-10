@@ -57,6 +57,8 @@ sapsan get_examples
 streamlit run ./sapsan-examples/GUI/st_intro.py
 ```
 
+Learn more at [GUI Examples](https://github.com/pikarpov-LANL/Sapsan/wiki/local#gui-examples)
+
 ### Troubleshooting 
 
 If you encounter the following error when launching streamlit
