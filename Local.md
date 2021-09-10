@@ -19,9 +19,9 @@ In order to try out Sapsan's GUI, start a streamlit instance to open in a browse
 streamlit run ./sapsan_examples/GUI/st_intro.py
 ```
 
-The scripts for the pages you see ([welcome](https://github.com/pikarpov-LANL/Sapsan/blob/master/sapsan/examples/GUI/pages/st_welcome.py) and [examples](https://github.com/pikarpov-LANL/Sapsan/blob/master/sapsan/examples/GUI/pages/st_cnn3d.py) are located in the subsequent directory: `./sapsan_examples/GUI/pages/`. 
+The scripts for the pages you see ([welcome](https://github.com/pikarpov-LANL/Sapsan/blob/master/sapsan/examples/GUI/pages/st_welcome.py) and [examples](https://github.com/pikarpov-LANL/Sapsan/blob/master/sapsan/examples/GUI/pages/st_cnn3d.py)) are located in the subsequent directory: `./sapsan_examples/GUI/pages/`. 
 
-If you want to build your own demo, then look into [st_cnn3d.py]((https://github.com/pikarpov-LANL/Sapsan/blob/master/sapsan/examples/GUI/pages/st_cnn3d.py)) to get started. Ideally, you would only need to import your Estimator, EstimatorConfig, and EstimatorModel and adjust the `run_experiment()` function, which has a nearly identical setup to a standard Sapsan's jupyter notebook interface.
+If you want to build your own demo, then look into [st_cnn3d.py](https://github.com/pikarpov-LANL/Sapsan/blob/master/sapsan/examples/GUI/pages/st_cnn3d.py) to get started. Ideally, you would only need to import your `Estimator`, `EstimatorConfig`, `EstimatorModel` and adjust the `run_experiment()` function, which has a nearly identical setup to a standard Sapsan's jupyter notebook interface.
 
 ### Sample Data
 
