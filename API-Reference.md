@@ -589,7 +589,7 @@ sapsan.utils.filter.gaussian(<i>im: np.ndarray, sigma</i>)
 
 `Parameters`
 
-* __im (np.ndarray)__ - input dataset (ex: [C<sub>in</sub>, H, W])
+* __im (np.ndarray)__ - input dataset (ex: [H, W] or [D, H, W])
 * __sigma (float or a sequence of floats)__ - standard deviation for Gaussian kernel. Sigma can be defined for each axis individually
 
 `Return`
