@@ -89,7 +89,16 @@ Note: MLflow doesn't like labels that contain `/` symbol. Please avoid or you mi
 
 ### After Training or Evaluation
 
-If you want to perform some extra analysis on your model or predictions and record additional metrics after you have called `Train.run()` or `Evaluation.run()`, Sapsan has an interface to do so. To add extra parameters to the most recent _Train_ or _Evaluate_ entry in MLflow, simply use either the `backend()` interface or the standard MLflow interface.
+If you want to perform some extra analysis on your model or predictions and record additional metrics after you have called `Train.run()` or `Evaluation.run()`, Sapsan has an interface to do so in **3 steps**:
+
+1. Resume MLflow run
+   * Since MLflow run is closed at the end of `Evaluation.run()`, it will need to be resumed first before attempting to write to it. For that reason, both _Train_ and _Evaluate_ classes have a parameter `run_id` which contains the MLflow run_id. You can use it to resume the run, and record new metrics.
+
+2. Record new parameters
+   * To add extra parameters to the most recent _Train_ or _Evaluate_ entry in MLflow, simply use either the `backend()` interface or the standard MLflow interface.
+
+3. End the run
+   * In order to keep MLflow tidy, it is advised to call `backend.end()` after you are done.
 
 ```python
 eval = Evaluate(...)
@@ -98,21 +107,7 @@ cubes = eval.run()
 #do something with the prediction and/or target cube
 new_metric = np.amax(cubes['pred_cube'] / cubes['target_cube'])
 
-backend.log_metric('new_metric', new_metric) 
-#or use backend.log_parameter() or backend.log_artifact()
-```
-
-In addition, both _Train_ and _Evaluate_ classes have a parameter `run_id` which contains the MLflow run_id. Thus, you can always save it to a variable, resume the run, and write to it.
-
-```python
-eval = Evaluate(...)
-cubes = eval.run()
-
-run_id = eval.run_id
-
-# an eternity later
-
-backend.resume(run_id=run_id)
+backend.resume(run_id = eval.run_id)
 backend.log_metric('new_metric', new_metric) #or use backend.log_parameter() or backend.log_artifact()
 backend.end()
 ```
