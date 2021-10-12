@@ -864,7 +864,7 @@ sapsan.utils.plot.model_graph(<i>model, shape: np.array, transforms</i>)
 # Physics
 
 <pre>
-sapsan.utils.physics.tensor(<i>u, filt, filt_size, only_x_components=False</i>)
+sapsan.utils.physics.ReynoldsStress(<i>u, filt, filt_size, only_x_components=False</i>)
 </pre>
 
 &nbsp; calculates a stress tensor of the form *τ*<sub>*ij*</sub> = (u<sub>*i*</sub>u<sub>*j*</sub>)<sup>\*</sup>-u<sup>\*</sup><sub>*i*</sub>*u<sup>\*</sup><sub>*j*</sub>*
@@ -879,7 +879,7 @@ sapsan.utils.physics.tensor(<i>u, filt, filt_size, only_x_components=False</i>)
 
 `Return`
 
-&nbsp;  tensor of shape [column, row, D, H, W]
+&nbsp;  stress tensor of shape [column, row, D, H, W]
 
 `Return Type`
 
@@ -913,7 +913,7 @@ sapsan.utils.physics.PowerSpectrum.calculate()
 
 
 <pre>
-sapsan.utils.physics.PowerSpectrum.plot_spectrum(<i>k_bins, Ek_bins, kolmogorov=True, kl_a</i>)
+sapsan.utils.physics.PowerSpectrum.spectrum_plot(<i>k_bins, Ek_bins, kolmogorov=True, kl_a</i>)
 </pre>
 
 &nbsp; plots the calculated power spectrum
@@ -930,7 +930,7 @@ sapsan.utils.physics.PowerSpectrum.plot_spectrum(<i>k_bins, Ek_bins, kolmogorov=
 
 `Return Type`
 
-&nbsp;  matplotlib.pyplot.loglog object
+&nbsp;  matplotlib.axes object
 
 ---
 
