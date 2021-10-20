@@ -1,3 +1,9 @@
+* [Command-line Interface (CLI)](#command-line-interface-cli)
+* [Estimator Template](#estimator-template)
+* [Editing Catalyst Runner](#editing-catalyst-runner)
+   * [Loss](#loss)
+   * [Optimizer](#optimizer)
+
 Sapsan makes it easy to get started on designing your own ML model layer-by-layer.
 
 ## Command-line Interface (CLI)
@@ -123,3 +129,28 @@ class {name_upper}(TorchBackend):
                 
         return trained_model
 ```
+
+## Editing Catalyst Runner
+
+For majority of applications, you won't need to touch Catalyst Runner settings, which located in `torch_backend.py`. However, in case you would like to dig further into more unique loss functions, optimizers, data distribution setups, then you can copy the `torch_backend.py` via `--get_torch_backend` or shorthand `--gtb` flag during the creation of the project:
+
+```shell script
+sapsan create --gtb -n {name}
+```
+or just copy it to your current directory by:
+
+```shell script
+sapsan gtb
+```
+
+For [`runner` types](https://catalyst-team.github.io/catalyst/api/runners.html) and extensive options please refer to [Catalyst Documentation](https://catalyst-team.github.io/catalyst/index.html).
+
+As for runner adjustments to parallele your training, Sapsan's Wiki includes a page on [Parallel GPU Training](https://github.com/pikarpov-LANL/Sapsan/wiki/parallel-GPU-Training).
+
+### Loss
+
+Catalyst includes a more extensive list of "losses" or "criterions" than the standard PyTorch. Their implementations might require to include some extra `Callback`s to be specified in the runner ([Criterion Documentation](https://catalyst-team.github.io/catalyst/api/contrib.html#criterion)). Please refer to Catalyst examples to create your own loss functions.
+
+### Optimizer
+
+Similar deal is with the optimizer. While using standard (i.e. Adam) can be specified within Estimator Template, for a more complex or custom setup you will need to refer to the runner ([Optimizer Documentation](https://catalyst-team.github.io/catalyst/api/contrib.html#optimizers)).
