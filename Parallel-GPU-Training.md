@@ -22,10 +22,10 @@ Even though Training will be performed on the GPUs, evaluation will be done on t
 
 ## Customizing
 
-For more information and further customization of your parallel setup, see [DDP Tutorial from Catalyst](https://catalyst-team.github.io/catalyst/tutorials/ddp.html). It might come in useful if you want, among other things, to take control over what portion of the data is copied onto which node. The runner itself, [torch_backend.py](https://github.com/pikarpov-LANL/Sapsan/blob/master/sapsan/lib/estimator/torch_backend.py), can be copied to the project directory and accessed when creating a new project by invoking `--ddp` flag as such:
+For more information and further customization of your parallel setup, see [DDP Tutorial from Catalyst](https://catalyst-team.github.io/catalyst/tutorials/ddp.html). It might come in useful if you want, among other things, to take control over what portion of the data is copied onto which node. The runner itself, [torch_backend.py](https://github.com/pikarpov-LANL/Sapsan/blob/master/sapsan/lib/estimator/torch_backend.py), can be copied to the project directory and accessed when creating a new project by invoking `--get_torch_backend` or `--gtb` flag as such:
 
 ```
-sapsan create --ddp -n {name}
+sapsan create --gtb -n {name}
 ```
 
 The `torch_backend.py` contains lots of important functions, but for customizing `DDP` you will need to focus on `TorchBackend.torch_train()` as shown below. Most likely you will need to adjust `self.runner` to either another Catalyst runner or your own, custom runner. Next, you will need to edit `self.runner.train()` parameters accordingly.
