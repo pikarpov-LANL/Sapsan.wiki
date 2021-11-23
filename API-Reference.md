@@ -69,7 +69,6 @@ sapsan.lib.experiments.train.Train.run()
 * __backend (object)__ - backend to track the experiment. Default *FakeBackend()*
 * __cmap (str)__ - matplotlib colormap to use for slice plots. Default *plasma*.
 * __axis (int)__ - dimensionality of the data (2D or 3D). Default *3*
-* __flat (bool)__ - dealing with the flattened data, [C<sub>in</sub>, D\*H\*W], required for sk-learn models: tells how to reassemble the data for plotting slice comparison. Default *False*
 * __run_name (str)__ - 'run name' tag as recorded under MLflow. Default *evaluate*
 
 
@@ -992,7 +991,7 @@ gradient model tensor
 
 
 `Parameters`
-* __u (np.ndarray)__ - input **filtered** quantity in 3D - [axis, D, H, W]
+* __u (np.ndarray)__ - input **filtered** quantity either in 3D [axis, D, H, W] or 2D [axis, D, H]
 * __du (np.ndarray)__ - gradient of `u`. Default *None*: if `du` is not provided, then it will be calculated with `np.gradient()`
 * __filt (sapsan.utils.filters)__ - the type of filter to use (spectral, box, gaussian). Pass the filter itself by loading the appropriate one from `sapsan.utils.filters`. Default *spectral*
 * __original_filt_size (int)__ - width of the filter which was applied onto `u`. Default *15* (spectral, fourier modes = 15)
