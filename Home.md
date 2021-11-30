@@ -14,8 +14,11 @@ Note: currently Sapsan is in beta, but we are actively working on it and introdu
 
 ## News and Publications
 
-Journal of Open Source Software - [*Sapsan: Framework for Supernovae Turbulence Modeling with Machine Learning*](https://joss.theoj.org/papers/10.21105/joss.03199), November 26, 2021
+[*Sapsan: Framework for Supernovae Turbulence Modeling with Machine Learning*](https://joss.theoj.org/papers/10.21105/joss.03199) <br />
+Journal of Open Source Software (JOSS) - November 26, 2021
 
-Provectus IT Press Release - [*Provectus Brings Machine Learning to Numerical Astrophysics, Helping Simulate Turbulence in Supernovae Models*](https://provectus.com/provectus-machine-learning-numerical-astrophysics-supernovae-turbulence/), March 9, 2021
+[*Provectus Brings Machine Learning to Numerical Astrophysics, Helping Simulate Turbulence in Supernovae Models*](https://provectus.com/provectus-machine-learning-numerical-astrophysics-supernovae-turbulence/)<br />
+Provectus IT Press Release - March 9, 2021
 
-SIAM News (CSE21) - [*Machine Learning for Supernova Turbulence*](https://sinews.siam.org/Details-Page/machine-learning-for-supernova-turbulence), March 4, 2021
+[*Machine Learning for Supernova Turbulence*](https://sinews.siam.org/Details-Page/machine-learning-for-supernova-turbulence) <br />
+Society for Industrial and Applied Mathematics (SIAM) News (CSE21) - March 4, 2021
