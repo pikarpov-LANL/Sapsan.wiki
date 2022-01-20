@@ -148,6 +148,8 @@ sapsan.lib.estimator.CNN3d.load(<i>path: str, estimator, load_saved_config = Fal
 * __lr (float)__ - learning rate. Default *1e-3*
 * __min_lr (float)__ - a lower bound of the learning rate  for [ReduceLROnPlateau](https://pytorch.org/docs/stable/generated/torch.optim.lr_scheduler.ReduceLROnPlateau.html). Default *lr\*1e-2*
 * __device (str)__ - specify the device to run the model on. Default *auto* - unless not available, will try to run on multi-GPU
+* __loader_key (str)__ - the loader to use for early stop: *train* or *valid*. Default *first loader provided*, which is usually *'train'*
+* __metric_key (str)__ - the metric to use for early stop. Default *'loss'*
 * __ddp (bool)__ - turn on Distributed Data Parallel (DDP) in order to distribute the data and train the model across multiple GPUs.  This is passed to Catalyst to activate the `ddp` flag in `runner` (see more [Distributed Training Tutorial](https://catalyst-team.github.io/catalyst/tutorials/ddp.html); the `runner` is set up in [pytorch_estimator.py](https://github.com/pikarpov-LANL/Sapsan/blob/master/sapsan/lib/estimator/pytorch_estimator.py)). **Note: doesn't support jupyter notebooks - prepare a script!** Default *False*
 
 
@@ -218,6 +220,8 @@ sapsan.lib.estimator.PICAE.load(<i>path: str, estimator, load_saved_config = Fal
 * __enc_layers (int)__ - number of encoding layers. Default *3*
 * __dec_layers (int)__ - number of decoding layers. Default *3*
 * __device (str)__ - specify the device to run the model on. Default *auto* - unless not available, will try to run on multi-GPU
+* __loader_key (str)__ - the loader to use for early stop: *train* or *valid*. Default *first loader provided*, which is usually *'train'*
+* __metric_key (str)__ - the metric to use for early stop. Default *'loss'*
 * __ddp (bool)__ - turn on Distributed Data Parallel (DDP) in order to distribute the data and train the model across multiple GPUs.  This is passed to Catalyst to activate the `ddp` flag in `runner` (see more [Distributed Training Tutorial](https://catalyst-team.github.io/catalyst/tutorials/ddp.html); the `runner` is set up in [pytorch_estimator.py](https://github.com/pikarpov-LANL/Sapsan/blob/master/sapsan/lib/estimator/pytorch_estimator.py)). **Note: doesn't support jupyter notebooks - prepare a script!** Default *False*
 
 ---
