@@ -351,9 +351,10 @@ sapsan.lib.estimator.load_sklearn_estimator.load(<i>path: str, estimator, load_s
 * __features (List[str])__ - list of train features to load. Default *['not_specified_data']* 
 * __target (List[str])__ - list of target features to load. Default *None*
 * __checkpoints (List[int])__ - list of checkpoints to load (they will be appended as batches)
-* __batch_size (int)__ - dimension of a batch in each axis
 * __input_size (int)__ - dimension of the loaded data in each axis
-* __sampler (object)__ - what sample to use (ex: EquidistanceSampling(...))
+* __batch_size (int)__ - dimension of a batch in each axis. If batch_size != input_size, the datacube will be evenly splitted. Default *batch_size = input_size* (doesn't work with *sampler*)
+* __batch_num (int)__ - the number of batches to be loaded at a time. Default *all batches* (if you have issues with memory, try setting the value to *1* batch at a time)
+* __sampler (object)__ - what sampler to use (ex: EquidistantSampling(...))
 * __time_granularity (float)__ - what is the time separation (dt) between checkpoints. Default *1*
 * __features_label ([List[str])__ - hdf5 data label for the train features. Default *list(file.keys())[-1], i.e. last one in hdf5 file*
 * __target_label (List[str])__ - hdf5 data label for the target features. Default *list(file.keys())[-1], i.e. last one in hdf5 file*
