@@ -1,4 +1,5 @@
 * [Default MLflow Tracking in Sapsan](#default-mlflow-tracking-in-sapsan)
+   * [Starting MLflow Server](#starting-mlflow-server)
    * [Structure](#structure)
    * [Tracked Parameters](#tracked-parameters)
 * [Adding extra parameters](#adding-extra-parameters)
@@ -6,6 +7,12 @@
    * [After Training or Evaluation](#after-training-or-evaluation)
 
 ## Default MLflow Tracking in Sapsan
+
+### Starting MLflow Server
+`mlflow ui` server will <ins>automatically</ins> start locally if a designated port is open. If not, Sapsan assumes the `mLflow ui` server is already running on that local port and will direct mlflow to write to it. Also you can start `mlflow ui` manually via:
+```bash
+mlflow ui --host localhost --port 9000
+```
 
 ### Structure
 By default, Sapsan will keep the following structure in MLflow:
