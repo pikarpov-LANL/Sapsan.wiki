@@ -1,5 +1,7 @@
 * [Convolutional Neural Network (CNN)](#convolution-neural-network-cnn)
 * [Kernel Ridge Regression (KRR)](#kernel-ridge-regression-krr)
+* [CNN for Turbulence Modeling](#cnn-for-turbulence-modeling)
+* [Physics-Informed CNN for Turbulence Modeling](#physics-informed-cnn-for-turbulence-modeling)
 * [Physics Informed Convolutional Autoencoder (PICAE)](#physics-informed-convolutional-autoencoder-picae)
 
 Sapsan has several models in its arsenal to get started.
@@ -30,6 +32,12 @@ We have included one of the classic regression-based methods used in machine lea
 where *K* is the kernel, chosen to be the radial basis function (gaussian):
 
 *K*(*x*, *x*′) = exp( − \|\|*x* − *x*′\|\|<sup>2</sup> / 2*σ*<sup>2</sup>)
+
+## CNN for Turbulence Modeling
+Submitted to the Journal of Computational Physics. Details coming soon.
+
+## Physics-Informed CNN for Turbulence Modeling
+Submitted to the Journal of Computational Physics. Details coming soon.
 
 ## Physics-Informed Convolutional Autoencoder (PICAE)
 
