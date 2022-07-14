@@ -13,6 +13,8 @@ Feel free to check out a website version with a few examples at [sapsan.app](htt
 Note: currently Sapsan is in beta, but we are actively working on it and introduce new features on a daily basis.
 
 ## News and Publications
+[*Physics-Informed Machine Learning for Modeling Turbulence in Supernovae*](https://arxiv.org/abs/2205.08663) <br />
+Astrophysical Journal (ApJ) - 2022
 
 [*Sapsan: Framework for Supernovae Turbulence Modeling with Machine Learning*](https://joss.theoj.org/papers/10.21105/joss.03199) <br />
 Journal of Open Source Software (JOSS) - November 26, 2021
