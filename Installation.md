@@ -26,6 +26,11 @@ cd Sapsan/
 python setup.py install
 ```
 
+If you experience any issues, you can try installing packages individually with:
+```
+pip install -r requirements.txt
+```
+
 Note: make sure you are using the latest release version
 
 <br/>
