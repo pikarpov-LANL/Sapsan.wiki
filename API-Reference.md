@@ -80,7 +80,7 @@ sapsan.lib.experiments.evaluate.Evaluate.run()
 
 `Return`
 
-&nbsp; target data cube, predicted data cube
+&nbsp; target data, predicted data
 
 `Return type`
 
@@ -458,12 +458,12 @@ sampled data with the shape [axis, D, H, W]
 ---
 
 <pre>
-sapsan.utils.shapes.split_cube_by_batch(<i>data: np.ndarray, size: int, batch_size: int, n_features: int</i>)
+sapsan.utils.shapes.split_data_by_batch(<i>data: np.ndarray, size: int, batch_size: int, n_features: int</i>)
 </pre>
-&nbsp; [3D data]: splits big cube into smaller ones - batches.
+&nbsp; [2D or 3D data]: splits data into smaller cubes or squares of batches
 
 `Parameters`
-* __data (np.ndarray)__ - input 3D data, [C<sub>in</sub>, D, H, W]
+* __data (np.ndarray)__ - input 2D or 3D data, [C<sub>in</sub>, D, H, W]
 * __size (int)__ - dimensionality of the data in each axis
 * __batch_size (int)__ - dimensionality of the batch in each axis
 * __n_features (int)__ - number of channels of the input data
@@ -500,12 +500,12 @@ sapsan.utils.shapes.split_square_by_batch(<i>data: np.ndarray, size: int, batch_
 ---
 
 <pre>
-sapsan.utils.shapes.combine_cubes(<i>cubes: np.ndarray, input_size: int, batch_size: int</i>)
+sapsan.utils.shapes.combine_data(<i>data: np.ndarray, input_size: int, batch_size: int</i>)
 </pre>
-&nbsp; [3D] - reverse of `split_cube_by_batch` function
+&nbsp; [3D] - reverse of `split_data_by_batch` function
 
 `Parameters`
-* __cubes (np.ndarray)__ - input 3D data, [N, C<sub>in</sub>, D<sub>b</sub>, H<sub>b</sub>, W<sub>b</sub>]
+* __data (np.ndarray)__ - input 2D or 3D data, [N, C<sub>in</sub>, D<sub>b</sub>, H<sub>b</sub>, W<sub>b</sub>]
 * __input_size (int)__ - dimensionality of the original data in each axis
 * __batch_size (int)__ - dimensionality of the batch in each axis
 
@@ -718,7 +718,7 @@ sapsan.utils.plot.plot_params()
 ---
 
 <pre>
-sapsan.utils.plot.pdf_plot(<i>series: List[np.ndarray], bins: int = 100, names: Optional[List[str]] = None, figsize: tuple, ax: matplotlib.axes</i>)
+sapsan.utils.plot.pdf_plot(<i>series: List[np.ndarray], bins: int = 100, label: Optional[List[str]] = None, figsize: tuple, ax: matplotlib.axes</i>)
 </pre>
 &nbsp; plot a probability density function (pdf) of a single or multiple dataset
 
@@ -726,7 +726,7 @@ sapsan.utils.plot.pdf_plot(<i>series: List[np.ndarray], bins: int = 100, names: 
 
 * __series (List[np.ndarray])__ - input datasets
 * __bins (int)__ - number of bins to use for the dataset to generate the pdf. Default *100*.
-* __names (List[str])__ - names to use as labels in the legend.  Default *None*.
+* __label (List[str])__ - list of names to use as labels in the legend.  Default *None*.
 * __figsize (tuple)__ - figure size as passed to matplotlib figure. Default *(6,6)*
 * __ax (matplotlib.axes)__ - axes object to use for plotting (if you want to define your own figure and subplots). Default *None* - creates a separate figure
 
@@ -741,14 +741,14 @@ sapsan.utils.plot.pdf_plot(<i>series: List[np.ndarray], bins: int = 100, names: 
 ---
 
 <pre>
-sapsan.utils.plot.cdf_plot(<i>series: List[np.ndarray], names: Optional[List[str]] = None, figsize: tuple, ax: matplotlib.axes, ks: Bool</i>)
+sapsan.utils.plot.cdf_plot(<i>series: List[np.ndarray], label: Optional[List[str]] = None, figsize: tuple, ax: matplotlib.axes, ks: Bool</i>)
 </pre>
 &nbsp; plot a cumulative distribution function (cdf) of a single or multiple dataset
 
 `Parameters`
 
 * __series (List[np.ndarray])__ - input datasets
-* __names (List[str])__ - names to use as labels in the legend.  Default *None*.
+* __label (List[str])__ - list of names to use as labels in the legend.  Default *None*.
 * __figsize (tuple)__ - figure size as passed to matplotlib figure. Default *(6,6)*
 * __ax (matplotlib.axes)__ - axes object to use for plotting (if you want to define your own figure and subplots). Default *None* - creates a separate figure
 * __ks (bool)__ - if _True_ prints out on the plot itself the [Kolomogorov-Smirnov Statistic](https://en.wikipedia.org/wiki/Kolmogorov%E2%80%93Smirnov_test). It will also be returned along with the _ax_ object. Default *False*
@@ -764,16 +764,17 @@ sapsan.utils.plot.cdf_plot(<i>series: List[np.ndarray], names: Optional[List[str
 ---
 
 <pre>
-sapsan.utils.plot.line_plot(<i>series: List[np.ndarray], names: Optional[List[str]] = None, plot_type: str, figsize: tuple, ax: matplotlib.axes</i>)
+sapsan.utils.plot.line_plot(<i>series: List[np.ndarray], label: Optional[List[str]] = None, plot_type: str, figsize: tuple, ax: matplotlib.axes</i>)
 </pre>
 &nbsp; plot linear data of x vs y - same matplotlib formatting will be used as the other plots
 
 `Parameters`
 
 * __series (List[np.ndarray])__ - input datasets in the format: [[x1,y1], [x2,y2], ... ]
-* __names (List[str])__ - names to use as labels in the legend.  Default *None*.
+* __label (List[str])__ - list of names to use as labels in the legend.  Default *None*.
 * __plot_type (str)__ - axis type of the matplotlib plot; options = ['plot', 'semilogx', 'semilogy', 'loglog']. Default *'plot'*
 * __figsize (tuple)__ - figure size as passed to matplotlib figure. Default *(6,6)*
+* __linestyle (List[str])__ - list of linestyles to use for each profile for the matplotlib figure. Default *'-'* (solid line)
 * __ax (matplotlib.axes)__ - axes object to use for plotting (if you want to define your own figure and subplots). Default *None* - creates a separate figure
 
 `Return`
@@ -787,14 +788,14 @@ sapsan.utils.plot.line_plot(<i>series: List[np.ndarray], names: Optional[List[st
 ---
 
 <pre>
-sapsan.utils.plot.slice_plot(<i>series: List[np.ndarray], names: Optional[List[str]] = None, cmap = 'plasma', figsize: tuple</i>)
+sapsan.utils.plot.slice_plot(<i>series: List[np.ndarray], label: Optional[List[str]] = None, cmap = 'plasma', figsize: tuple</i>)
 </pre>
 &nbsp; plot 2D spatial distributions (slices) of your target and prediction datasets
 
 `Parameters`
 
 * __series (List[np.ndarray])__ - input datasets
-* __names (List[str])__ - names to use as labels in the legend.  Default *None*.
+* __label (List[str])__ - list of names to use as labels in the legend.  Default *None*.
 * __cmap (str)__ - matplotlib colormap to use. Default *plasma*.
 * __figsize (tuple)__ - figure size as passed to matplotlib figure. Default *(6,6)*
 
