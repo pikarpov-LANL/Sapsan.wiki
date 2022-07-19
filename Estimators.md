@@ -7,6 +7,8 @@ Sapsan has several models in its arsenal to get started.
 
 ## Convolution Neural Network (CNN)
 
+Example: [cnn_example.ipynb](https://github.com/pikarpov-LANL/Sapsan/blob/master/sapsan/examples/cnn_example.ipynb)
+
 The network is based around [Conv3d](https://pytorch.org/docs/stable/generated/torch.nn.Conv3d.html) and [MaxPool3d](https://pytorch.org/docs/stable/generated/torch.nn.MaxPool3d.html#maxpool3d) layers, reducing the spatial dimensions down to 1 by increasing the number of _features_. In order to do that, the network iterates over the following NN block:
 
 ```python
@@ -24,6 +26,8 @@ As final layers, [ReLU](https://pytorch.org/docs/stable/generated/torch.nn.ReLU.
 
 ## Kernel Ridge Regression (KRR)
 
+Example: [krr_example.ipynb](https://github.com/pikarpov-LANL/Sapsan/blob/master/sapsan/examples/krr_example.ipynb)
+
 We have included one of the classic regression-based methods used in machine learning - [Kernel Ridge Regression](https://scikit-learn.org/stable/modules/generated/sklearn.kernel_ridge.KernelRidge.html). The model has two hyperparameters to be tuned: regularization term `α` and full-width at half-max `σ`. KRR has the following form:
 
 *y*′ = *y*(*K* + *α* *I*)<sup> − 1</sup>*k*
@@ -35,6 +39,8 @@ where *K* is the kernel, chosen to be the radial basis function (gaussian):
 
 ## Physics-Informed CNN for Turbulence Modeling
 *Submitted to the Astrophysical Journal*
+
+Example: [pimlturb_diagonal_example.ipynb](https://github.com/pikarpov-LANL/Sapsan/blob/master/sapsan/examples/pimlturb_diagonal_example.ipynb)
 
 The estimator is based on [Physics-Informed Machine Learning for Modeling Turbulence in Supernovae](https://arxiv.org/abs/2205.08663) by P.I.Karpov et al. The model is based on a 3D convolutional network with some additions to enforce a realizability constraint (*Re*<sub>*ii*</sub> > 0, where *Re* is the Reynolds stress tensor and *i* is the component index). Its overall schematic and graph are shown below.
 
@@ -49,6 +55,8 @@ The method also utilizes a custom loss that combines statistical (Kolmogorov-Smi
 </p>
 
 ## Physics-Informed Convolutional Autoencoder (PICAE)
+
+Example: [picae_example.ipynb](https://github.com/pikarpov-LANL/Sapsan/blob/master/sapsan/examples/picae_example.ipynb)
 
 *Note: The estimator is based on [Embedding Hard Physical Constraints in Neural Network Coarse-Graining of 3D Turbulence](https://ui.adsabs.harvard.edu/abs/2020arXiv200200021M) by M.T.Arvind et al.*
 
