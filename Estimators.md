@@ -1,6 +1,5 @@
 * [Convolutional Neural Network (CNN)](#convolution-neural-network-cnn)
 * [Kernel Ridge Regression (KRR)](#kernel-ridge-regression-krr)
-* [CNN for Turbulence Modeling](#cnn-for-turbulence-modeling)
 * [Physics-Informed CNN for Turbulence Modeling](#physics-informed-cnn-for-turbulence-modeling)
 * [Physics Informed Convolutional Autoencoder (PICAE)](#physics-informed-convolutional-autoencoder-picae)
 
@@ -33,21 +32,31 @@ where *K* is the kernel, chosen to be the radial basis function (gaussian):
 
 *K*(*x*, *x*′) = exp( − \|\|*x* − *x*′\|\|<sup>2</sup> / 2*σ*<sup>2</sup>)
 
-## CNN for Turbulence Modeling
-Submitted to the Journal of Computational Physics. Details are coming soon.
 
 ## Physics-Informed CNN for Turbulence Modeling
-Submitted to the Journal of Computational Physics. Details are coming soon.
+*Submitted to the Astrophysical Journal*
+
+The estimator is based on [Physics-Informed Machine Learning for Modeling Turbulence in Supernovae](https://arxiv.org/abs/2205.08663) by P.I.Karpov et al. The model is based on a 3D convolutional network with some additions to enforce a realizability constraint (*Re*<sub>*ii*</sub> > 0, where *Re* is the Reynolds stress tensor and *i* is the component index). Its overall schematic and graph are shown below.
+
+The method also utilizes a custom loss that combines statistical (Kolmogorov-Smirnov Statistic) and spatial (Smooth L1) losses. The full description can be found in the paper linked above.
+
+<p align="center">
+  <img src="https://github.com/pikarpov-LANL/Sapsan/blob/images/docs/images/pimlturb_model_schematic.jpg" alt="cnn_model_schematic">
+</p>
+
+<p align="center">
+  <img src="https://github.com/pikarpov-LANL/Sapsan/blob/images/docs/images/pimlturb_model_graph.png" alt="pimlturb_model_graph">
+</p>
 
 ## Physics-Informed Convolutional Autoencoder (PICAE)
 
-*Note: Full description coming soon. The estimator is based on [Embedding Hard Physical Constraints in Neural Network Coarse-Graining of 3D Turbulence](https://ui.adsabs.harvard.edu/abs/2020arXiv200200021M) by M.T.Arvind et al.*
+*Note: The estimator is based on [Embedding Hard Physical Constraints in Neural Network Coarse-Graining of 3D Turbulence](https://ui.adsabs.harvard.edu/abs/2020arXiv200200021M) by M.T.Arvind et al.*
 
 The model consists of 2 main parts:
 1. Convolutional Auto-Encoder (trainable)
 2. Static layers enforcing divergence-free condition (constant)
 
-Thus, the latter force the CAE portion of the model to adjust to the curl of A to be 0. Through this, we are effectively enforcing conservation of mass. A schematic of the model is shown below.
+Thus, the latter force the CAE portion of the model to adjust to the curl of A to be 0. Through this, we are effectively enforcing the conservation of mass. A schematic of the model is shown below.
 
 <p align="center">
   <img src="https://github.com/pikarpov-LANL/Sapsan/blob/images/docs/images/PICAE.png" alt="physics-informed cae" width="600">
