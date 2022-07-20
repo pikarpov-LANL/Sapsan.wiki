@@ -7,6 +7,10 @@ Sapsan has several models in its arsenal to get started.
 
 ## Convolution Neural Network (CNN)
 
+<a href="https://github.com/pikarpov-LANL/Sapsan/blob/images/docs/images/cnn_model_graph.png">
+    <img align="right" src="https://github.com/pikarpov-LANL/Sapsan/blob/images/docs/images/cnn_model_graph.png" alt="cnn_model_graph" width="300">
+</a>
+
 Example: [cnn_example.ipynb](https://github.com/pikarpov-LANL/Sapsan/blob/master/sapsan/examples/cnn_example.ipynb)
 
 The network is based around [Conv3d](https://pytorch.org/docs/stable/generated/torch.nn.Conv3d.html) and [MaxPool3d](https://pytorch.org/docs/stable/generated/torch.nn.MaxPool3d.html#maxpool3d) layers, reducing the spatial dimensions down to 1 by increasing the number of _features_. In order to do that, the network iterates over the following NN block:
@@ -20,9 +24,8 @@ where _D_in_ is the input dimension.
 
 As final layers, [ReLU](https://pytorch.org/docs/stable/generated/torch.nn.ReLU.html) activation function is used and the data is [linearized](https://pytorch.org/docs/stable/generated/torch.nn.Linear.html). An example model graph for the input data with the spatial dimensions of [16, 16, 16] split into 8 batches is provided below.
 
-<p align="center">
-  <img src="https://github.com/pikarpov-LANL/Sapsan/blob/images/docs/images/cnn_model_graph.png" alt="cnn_model_graph">
-</p>
+<br>
+<br>
 
 ## Kernel Ridge Regression (KRR)
 
@@ -38,6 +41,11 @@ where *K* is the kernel, chosen to be the radial basis function (gaussian):
 
 
 ## Physics-Informed CNN for Turbulence Modeling
+
+<a href="https://github.com/pikarpov-LANL/Sapsan/blob/images/docs/images/pimlturb_model_graph.png">
+    <img align="right" src="https://github.com/pikarpov-LANL/Sapsan/blob/images/docs/images/pimlturb_model_graph.png" alt="pimlturb_model_graph" width="300">
+</a>
+
 *Submitted to the Astrophysical Journal*
 
 Example: [pimlturb_diagonal_example.ipynb](https://github.com/pikarpov-LANL/Sapsan/blob/master/sapsan/examples/pimlturb_diagonal_example.ipynb)
@@ -47,12 +55,13 @@ The estimator is based on [Physics-Informed Machine Learning for Modeling Turbul
 The method also utilizes a custom loss that combines statistical (Kolmogorov-Smirnov Statistic) and spatial (Smooth L1) losses. The full description can be found in the paper linked above.
 
 <p align="center">
-  <img src="https://github.com/pikarpov-LANL/Sapsan/blob/images/docs/images/pimlturb_model_schematic.jpg" alt="cnn_model_schematic">
+ <a href="https://github.com/pikarpov-LANL/Sapsan/blob/images/docs/images/pimlturb_model_schematic.jpg">
+  <img src="https://github.com/pikarpov-LANL/Sapsan/blob/images/docs/images/pimlturb_model_schematic.jpg" alt="cnn_model_schematic" width="300">
+ </a>
 </p>
 
-<p align="center">
-  <img src="https://github.com/pikarpov-LANL/Sapsan/blob/images/docs/images/pimlturb_model_graph.png" alt="pimlturb_model_graph">
-</p>
+<br>
+<br>
 
 ## Physics-Informed Convolutional Autoencoder (PICAE)
 
@@ -67,6 +76,8 @@ The model consists of 2 main parts:
 Thus, the latter force the CAE portion of the model to adjust to the curl of A to be 0. Through this, we are effectively enforcing the conservation of mass. A schematic of the model is shown below.
 
 <p align="center">
+ <a href="https://github.com/pikarpov-LANL/Sapsan/blob/images/docs/images/PICAE.png">
   <img src="https://github.com/pikarpov-LANL/Sapsan/blob/images/docs/images/PICAE.png" alt="physics-informed cae" width="600">
+ </a>
 </p>
 
