@@ -810,14 +810,21 @@ sapsan.utils.plot.slice_plot(<i>series: List[np.ndarray], label: Optional[List[s
 ---
 
 <pre>
-sapsan.utils.plot.log_plot(<i>show_hlog = True, log_path = 'logs/log.txt'</i>)
+sapsan.utils.plot.log_plot(<i>show_log = True, log_path = 'logs/logs/train.csv', valid_log_path = 'logs/logs/valid.csv', delimiter=',', train_name = 'train_loss', valid_name = 'valid_loss', train_column = 1, valid_column = 1, epoch_column = 0</i>)
 </pre>
 &nbsp; plots the training log of train_loss vs. epoch
 
 `Parameters`
 
 * __show_log (bool)__ - show the loss vs. epoch progress plot (it will be save in mlflow in either case). Default *True*
-* __log_path (str)__ - path to training log produced by the catalyst wrapper.  Default *'logs/log.txt'*.
+* __log_path (str)__ - path to training log produced by the catalyst wrapper.  Default *'logs/logs/train.csv'*
+* __valid_log_path (str)__ - path to validation log produced by the catalyst wrapper.  Default *'logs/logs/valid.csv'*
+* __delimiter (str)__ - delimiter to use for numpy.genfromtxt data loading. Default *','*
+* __train_name (str)__ - name for the training label. Default *'train_loss'*
+* __valid_name (str)__ - name for the validation label. Default *'valid_loss'*
+* __train_column (int)__ - column to load for training data from `log_path`. Default *1*
+* __valid_column (int)__ - column to load for validation data from `valid_log_path`. Default *1*
+* __epoch_column (int)__ - column to load the epoch index from `log_path`. If *None*, then epoch will be generated fro the number of entries. Default *0*
 
 `Return`
 
