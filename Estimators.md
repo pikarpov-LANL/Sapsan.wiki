@@ -57,6 +57,8 @@ The estimator is based on [Physics-Informed Machine Learning for Modeling Turbul
 
 The method also utilizes a custom loss that combines statistical (Kolmogorov-Smirnov Statistic) and spatial (Smooth L1) losses. The full description can be found in the paper linked above.
 
+For the example included in Sapsan, the data included is from the same dataset as the publication, but it has been heavily sampled (down to 17<sup>3</sup>). To achieve comparable published results, the model will need to be trained for 3000-4000 epochs. 
+
 <p align="center">
  <a href="https://github.com/pikarpov-LANL/Sapsan/blob/images/docs/images/pimlturb_model_schematic.jpg">
   <img src="https://github.com/pikarpov-LANL/Sapsan/blob/images/docs/images/pimlturb_model_schematic.jpg" alt="cnn_model_schematic" width="300">
