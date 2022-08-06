@@ -1,6 +1,7 @@
 * [Install Sapsan](#install-sapsan)
 * [Install Graphviz (optional)](#install-graphviz-optional)
 * [Install Docker (optional)](#install-docker-optional)
+* [Troubleshooting](#troubleshooting)
 
 ## Install Sapsan
 
@@ -68,3 +69,15 @@ If you want to run the container, type:
 make run-container
 ```
 a Jupyter notebook will be launched at `localhost:7654`
+
+## Troubleshooting
+
+If you get the following error:
+```shell
+ImportError: libGL.so.1: cannot open shared object file: No such file or directory
+```
+your `opencv-python` package has some dependency issues. To resolve, try the following:
+```shell
+apt-get update
+apt-get install ffmpeg libsm6 libxext6  -y
+```
