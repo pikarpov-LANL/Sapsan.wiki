@@ -48,7 +48,7 @@ where *K* is the kernel, chosen to be the radial basis function (gaussian):
     <img align="right" src="https://github.com/pikarpov-LANL/Sapsan/blob/images/docs/images/pimlturb_model_graph.png" alt="pimlturb_model_graph" width="300">
 </a>
 
-*Submitted to the Astrophysical Journal*
+*[Accepted 2022, Astrophysical Journal (ApJ)](https://arxiv.org/abs/2205.08663)*
 
 Example: [pimlturb_diagonal_example.ipynb](https://github.com/pikarpov-LANL/Sapsan/blob/master/sapsan/examples/pimlturb_diagonal_example.ipynb) <br>
 Estimator: [pimlturb_diagonal_estimator.py](https://github.com/pikarpov-LANL/Sapsan/blob/master/sapsan/lib/estimator/pimlturb/pimlturb_diagonal_estimator.py)
