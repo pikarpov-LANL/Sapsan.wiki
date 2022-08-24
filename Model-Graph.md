@@ -10,7 +10,7 @@ This a page describing in detail how to construct nice-looking graphs of your mo
 ## Example
 
 ```python
-from sapsan.lib.estimator import CNN3d, CNN3dConfig
+from sapsan.lib.estimator.cnn.cnn3d_estimator import CNN3d, CNN3dConfig
 from sapsan.utils.plot import model_graph
 from sapsan.lib.data import get_loader_shape
 
