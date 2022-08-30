@@ -1,3 +1,10 @@
+## 😨 This Wiki is depreciated 😨 Visit the new Wiki at [sapsan-wiki.github.io](https://sapsan-wiki.github.io/)
+
+<br>
+
+<details>
+  <summary>Depreciated Custom Estimator</summary>
+
 * [Command-line Interface (CLI)](#command-line-interface-cli)
 * [Estimator Template](#estimator-template)
 * [Editing Catalyst Runner](#editing-catalyst-runner)
