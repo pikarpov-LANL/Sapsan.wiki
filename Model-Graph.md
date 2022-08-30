@@ -1,3 +1,10 @@
+## 😨 This Wiki is depreciated 😨 Visit the new Wiki at [sapsan-wiki.github.io](https://sapsan-wiki.github.io/)
+
+<br>
+
+<details>
+  <summary>Depreciated Model Graph</summary>
+
 * [How to construct a graph of the model](#How-to-construct-a-graph-of-the-model)
 * [Examples](#Examples)
 * [Details](#Details)
