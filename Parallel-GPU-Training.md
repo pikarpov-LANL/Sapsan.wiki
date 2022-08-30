@@ -3,7 +3,7 @@
 <br>
 
 <details>
-  <summary>Parallel GPU Training</summary>
+  <summary>Depreciated Parallel GPU Training</summary>
 
 ## Automatic
 
