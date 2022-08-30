@@ -1,3 +1,10 @@
+## 😨 This Wiki is depreciated 😨 Visit the new Wiki at [sapsan-wiki.github.io](https://sapsan-wiki.github.io/)
+
+<br>
+
+<details>
+  <summary>Depreciated Web</summary>
+
 ## Jupyter Notebook on Google-Colab
 
 You can play around with the CNN example on the google-colab. Besides the initial setup in the first cell, the rest of the notebook is identical to the one on github.
