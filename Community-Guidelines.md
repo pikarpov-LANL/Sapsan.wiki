@@ -1,3 +1,10 @@
+## 😨 This Wiki is depreciated 😨 Visit the new Wiki at [sapsan-wiki.github.io](https://sapsan-wiki.github.io/)
+
+<br>
+
+<details>
+  <summary>Community Guidelines</summary>
+
 Sapsan welcomes contributions from the community, looking to improve the pipeline and to grow its library of models. Let's make ML models more accessible together!
 
 * [General Suggestions](#general-suggestions)
