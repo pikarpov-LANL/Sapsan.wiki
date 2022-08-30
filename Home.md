@@ -1,6 +1,6 @@
-# This Wiki is Depreciated!
+## 😨 This Wiki is depreciated 😨 Visit the new Wiki at [sapsan-wiki.github.io](https://sapsan-wiki.github.io/)
 
-## Please visit the new Wiki at [sapsan-wiki.github.io](https://sapsan-wiki.github.io/)
+<br>
 
 <details>
   <summary>Depreciated Home</summary>
