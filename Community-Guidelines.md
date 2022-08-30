@@ -3,7 +3,7 @@
 <br>
 
 <details>
-  <summary>Community Guidelines</summary>
+  <summary>Depreciated Community Guidelines</summary>
 
 Sapsan welcomes contributions from the community, looking to improve the pipeline and to grow its library of models. Let's make ML models more accessible together!
 
