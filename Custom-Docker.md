@@ -1,3 +1,10 @@
+## 😨 This Wiki is depreciated 😨 Visit the new Wiki at [sapsan-wiki.github.io](https://sapsan-wiki.github.io/)
+
+<br>
+
+<details>
+  <summary>Custom Docker</summary>
+
 <p align="center">
   <img src="https://github.com/pikarpov-LANL/Sapsan/blob/images/docs/images/docker_logo2.png" alt="docker" width="700">
 </p>
