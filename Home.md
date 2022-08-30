@@ -2,8 +2,6 @@
 
 ## Please visit the new Wiki at [sapsan-wiki.github.io](https://sapsan-wiki.github.io/)
 
----
-
 <details>
   <summary>Depreciated Home</summary>
 
