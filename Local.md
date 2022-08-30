@@ -1,3 +1,10 @@
+## 😨 This Wiki is depreciated 😨 Visit the new Wiki at [sapsan-wiki.github.io](https://sapsan-wiki.github.io/)
+
+<br>
+
+<details>
+  <summary>Depreciated Local</summary>
+
 * [Jupyter Notebook Examples](#Jupyter-Notebook-Examples)
 * [GUI Examples](#GUI-Examples)
 * [Sample Data](#Sample-Data)
