@@ -1,3 +1,10 @@
+# Please visit the new Wiki at [sapsan-wiki.github.io](https://sapsan-wiki.github.io/)
+
+---
+
+<details>
+  <summary>Depreciated Home</summary>
+
 # Welcome to Sapsan Wiki!
 
 Sapsan is a pipeline for Machine Learning (ML) based turbulence modeling. While turbulence is important in a wide range of mediums, the pipeline primarily focuses on astrophysical application. With Sapsan, one can create their own custom models or use either conventional or physics-informed ML approaches for turbulence modeling included with the pipeline ([estimators](https://github.com/pikarpov-LANL/Sapsan/wiki/Estimators)). For example, Sapsan features ML models in its set of tools to accurately capture the turbulent nature applicable to Core-Collapse Supernovae.
@@ -24,3 +31,5 @@ Provectus IT Press Release - March 9, 2021
 
 [*Machine Learning for Supernova Turbulence*](https://sinews.siam.org/Details-Page/machine-learning-for-supernova-turbulence) <br />
 Society for Industrial and Applied Mathematics (SIAM) News (CSE21) - March 4, 2021
+
+</details>
