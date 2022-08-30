@@ -1,3 +1,10 @@
+## 😨 This Wiki is depreciated 😨 Visit the new Wiki at [sapsan-wiki.github.io](https://sapsan-wiki.github.io/)
+
+<br>
+
+<details>
+  <summary>Depreciated Estimators</summary>
+
 * [Convolutional Neural Network (CNN)](#convolution-neural-network-cnn)
 * [Kernel Ridge Regression (KRR)](#kernel-ridge-regression-krr)
 * [Physics-Informed CNN for Turbulence Modeling (PIMLTurb)](#physics-informed-cnn-for-turbulence-modeling)
