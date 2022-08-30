@@ -1,3 +1,10 @@
+## 😨 This Wiki is depreciated 😨 Visit the new Wiki at [sapsan-wiki.github.io](https://sapsan-wiki.github.io/)
+
+<br>
+
+<details>
+  <summary>Depreciated MLflow Tracking</summary>
+
 * [Default MLflow Tracking in Sapsan](#default-mlflow-tracking-in-sapsan)
    * [Starting MLflow Server](#starting-mlflow-server)
    * [Structure](#structure)
