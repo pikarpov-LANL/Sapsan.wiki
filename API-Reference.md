@@ -1,3 +1,10 @@
+## 😨 This Wiki is depreciated 😨 Visit the new Wiki at [sapsan-wiki.github.io](https://sapsan-wiki.github.io/)
+
+<br>
+
+<details>
+  <summary>Depreciated API Reference</summary>
+
 The following page is organized based on the method types. Feel free to jump through the navigation.
 
 * [Glossary](glossary)
