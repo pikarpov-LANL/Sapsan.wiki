@@ -1,3 +1,10 @@
+## 😨 This Wiki is depreciated 😨 Visit the new Wiki at [sapsan-wiki.github.io](https://sapsan-wiki.github.io/)
+
+<br>
+
+<details>
+  <summary>Depreciated Installation</summary>
+
 * [Install Sapsan](#install-sapsan)
 * [Install Graphviz (optional)](#install-graphviz-optional)
 * [Install Docker (optional)](#install-docker-optional)
