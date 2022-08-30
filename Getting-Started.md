@@ -1,3 +1,10 @@
+## 😨 This Wiki is depreciated 😨 Visit the new Wiki at [sapsan-wiki.github.io](https://sapsan-wiki.github.io/)
+
+<br>
+
+<details>
+  <summary>Depreciated Getting Started</summary>
+
 * [Command Line Interface (CLI)](#command-line-interface-cli--jupyter-notebooks)
   * [Testing](#testing)
   * [Running Examples](#running-examples)
