@@ -3,7 +3,7 @@
 <br>
 
 <details>
-  <summary>Custom Docker</summary>
+  <summary>Depreciated Custom Docker</summary>
 
 <p align="center">
   <img src="https://github.com/pikarpov-LANL/Sapsan/blob/images/docs/images/docker_logo2.png" alt="docker" width="700">
